@@ -291,13 +291,39 @@ async function layoutOk(page, label, w) {
             return { scene: svg.dataset.scene, texts: svg.querySelectorAll('text').length, paths: svg.querySelectorAll('path').length,
               cover: pts.every(([x, y]) => sp.contains(document.elementFromPoint(x, y))), bg: getComputedStyle(sp).backgroundColor,
               inside: g.left >= -1 && g.right <= W + 1 && g.top >= -1, below: t.top >= g.bottom - 6 && bar.bottom <= H,
-              title: getComputedStyle(document.getElementById('spTitle')).opacity, anim: document.getAnimations().filter((a) => a.playState === 'running').length };
+              title: getComputedStyle(document.getElementById('spTitle')).opacity, anim: document.getAnimations().filter((a) => a.playState === 'running').length,
+              arrows: (() => {
+                // видимые в последнем кадре стрелки: сколько их, задевают ли знаки (кроме своих концов) и друг друга
+                const vis = [...svg.querySelectorAll('path[data-arrow]')].filter((p) => getComputedStyle(p).display !== 'none');
+                const lines = vis.filter((p, i) => vis.findIndex((q) => q.dataset.arrow === p.dataset.arrow) === i);
+                const texts = [...svg.querySelectorAll('text')].map((t) => t.getBBox());
+                const pts = lines.map((p) => { const L = p.getTotalLength(), a = []; for (let k = 0; k <= 60; k++) a.push(p.getPointAtLength(L * k / 60)); return a; });
+                let hit = 0, cross = 0;
+                const inb = (q, b, d) => q.x > b.x - d && q.x < b.x + b.width + d && q.y > b.y - d && q.y < b.y + b.height + d;
+                pts.forEach((a) => {
+                  // свои знаки (откуда и куда стрелка) не считаются: у курсивной буквы рамка высокая, конец стрелки в неё заходит
+                  const other = texts.filter((b) => !inb(a[0], b, 14) && !inb(a[a.length - 1], b, 14));
+                  a.slice(6, 55).forEach((q) => { if (other.some((b) => q.x > b.x + 3 && q.x < b.x + b.width - 3 && q.y > b.y + 6 && q.y < b.y + b.height - 6)) hit++; });
+                });
+                for (let i = 0; i < pts.length; i++) for (let j = i + 1; j < pts.length; j++)
+                  if (pts[i].some((p) => pts[j].some((q) => Math.hypot(p.x - q.x, p.y - q.y) < 3))) cross++;
+                return { n: lines.length, hit, cross };
+              })(),
+              mid: (() => { const a = svg.getBoundingClientRect(), b = document.querySelector('.sp-bar').getBoundingClientRect(); return ((a.top + b.bottom) / 2) / H; })(),
+              exH: vb.height / H, subPx: parseFloat(getComputedStyle(document.getElementById('spSub')).fontSize),
+              t2one: (() => { const e = document.querySelector('.sp-t2'); return e.getClientRects().length === 1 && e.getBoundingClientRect().height < parseFloat(getComputedStyle(e).fontSize) * 1.8; })(),
+              tapHidden: getComputedStyle(document.querySelector('.sp-tap')).opacity === '0' };
           });
           ok(r.scene === SCN[k - 1], `${L}: ?scene=${k} — сцена ${SCN[k - 1]} (${r.scene})`);
           ok(r.texts >= 10 && r.paths >= 4, `${L} ${k}: пример и стрелки на месте (${r.texts}, ${r.paths})`);
           ok(r.cover, `${L} ${k}: фон заставки на весь экран, до самого низа`);
           ok(!/rgba\(.*, 0\)|transparent/.test(r.bg), `${L} ${k}: фон непрозрачный`);
           ok(r.inside && r.below, `${L} ${k}: пример помещается, название и полоса под ним`);
+          ok(r.arrows.n <= 2 && r.arrows.hit === 0 && r.arrows.cross === 0, `${L} ${k}: в последнем кадре не больше двух стрелок, они не задевают знаки и друг друга (${JSON.stringify(r.arrows)})`);
+          ok(r.mid > 0.4 && r.mid < 0.6, `${L} ${k}: заставка по центру экрана по вертикали (${r.mid.toFixed(2)})`);
+          ok(r.exH > (h > w ? 0.25 : 0.33), `${L} ${k}: сцена крупная (${r.exH.toFixed(2)} высоты экрана)`);
+          ok(r.subPx >= 13 && r.t2one, `${L} ${k}: подпись не мельче 13 px, «сокращённого умножения» в одну строку`);
+          ok(r.tapHidden, `${L} ${k}: до 5-й секунды надписи «Коснитесь» нет`);
           ok(r.title === '1' && r.anim === 0, `${L} ${k}: «уменьшение движения» — сразу последний кадр (${r.title}, ${r.anim})`);
           if (['iphone15', 'ipadpro11', 'ipadpro11-land'].includes(name)) await page.screenshot({ path: path.join(WORK, `splash-${name}-${scheme}-${k}.png`) });
         }
@@ -312,6 +338,27 @@ async function layoutOk(page, label, w) {
       const seen = [];
       for (let i = 0; i < 8; i++) { await page.goto(url); await page.waitForTimeout(150); seen.push(await page.evaluate(() => document.getElementById('spEx').dataset.scene)); }
       ok(seen.every((s, i) => s && (!i || s !== seen[i - 1])), 'при каждом запуске сцена не та же, что в прошлый раз: ' + seen.join(' '));
+      await ctx.close();
+    }
+    // пропуск касанием: до 5 секунд ничего, после — надпись «Коснитесь, чтобы начать», касание сразу открывает приложение
+    {
+      const ctx = await browser.newContext({ viewport: { width: 393, height: 852 }, hasTouch: true, splash: true });
+      const page = await ctx.newPage();
+      await page.goto(url + '?scene=2');
+      await page.waitForTimeout(2500);
+      await page.mouse.click(196, 700);
+      await page.waitForTimeout(300);
+      ok(await page.evaluate(() => !!document.getElementById('splash') && !document.getElementById('splash').classList.contains('tap')), 'касание до 5-й секунды ничего не делает');
+      await page.waitForFunction(() => document.getElementById('splash').classList.contains('tap'), null, { timeout: 6000 }).catch(() => {});
+      const t = await page.evaluate(() => performance.now());
+      ok(t >= 5000 && t < 6500, `надпись «Коснитесь, чтобы начать» — после 5-й секунды (${Math.round(t)} мс)`);
+      await page.waitForTimeout(900);
+      ok(await page.evaluate(() => getComputedStyle(document.querySelector('.sp-tap')).opacity === '1'), 'надпись видна');
+      await page.screenshot({ path: path.join(WORK, 'splash-tap.png') });
+      await page.mouse.click(196, 400);
+      await page.waitForFunction(() => !document.getElementById('splash'), null, { timeout: 2000 }).catch(() => {});
+      ok(await page.evaluate(() => !document.getElementById('splash') && window.__app.splashGone() && performance.now() < 8500), 'касание после надписи сразу открывает приложение');
+      ok(await page.isVisible('#inName'), 'после касания — первый экран');
       await ctx.close();
     }
     // живая заставка: анимация идёт, 10 секунд, потом исчезает; первый экран под ней уже готов
