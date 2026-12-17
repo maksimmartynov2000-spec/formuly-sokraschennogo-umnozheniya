@@ -83,6 +83,8 @@ function updBar(on) {
 
 // ---------- запуск ----------
 function boot() {
+  splashStart();
+  splashHide();
   applyTheme(store.get('theme', 'auto'));
   loadDb();
   dailyBackup();
@@ -96,7 +98,7 @@ function boot() {
   show();
   if (UPD_ON) {
     const was = updGet();
-    if (was && was.to === BUILD) { updPut(null); setTimeout(() => toast('Приложение обновлено'), 500); }
+    if (was && was.to === BUILD) { updPut(null); afterSplash(() => setTimeout(() => toast('Приложение обновлено'), 300)); }
     if (/[?&]v=/.test(location.search) && history.replaceState) { try { history.replaceState(null, '', location.pathname + location.hash); } catch (e) { /* не страшно */ } }
     setTimeout(() => updCheck(true), 1500);
     setInterval(() => { if (document.visibilityState === 'visible') updCheck(); }, 600000);
@@ -107,9 +109,9 @@ function boot() {
   if ('serviceWorker' in navigator && /^https:$/.test(location.protocol)) {
     window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(() => { /* без офлайна */ }); });
   }
-  if (saveFail) toast('Не получается сохранять прогресс: возможно, включён частный режим браузера', 6000);
+  if (saveFail) afterSplash(() => toast('Не получается сохранять прогресс: возможно, включён частный режим браузера', 6000));
 }
 // для проверок (tools/check.js)
-window.__app = { get build() { return BUILD; }, get on() { return UPD_ON; }, get found() { return updNew; }, check: () => updCheck(true), busy: isBusy, ui: UI, me, db: () => DB, seed: (n) => seedRnd(n) };
+window.__app = { get build() { return BUILD; }, get on() { return UPD_ON; }, get found() { return updNew; }, check: () => updCheck(true), busy: isBusy, ui: UI, me, db: () => DB, seed: (n) => seedRnd(n), splashGone: () => splashGone };
 window.__upd = window.__app;
 boot();
