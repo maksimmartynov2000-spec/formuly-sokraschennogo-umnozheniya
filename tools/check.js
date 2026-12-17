@@ -232,6 +232,33 @@ async function layoutOk(page, label, w) {
 
   // ---------- заставка ----------
   {
+    // порядок сцен: у каждого знака ровно один шаг; член появляется только после стрелки, которая к нему ведёт, а стрелка — после того, откуда она идёт;
+    // название — после всей сцены
+    {
+      const ctx = await browser.newContext({ viewport: { width: 393, height: 852 } });
+      const page = await ctx.newPage();
+      await page.goto(url);
+      const bad = await page.evaluate(() => {
+        const out = [];
+        for (const sc of SCENES) {
+          const when = {};
+          sc.rows.forEach((r, ri) => r.split(' ').forEach((t, k) => { when[ri + ':' + k] = []; }));
+          for (const [ri, i, j, at] of sc.steps) for (let k = i; k <= j; k++) (when[ri + ':' + k] || (out.push(`${sc.name}: шаг вне строки ${ri}:${k}`), [])).push(at);
+          for (const key in when) if (when[key].length !== 1) out.push(`${sc.name}: знак ${key} — шагов ${when[key].length}`);
+          const tm = (ri, ti) => { const [i, j] = Array.isArray(ti) ? ti : [ti, ti]; let m = []; for (let k = i; k <= j; k++) m.push(when[ri + ':' + k][0]); return m; };
+          for (const [[r1, t1], [r2, t2], , , at, dur] of sc.arrows) {
+            if (Math.max(...tm(r1, t1)) > at) out.push(`${sc.name}: стрелка в ${at} из знака, который ещё не появился`);
+            if (r2 > r1 && Math.min(...tm(r2, t2)) < at + dur + 0.15) out.push(`${sc.name}: член ${r2}:${t2} появляется раньше, чем дорисована стрелка (${at + dur})`);
+          }
+          for (const [ri, i, j, , at] of sc.strikes || []) if (Math.max(...tm(ri, [i, j])) > at) out.push(`${sc.name}: зачёркивание раньше членов`);
+          const end = Math.max(...sc.steps.map((s) => s[3]), ...sc.arrows.map((a) => a[4] + a[5]), ...(sc.strikes || []).map((s) => s[4] + s[5]));
+          if (end > 4.8) out.push(`${sc.name}: сцена кончается в ${end}, после названия (4,9)`);
+        }
+        return out;
+      });
+      ok(bad.length === 0, 'сцены заставки: всё появляется по порядку ' + bad.join('; '));
+      await ctx.close();
+    }
     const SCN = ['sum2ab', 'diff', 'dsq', 'fold', 'calc51', 'calc49'];
     const SPD = QUICK ? [['iphone15', 393, 852], ['ipadpro11', 834, 1194]] : [['iphone15', 393, 852], ['ipadpro11', 834, 1194], ['ipadpro11-land', 1194, 834], ['small', 360, 640], ['iphone15-land', 852, 393]];
     for (const [name, w, h] of SPD) {
