@@ -246,10 +246,22 @@ async function layoutOk(page, label, w) {
           for (const [ri, i, j, at] of sc.steps) for (let k = i; k <= j; k++) (when[ri + ':' + k] || (out.push(`${sc.name}: шаг вне строки ${ri}:${k}`), [])).push(at);
           for (const key in when) if (when[key].length !== 1) out.push(`${sc.name}: знак ${key} — шагов ${when[key].length}`);
           const tm = (ri, ti) => { const [i, j] = Array.isArray(ti) ? ti : [ti, ti]; let m = []; for (let k = i; k <= j; k++) m.push(when[ri + ':' + k][0]); return m; };
-          for (const [[r1, t1], [r2, t2], , , at, dur] of sc.arrows) {
+          const cls = (ri, k) => (sc.rows[ri].split(' ')[k].split('/')[1] || '');
+          for (const [[r1, t1], [r2, t2], , c, at, dur, res] of sc.arrows) {
             if (Math.max(...tm(r1, t1)) > at) out.push(`${sc.name}: стрелка в ${at} из знака, который ещё не появился`);
             if (r2 > r1 && Math.min(...tm(r2, t2)) < at + dur + 0.15) out.push(`${sc.name}: член ${r2}:${t2} появляется раньше, чем дорисована стрелка (${at + dur})`);
+            if (r2 === r1 && !res) out.push(`${sc.name}: у стрелки внутри строки (${at}) не указано, что из неё получилось`);
+            if (res) {
+              if (Math.min(...tm(res[0], [res[1], res[2]])) < at + dur + 0.15) out.push(`${sc.name}: член ${res} появляется раньше, чем дорисована его стрелка (${at + dur})`);
+              for (let k = res[1]; k <= res[2]; k++) if (cls(res[0], k) && cls(res[0], k) !== c) out.push(`${sc.name}: член ${res} не того цвета, что стрелка`);
+            }
           }
+          // в строке, которая получается умножением (стрелки с «что получилось»), у каждого цветного знака есть своя стрелка того же цвета
+          const resRows = new Set(sc.arrows.filter((a) => a[6]).map((a) => a[6][0]));
+          for (const ri of resRows) sc.rows[ri].split(' ').forEach((t, k) => {
+            const c = cls(ri, k); if (!c) return;
+            if (!sc.arrows.some((a) => a[3] === c && a[6] && a[6][0] === ri && k >= a[6][1] && k <= a[6][2])) out.push(`${sc.name}: у знака ${ri}:${k} «${t}» нет своей стрелки`);
+          });
           for (const [ri, i, j, , at] of sc.strikes || []) if (Math.max(...tm(ri, [i, j])) > at) out.push(`${sc.name}: зачёркивание раньше членов`);
           const end = Math.max(...sc.steps.map((s) => s[3]), ...sc.arrows.map((a) => a[4] + a[5]), ...(sc.strikes || []).map((s) => s[4] + s[5]));
           if (end > 4.8) out.push(`${sc.name}: сцена кончается в ${end}, после названия (4,9)`);
