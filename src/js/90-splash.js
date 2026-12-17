@@ -5,14 +5,16 @@
 const SPLASH_MS = 10000;
 // Сцены расписаны в секундах для 6-секундной заставки; при 10 секундах всё идёт медленнее в том же порядке.
 const SPLASH_TS = SPLASH_MS / 6000;
+const SPLASH_TAP_MS = 5000; // не раньше — пропуск касанием
 
-// Сцена — три строки; знаки «=» стоят в одну колонку (строка без «=» начинается правее колонки).
+// Сцена — три-четыре строки; знаки «=» стоят в одну колонку (строка без «=» начинается правее колонки).
 // Строка — знаки через пробел; приписка через «/»: c1 — янтарный, c2 — синий (цвет стрелки, откуда знак взялся),
 // Член, собранный из обоих (2ab), — обычного цвета: к нему сходятся обе стрелки.
 // Стрелка: [откуда, куда, высота изгиба, цвет, начало (с), длительность (с), что из неё получилось — [строка, с какого, по какой]];
 //   член появляется только после своей стрелки (это проверяет tools/check.js);
 //   точка — [строка, номер знака или [с какого, по какой], 't' сверху | 'b' снизу, сдвиг по x].
 // Зачёркивание: [строка, с какого знака, по какой, цвет, начало, длительность].
+// keep — какие стрелки остаются в последнем кадре (главные, не больше двух); остальные гаснут, как только появился их член.
 // steps — когда появляются знаки: [строка, с какого знака, по какой, время (с)]. Название и подпись — всегда в 4,9 и 5,2 с.
 const SCENES = [
   { name: 'sum2ab', // (a + b)(a + b) = a² + ab + ba + b² = a² + 2ab + b²: каждое слагаемое — после своего умножения; откуда 2ab
@@ -21,30 +23,36 @@ const SCENES = [
     arrows: [[[0, 1, 't', -2], [0, 6, 't'], 16, 'c1', 0.5, 0.45, [1, 0, 2]], [[0, 1, 't', 4], [0, 8, 't'], 58, 'c1', 1.25, 0.5, [1, 3, 5]],
       [[0, 3, 'b', -3], [0, 6, 'b'], 18, 'c2', 2.05, 0.45, [1, 6, 8]], [[0, 3, 'b', 3], [0, 8, 'b'], 34, 'c2', 2.8, 0.45, [1, 9, 11]],
       [[1, [4, 5], 'b'], [2, [4, 6], 't', -12], 20, 'c1', 3.6, 0.4], [[1, [7, 8], 'b'], [2, [4, 6], 't', 12], 20, 'c2', 3.7, 0.4]],
+    keep: [4, 5],
     steps: [[0, 0, 9, 0], [1, 0, 2, 1.15], [1, 3, 5, 1.95], [1, 6, 8, 2.7], [1, 9, 11, 3.45], [2, 0, 3, 3.6], [2, 4, 6, 4.3], [2, 7, 9, 4.45]] },
   { name: 'diff', // (x − 3)² = x² − 2·x·3 + 3² = x² − 6x + 9: квадрат первого, удвоенное произведение, квадрат второго — по порядку
     rows: ['( x/c1 − 3/c2 ) ²', '= x/c1 ²/c1 − 2 · x/c1 · 3/c2 + 3/c2 ²/c2', '= x/c1 ²/c1 − 6 x + 9/c2'],
     arrows: [[[0, 1, 'b', -3], [1, [1, 2], 't'], 18, 'c1', 0.5, 0.45], [[0, 1, 'b', 3], [1, 6, 't'], 18, 'c1', 1.3, 0.45],
-      [[0, 3, 'b', -3], [1, 8, 't'], 18, 'c2', 1.5, 0.45], [[0, 3, 't'], [1, [10, 11], 't'], 44, 'c2', 2.3, 0.6]],
+      [[0, 3, 'b', -3], [1, 8, 't'], 18, 'c2', 1.5, 0.45], [[0, 3, 't', -2], [1, [10, 11], 't'], 62, 'c2', 2.3, 0.6]],
+    keep: [0, 3],
     steps: [[0, 0, 5, 0], [1, 0, 2, 1.15], [1, 3, 8, 2.15], [1, 9, 11, 3.15], [2, 0, 2, 3.65], [2, 3, 5, 3.9], [2, 6, 7, 4.2]] },
   { name: 'dsq', // (a − b)(a + b) = a² + ab − ab − b² = a² − b²: от a — a·a, a·b (янтарные), от −b — −b·a, −b·b (синие); ab сокращаются
     rows: ['( a − b ) ( a + b )', '= a/c1 ²/c1 +/c1 a/c1 b/c1 −/c2 a/c2 b/c2 −/c2 b/c2 ²/c2', '= a/c1 ²/c1 − b/c2 ²/c2'],
     arrows: [[[0, 1, 't', -2], [0, 6, 't'], 16, 'c1', 0.5, 0.45, [1, 0, 2]], [[0, 1, 't', 4], [0, 8, 't'], 58, 'c1', 1.25, 0.5, [1, 3, 5]],
       [[0, 3, 'b', -3], [0, 6, 'b'], 18, 'c2', 2.05, 0.45, [1, 6, 8]], [[0, 3, 'b', 3], [0, 8, 'b'], 34, 'c2', 2.8, 0.45, [1, 9, 11]]],
     strikes: [[1, 4, 5, 'c1', 3.65, 0.35], [1, 7, 8, 'c2', 3.95, 0.35]],
+    keep: [],
     steps: [[0, 0, 9, 0], [1, 0, 2, 1.15], [1, 3, 5, 1.95], [1, 6, 8, 2.7], [1, 9, 11, 3.45], [2, 0, 5, 4.45]] },
   { name: 'fold', // x² + 6x + 9 = x² + 2·x·3 + 3² = (x + 3)²
     rows: ['x ² + 6 x + 9', '= x/c1 ²/c1 + 2 · x/c1 · 3/c2 + 3/c2 ²/c2', '= ( x/c1 + 3/c2 ) ²'],
     arrows: [[[1, [1, 2], 'b'], [2, 2, 't'], 20, 'c1', 2.9, 0.6], [[1, [10, 11], 'b'], [2, 4, 't'], 26, 'c2', 3.75, 0.7]],
+    keep: [0, 1],
     steps: [[0, 0, 6, 0], [1, 0, 2, 0.9], [1, 9, 11, 1.5], [1, 3, 8, 2.1], [2, 0, 2, 3.7], [2, 3, 6, 4.65]] },
   { name: 'calc51', // 51² = (50 + 1)² = 50² + 2·50·1 + 1² = 2601 (2500 + 100 + 1 — в уме)
-    rows: ['51 ² = ( 50/c1 + 1/c2 ) ²', '= 50/c1 ²/c1 + 2 · 50/c1 · 1/c2 + 1/c2 ²/c2', '= 2601'],
-    arrows: [[[0, 4, 'b', -3], [1, [1, 2], 't'], 20, 'c1', 0.8, 0.45], [[0, 4, 'b', 3], [1, 6, 't'], 20, 'c1', 1.6, 0.45],
-      [[0, 6, 'b', -3], [1, 8, 't'], 20, 'c2', 1.8, 0.45], [[0, 6, 't'], [1, [10, 11], 't'], 44, 'c2', 2.6, 0.6]],
-    steps: [[0, 0, 1, 0], [0, 2, 8, 0.4], [1, 0, 2, 1.45], [1, 3, 8, 2.45], [1, 9, 11, 3.45], [2, 0, 1, 4.1]] },
+    rows: ['51 ²', '= ( 50/c1 + 1/c2 ) ²', '= 50/c1 ²/c1 + 2 · 50/c1 · 1/c2 + 1/c2 ²/c2', '= 2601'],
+    arrows: [[[1, 2, 'b', -3], [2, [1, 2], 't'], 20, 'c1', 0.8, 0.45], [[1, 2, 'b', 3], [2, 6, 't'], 20, 'c1', 1.6, 0.45],
+      [[1, 4, 'b', -3], [2, 8, 't'], 20, 'c2', 1.8, 0.45], [[1, 4, 't', -2], [2, [10, 11], 't'], 64, 'c2', 2.6, 0.6]],
+    keep: [0, 3],
+    steps: [[0, 0, 1, 0], [1, 0, 6, 0.4], [2, 0, 2, 1.45], [2, 3, 8, 2.45], [2, 9, 11, 3.45], [3, 0, 1, 4.1]] },
   { name: 'calc49', // 49·51 = (50 − 1)(50 + 1) = 50² − 1² = 2499
     rows: ['49 · 51', '= ( 50/c1 − 1/c2 ) ( 50/c1 + 1/c2 )', '= 50/c1 ²/c1 − 1/c2 ²/c2 = 2499'],
     arrows: [[[1, 2, 'b'], [2, [1, 2], 't'], 22, 'c1', 1.5, 0.7], [[1, 4, 'b'], [2, [4, 5], 't'], 22, 'c2', 2.6, 0.7]],
+    keep: [0, 1],
     steps: [[0, 0, 2, 0], [1, 0, 10, 0.6], [2, 0, 2, 2.4], [2, 3, 5, 3.5], [2, 6, 7, 4.3]] },
 ];
 function splashPick() {
@@ -76,7 +84,7 @@ function splashRun() {
     if (a.k === 'par' && b.k === 'v' || a.k === 'v' && b.k === 'par') return 4;
     return 2;
   };
-  const YS = [100, 196, 292];
+  const YS = sc.rows.map((r, i) => 100 + 96 * i);
   const rows = sc.rows.map((src, ri) => {
     const toks = src.split(' ').map((s) => { const [t, c] = s.split('/'); return { t, k: kind(t), c: c || '' }; });
     toks.forEach((o) => {
@@ -106,8 +114,6 @@ function splashRun() {
       x += o.w;
     });
   });
-  const wmax = maxX - minX;
-  if (wmax > 320) g.setAttribute('transform', `translate(170 170) scale(${(320 / wmax).toFixed(3)}) translate(-170 -170)`);
   // точки стрелок: середина знака (или группы знаков), над ним или под ним
   const pt = ([ri, ti, side, dx]) => {
     const r = rows[ri], [i, j] = Array.isArray(ti) ? ti : [ti, ti];
@@ -116,17 +122,20 @@ function splashRun() {
     const hasSq = r.toks.slice(i, j + 1).some((o) => o.k === 'sq');
     return { x, y: side === 't' ? r.y - (hasSq ? 52 : 42) : r.y + 10, side };
   };
-  const arrows = sc.arrows.map(([a, b, h, cls, at, dur]) => {
+  const arrows = sc.arrows.map(([a, b, h, cls, at, dur], ai) => {
     const p = pt(a), q = pt(b);
     // со строки на следующую: изгиб не больше половины промежутка, иначе вместо стрелки — петля
     if (p.side === 'b' && q.side === 't' && q.y > p.y) h = Math.min(h, (q.y - p.y) * 0.5);
     const dy1 = p.side === 't' ? -h : h, dy2 = q.side === 't' ? -h : h;
-    const c1 = { x: p.x + (q.x - p.x) * 0.12, y: p.y + dy1 }, c2 = { x: q.x - (q.x - p.x) * 0.12, y: q.y + dy2 };
+    // со строки на строку — уходит и приходит отвесно, чтобы не задевать соседние знаки (степени торчат вверх)
+    const down = p.side === 'b' && q.side === 't' && q.y > p.y, kx = down ? 0 : 0.12;
+    const c1 = { x: p.x + (q.x - p.x) * kx, y: p.y + dy1 }, c2 = { x: q.x - (q.x - p.x) * kx, y: q.y + dy2 };
     const line = mk('path', { class: cls, d: `M${p.x.toFixed(1)} ${p.y.toFixed(1)} C${c1.x.toFixed(1)} ${c1.y.toFixed(1)} ${c2.x.toFixed(1)} ${c2.y.toFixed(1)} ${q.x.toFixed(1)} ${q.y.toFixed(1)}` });
     const ang = Math.atan2(q.y - c2.y, q.x - c2.x), L = 11, sp = 0.5;
     const e = (k) => `${(q.x - L * Math.cos(ang + k)).toFixed(1)} ${(q.y - L * Math.sin(ang + k)).toFixed(1)}`;
     const head = mk('path', { class: cls, d: `M${e(-sp)} L${q.x.toFixed(1)} ${q.y.toFixed(1)} L${e(sp)}` });
-    return { line, head, at, dur };
+    line.dataset.arrow = head.dataset.arrow = String(ai);
+    return { line, head, at, dur, keep: (sc.keep || []).includes(ai) };
   });
   // зачёркивание: чуть наклонная черта поверх членов, тоже «рукой»
   const strikes = (sc.strikes || []).map(([ri, i, j, cls, at, dur]) => {
@@ -134,8 +143,16 @@ function splashRun() {
     const line = mk('path', { class: cls + ' strike', d: `M${(a.x - 3).toFixed(1)} ${(r.y - 8).toFixed(1)} L${(b.x + b.w + 3).toFixed(1)} ${(r.y - 26).toFixed(1)}` });
     return { line, at, dur };
   });
+  for (const a of arrows) if (a.keep) a.line.dataset.keep = a.head.dataset.keep = '1';
+  // рамка рисунка — по содержимому: сцена крупная и стоит по центру, без пустых полей сверху и снизу
+  const bb = g.getBBox(), pad = 8;
+  svg.setAttribute('viewBox', [bb.x - pad, bb.y - pad, bb.width + 2 * pad, bb.height + 2 * pad].map((v) => v.toFixed(1)).join(' '));
   const title = document.getElementById('spTitle'), sub = document.getElementById('spSub');
-  if (reduce || typeof svg.animate !== 'function') return;
+  if (reduce || typeof svg.animate !== 'function') {
+    // последний кадр: остаются только главные стрелки
+    for (const a of arrows) if (!a.keep) a.line.style.display = a.head.style.display = 'none';
+    return;
+  }
   const T = (sec) => sec * SPLASH_TS * 1000;
   const fade = (els, at, dy) => els.forEach((el, k) => el.animate([{ opacity: 0, transform: `translateY(${dy === undefined ? 8 : dy}px)` }, { opacity: 1, transform: 'none' }],
     { duration: 600, delay: T(at + k * 0.07), easing: 'ease-out', fill: 'both' }));
@@ -150,6 +167,8 @@ function splashRun() {
   for (const a of arrows) {
     draw(a.line, T(a.at), T(a.dur), 'cubic-bezier(.45,.05,.35,1)');
     draw(a.head, T(a.at + a.dur), 300, 'ease-out');
+    // стрелка сделала своё (её член появился) — гаснет, чтобы в кадре не копились линии
+    if (!a.keep) for (const el of [a.line, a.head]) el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 450, delay: T(a.at + a.dur + 0.55), easing: 'ease-in', fill: 'forwards' });
   }
   for (const s of strikes) draw(s.line, T(s.at), T(s.dur), 'ease-in-out');
   const seen = new Set();
@@ -190,5 +209,17 @@ function splashHide() {
     splashWaiters.splice(0).forEach((fn) => fn());
   };
   Promise.all([loaded, fonts, icon, minTime]).then(finish, finish);
+  // пропуск: когда всё загрузилось и прошло 5 секунд, внизу появляется «Коснитесь, чтобы начать»; до этого касание ничего не делает
+  let canTap = false;
+  const tap = () => { if (canTap) finish(); };
+  if (el) {
+    el.addEventListener('click', tap);
+    document.addEventListener('keydown', (e) => { if (!splashGone && (e.key === 'Enter' || e.key === ' ')) tap(); });
+    Promise.all([loaded, fonts, icon, new Promise((r) => setTimeout(r, Math.max(0, SPLASH_TAP_MS - performance.now())))]).then(() => {
+      if (splashGone) return;
+      canTap = true;
+      el.classList.add('tap');
+    });
+  }
   setTimeout(finish, 15000); // что бы ни случилось, заставка не останется навсегда
 }
