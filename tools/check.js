@@ -60,6 +60,13 @@ async function layoutOk(page, label, w) {
   await new Promise((r) => server.listen(0, '127.0.0.1', r));
   const url = `http://127.0.0.1:${server.address().port}/`;
   const browser = await chromium.launch();
+  // в обычных проверках заставка убирается сразу (она держится 10 секунд); её саму проверяет блок «заставка» в конце
+  const _newContext = browser.newContext.bind(browser);
+  browser.newContext = async (o) => {
+    const ctx = await _newContext(o);
+    if (!(o && o.splash)) await ctx.addInitScript(() => document.addEventListener('DOMContentLoaded', () => { const e = document.getElementById('splash'); if (e) e.remove(); }));
+    return ctx;
+  };
   put('2026-01-01·aaaaaaaa');
 
   // ---------- вид: все экраны на всех устройствах ----------
@@ -221,6 +228,73 @@ async function layoutOk(page, label, w) {
     await page.reload();
     ok(await page.isVisible('#inName'), 'без интернета приложение открывается');
     await ctx.close();
+  }
+
+  // ---------- заставка ----------
+  {
+    const SCN = ['sum2ab', 'diff', 'dsq', 'fold', 'calc51', 'calc49'];
+    const SPD = QUICK ? [['iphone15', 393, 852], ['ipadpro11', 834, 1194]] : [['iphone15', 393, 852], ['ipadpro11', 834, 1194], ['ipadpro11-land', 1194, 834], ['small', 360, 640], ['iphone15-land', 852, 393]];
+    for (const [name, w, h] of SPD) {
+      for (const scheme of ['light', 'dark']) {
+        const ctx = await browser.newContext({ viewport: { width: w, height: h }, colorScheme: scheme, reducedMotion: 'reduce', deviceScaleFactor: 1, splash: true });
+        const page = await ctx.newPage();
+        const errs = []; page.on('pageerror', (e) => errs.push(String(e)));
+        const L = `заставка ${name} ${scheme}`;
+        for (let k = 1; k <= 6; k++) {
+          await page.goto(url + '?scene=' + k);
+          await page.waitForTimeout(300);
+          const r = await page.evaluate(() => {
+            const sp = document.getElementById('splash'), svg = document.getElementById('spEx');
+            const vb = svg.getBoundingClientRect(), g = svg.querySelector('g').getBoundingClientRect();
+            const t = document.getElementById('spTitle').getBoundingClientRect(), bar = document.querySelector('.sp-bar').getBoundingClientRect();
+            const W = innerWidth, H = innerHeight;
+            const pts = [[1, 1], [W - 2, 1], [1, H - 2], [W - 2, H - 2], [W / 2, H - 2]];
+            return { scene: svg.dataset.scene, texts: svg.querySelectorAll('text').length, paths: svg.querySelectorAll('path').length,
+              cover: pts.every(([x, y]) => sp.contains(document.elementFromPoint(x, y))), bg: getComputedStyle(sp).backgroundColor,
+              inside: g.left >= -1 && g.right <= W + 1 && g.top >= -1, below: t.top >= g.bottom - 6 && bar.bottom <= H,
+              title: getComputedStyle(document.getElementById('spTitle')).opacity, anim: document.getAnimations().filter((a) => a.playState === 'running').length };
+          });
+          ok(r.scene === SCN[k - 1], `${L}: ?scene=${k} — сцена ${SCN[k - 1]} (${r.scene})`);
+          ok(r.texts >= 10 && r.paths >= 4, `${L} ${k}: пример и стрелки на месте (${r.texts}, ${r.paths})`);
+          ok(r.cover, `${L} ${k}: фон заставки на весь экран, до самого низа`);
+          ok(!/rgba\(.*, 0\)|transparent/.test(r.bg), `${L} ${k}: фон непрозрачный`);
+          ok(r.inside && r.below, `${L} ${k}: пример помещается, название и полоса под ним`);
+          ok(r.title === '1' && r.anim === 0, `${L} ${k}: «уменьшение движения» — сразу последний кадр (${r.title}, ${r.anim})`);
+          if (['iphone15', 'ipadpro11', 'ipadpro11-land'].includes(name)) await page.screenshot({ path: path.join(WORK, `splash-${name}-${scheme}-${k}.png`) });
+        }
+        ok(errs.length === 0, `${L}: без ошибок JS ${errs.join('; ')}`);
+        await ctx.close();
+      }
+    }
+    // сцена каждый раз другая
+    {
+      const ctx = await browser.newContext({ viewport: { width: 393, height: 852 }, reducedMotion: 'reduce', splash: true });
+      const page = await ctx.newPage();
+      const seen = [];
+      for (let i = 0; i < 8; i++) { await page.goto(url); await page.waitForTimeout(150); seen.push(await page.evaluate(() => document.getElementById('spEx').dataset.scene)); }
+      ok(seen.every((s, i) => s && (!i || s !== seen[i - 1])), 'при каждом запуске сцена не та же, что в прошлый раз: ' + seen.join(' '));
+      await ctx.close();
+    }
+    // живая заставка: анимация идёт, 10 секунд, потом исчезает; первый экран под ней уже готов
+    {
+      const ctx = await browser.newContext({ viewport: { width: 393, height: 852 }, deviceScaleFactor: 2, splash: true });
+      const page = await ctx.newPage();
+      const errs = []; page.on('pageerror', (e) => errs.push(String(e)));
+      await page.goto(url + '?scene=1');
+      await page.waitForTimeout(400);
+      const hidden = await page.evaluate(() => [...document.querySelectorAll('#spEx path')].every((p) => getComputedStyle(p).opacity === '0'));
+      ok(hidden, 'до своего начала стрелки полностью скрыты (без точек)');
+      await page.waitForTimeout(2600);
+      await page.screenshot({ path: path.join(WORK, 'splash-live-3s.png') });
+      await page.waitForTimeout(6000);
+      await page.screenshot({ path: path.join(WORK, 'splash-live-9s.png') });
+      ok(await page.evaluate(() => !!document.getElementById('splash') && !window.__app.splashGone() && performance.now() < 9900), 'заставка держится 10 секунд');
+      ok(await page.isVisible('#inName'), 'первый экран загружен под заставкой');
+      await page.waitForFunction(() => !document.getElementById('splash'), null, { timeout: 4000 }).catch(() => {});
+      ok(await page.evaluate(() => !document.getElementById('splash') && window.__app.splashGone() && performance.now() >= 9990), 'после 10 секунд заставка плавно исчезает');
+      ok(errs.length === 0, 'живая заставка: без ошибок JS ' + errs.join('; '));
+      await ctx.close();
+    }
   }
 
   await browser.close();
