@@ -2,8 +2,8 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="app-build" content="2026-12-24·095ac0b6">
-<meta name="app-version" content="8">
+<meta name="app-build" content="2026-12-24·e883aca8">
+<meta name="app-version" content="9">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#F5F3EE" media="(prefers-color-scheme: light)">
@@ -272,6 +272,7 @@ sup{font-size:.62em;line-height:0;vertical-align:.75em;margin-left:.03em}
 /* ---------- первое открытие ---------- */
 .start{display:flex;flex-direction:column;gap:14px;padding-top:4vh}
 .start .logo{font-family:var(--f-display);font-size:34px;line-height:1.15;text-align:center}
+.start .lead{margin:-4px 0 0;text-align:center;color:var(--muted);font-size:16px;text-wrap:balance}
 .start .fml{font-size:21px;text-align:center;line-height:1.9}
 input.text,textarea.text{display:block;width:100%;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:18px;outline:none}
 input.text:focus,textarea.text:focus{border-color:var(--accent-ink)}
@@ -293,15 +294,40 @@ textarea.text{min-height:120px;font-size:16px;resize:vertical;font-family:ui-mon
 .plist{display:flex;flex-direction:column;gap:6px}
 .plist .btn{justify-content:space-between}
 .small{font-size:14px;color:var(--muted)}
-@media (max-width:370px){.mx{font-size:24px}html.isroot .ab-title{font-size:22px}}
-/* название темы целиком на узком телефоне: мельче и до трёх строк, высота шапки одна для всех тем */
-@media (max-width:389px){
+@media (max-width:370px){.mx{font-size:24px}}
+/* в шапке три кнопки: на узком телефоне они ýже, а заголовок мельче */
+@media (max-width:389px){.tools{gap:5px}html.isroot .tools .tgl:not(.ic){padding-inline:8px;font-size:14px}html.isroot .ab-title{font-size:21px}}
+@media (max-width:349px){html.isroot .ab-title{font-size:18px}html.isroot .tools .tgl:not(.ic){padding-inline:6px}}
+/* название темы целиком на телефоне: мельче и до трёх строк (на самом узком — до четырёх), высота шапки одна для всех тем */
+@media (max-width:430px){
   html.train .appbar{min-height:calc(62px + env(safe-area-inset-top))}
   html.train .ab-title{font-size:14px;line-height:1.15;max-height:3.5em}
   html.train .tools .tgl{padding-inline:9px}
 }
-@media (max-width:349px){html.train .ab-title{font-size:12.5px;letter-spacing:-.01em}html.train .tools .tgl{padding-inline:7px}}
+@media (max-width:389px){html.train .tools .tgl{padding-inline:7px;font-size:14px}}
+@media (max-width:349px){html.train .appbar{gap:4px;padding-right:8px}html.train .ab-back{margin-right:2px}html.train .ab-title{font-size:12px;letter-spacing:-.015em;max-height:4.7em}html.train .tools{gap:3px}html.train .tools .tgl{padding-inline:4px;font-size:12.5px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* ---------- языки, первый запуск, установка ---------- */
+.sheet.full{top:0;width:100%;max-height:none;border-radius:0;transform:none;left:0;
+  padding:calc(24px + env(safe-area-inset-top)) max(16px,env(safe-area-inset-right),(100% - 560px)/2) 0 max(16px,env(safe-area-inset-left),(100% - 560px)/2)}
+.sheet h1{font-family:var(--f-display);font-weight:600;font-size:30px;line-height:1.15;margin:0}
+.langs{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:10px}
+.lang{font-weight:500;padding-inline:8px}
+.lang[aria-pressed="true"]{border-color:var(--accent-ink);background:var(--accent-soft);color:var(--accent-ink);font-weight:700}
+.sheet-foot{position:sticky;bottom:0;margin-top:auto;padding:12px 0 calc(16px + env(safe-area-inset-bottom));background:var(--paper)}
+.pic{width:24px;height:24px;fill:currentColor;flex:none}
+.pic .l{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.inst-pic{width:88px;height:88px;border-radius:22px;background:var(--accent-soft);color:var(--accent-ink);display:grid;place-items:center}
+.inst-pic .pic{width:56px;height:56px}
+.inst-pic .l{stroke-width:1.4}
+.inst-ok{display:flex;align-items:center;gap:8px;font-weight:600;color:var(--ok);margin:0}
+.steps{margin:0;padding:0;list-style:none;counter-reset:st;display:flex;flex-direction:column;gap:12px}
+.steps li{counter-increment:st;display:flex;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.steps li::before{content:counter(st);flex:none;width:28px;height:28px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-weight:700;font-size:16px;line-height:28px;text-align:center}
+.steps li>span{min-width:0;overflow-wrap:anywhere}
+.steps .pic{width:28px;height:28px;vertical-align:-8px;padding:3px;border-radius:8px;background:var(--accent-soft);color:var(--accent-ink)}
+h1:lang(zh-Hans),h2:lang(zh-Hans),h3:lang(zh-Hans){line-height:1.4}
 
 /* ---------- заставка ----------
    Короткое решение «как в тетради»: три строки, знаки «=» в одну колонку, стрелки «рисует рука».
@@ -320,7 +346,7 @@ html.upd #splash{display:none}
 .sp-ex text.v{font-family:"Times New Roman",Times,serif;font-style:italic;font-weight:400;font-size:62px}
 .sp-ex text.op{font-family:var(--f-body);font-weight:400;font-size:44px}
 .sp-ex text.par{font-weight:400}
-.sp-ex text.mul{font-size:38px;font-weight:700}
+.sp-ex text.mul{font-size:38px;font-weight:700} .sp-ex text.x{font-weight:400}
 .sp-ex text.sq{font-size:31px}
 .sp-ex .c1{fill:var(--sp-a1)} .sp-ex .c2{fill:var(--sp-a2)}
 .sp-ex path{fill:none;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
@@ -330,7 +356,7 @@ html.upd #splash{display:none}
 .sp-title{font-family:var(--f-display);font-weight:600;font-size:42px;line-height:1.1;color:var(--accent);margin-top:14px;opacity:0;white-space:nowrap}
 .sp-t2{display:block;font-size:21px;line-height:1.3;margin-top:2px;color:var(--ink)}
 .sp-sub{font-size:14px;font-weight:500;line-height:1.45;color:var(--muted);opacity:0;max-width:30em;margin-top:4px}
-.sp-title span.sp-t2,.sp-sub span{white-space:nowrap}
+.sp-title span.sp-t2{white-space:nowrap}
 @media (min-width:700px) and (min-height:700px){.sp-in{width:min(620px,80vw)}.sp-title{font-size:58px}.sp-t2{font-size:28px}.sp-sub{font-size:17px;white-space:nowrap}}
 .sp-bar{width:58%;height:5px;border-radius:99px;background:var(--grid);overflow:hidden;margin-top:18px}
 .sp-bar>i{display:block;height:100%;width:0;border-radius:99px;background:var(--amber);animation:sp-load 10s cubic-bezier(.3,.6,.4,1) forwards}
@@ -354,17 +380,19 @@ html.upd #splash{display:none}
 <div id="splash" role="img" aria-label="Формулы сокращённого умножения — загрузка">
   <div class="sp-in">
     <svg class="sp-ex" id="spEx" viewBox="0 0 340 310" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg>
-    <div class="sp-title" id="spTitle">Формулы<span class="sp-t2">сокращённого умножения</span></div>
-    <div class="sp-sub" id="spSub"><span>Квадрат суммы</span> · <span>Квадрат разности</span> · <span>Разность квадратов</span></div>
+    <div class="sp-title" id="spTitle" lang="ru">Формулы<span class="sp-t2">сокращённого умножения</span></div>
+    <div class="sp-sub" id="spSub">Квадрат суммы · Квадрат разности · Разность квадратов</div>
     <div class="sp-bar" aria-hidden="true"><i></i></div>
   </div>
   <div class="sp-tap" aria-hidden="true">Коснитесь, чтобы начать</div>
 </div>
+<!-- Подписи здесь — русские, как в версии 8; на выбранный язык их меняет drawLang() (42-setup.js) при запуске. -->
 <header class="appbar" id="appbar">
   <button type="button" class="ab-back" id="abBack" aria-label="Назад" hidden><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
   <div class="ab-title" id="abTitle">Формулы</div>
   <div class="tools">
     <button type="button" class="tgl" id="tF">Формулы</button>
+    <button type="button" class="tgl ic" id="tSet" aria-label="Настройки" title="Настройки"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h8M17.5 7H20M4 17h3M12.5 17H20"/><circle cx="14.75" cy="7" r="2.6"/><circle cx="9.75" cy="17" r="2.6"/></svg></button>
     <button type="button" class="tgl ic" id="tMe" aria-label="Ученик и прогресс" title="Ученик и прогресс"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 20.5c1.2-3.8 4-5.6 7.5-5.6s6.3 1.8 7.5 5.6"/></svg></button>
   </div>
 </header>
@@ -638,6 +666,885 @@ function render(node) { const r = rn(node); return (r.neg ? MINUS : '') + r.h; }
 function plain(html) {
   return html.replace(/<sup>(\d+)<\/sup>/g, '^$1').replace(/<span class="fr[^"]*"><span>/g, '[').replace(/<\/span><span>/g, '/').replace(/<[^>]+>/g, '');
 }
+
+/* ===== js/02-l10n.js ===== */
+// ===================== Языки: правила и функции =====================
+// Общий файл тренажёров: перенесён из Averages (репозиторий numbers, версия 8) без изменений, про дроби ничего не знает — брать как есть.
+//   L10N.list            — языки и их названия на них самих;  L10N.detect(navigator.languages) — язык устройства
+//   L10N.rules[язык]     — запись: десятичный знак, разряды, × ÷, деньги, перечисление, союз, порядковые, формы числа
+//   L10N.num / money / list / join / ord / count — число, сумма, «5; 7», «5 и 7», «3-е», «72 балла»
+//   L10N.add(язык, словарь), L10N.say(язык интерфейса, язык заданий, ключ, подстановки) — фразы
+//   L10N.number / numbers — разбор ввода: точка и запятая при любом языке, любой обычный разделитель и союз
+// Фраза — строка с {подстановками}. Варианты: { same, mix } — языки совпали (термины склоняются) или различаются
+// (термины вставлены как есть); { one, few, many, other } — форма по числу n.
+// Нет перевода — ошибка: она попадает в L10N.missing и валит проверку (tools/lang-test.js); на экране — сам ключ.
+window.L10N = (function () {
+  'use strict';
+  var NB = '\u00a0', NNB = '\u202f';
+  var list = [
+    { id: 'ru', name: 'Русский', html: 'ru' },
+    { id: 'en-GB', name: 'English (UK)', html: 'en-GB' },
+    { id: 'en-US', name: 'English (US)', html: 'en-US' },
+    { id: 'de', name: 'Deutsch', html: 'de' },
+    { id: 'fr', name: 'Français', html: 'fr' },
+    { id: 'es', name: 'Español', html: 'es' },
+    { id: 'zh', name: '中文', html: 'zh-Hans' }
+  ];
+  var ids = list.map(function (l) { return l.id; });
+  function has(id) { return ids.indexOf(id) > -1; }
+  function html(id) { return list[ids.indexOf(id)].html; }
+  function base(id) { return id.slice(0, 2); }
+
+  // Первый подходящий из языков устройства. en-US → US, прочие английские → UK; любой es, любой zh; ничего нет → UK.
+  function detect(langs) {
+    for (var i = 0; i < (langs || []).length; i++) {
+      var l = String(langs[i]).toLowerCase().replace(/_/g, '-'), b = l.split('-')[0];
+      if (b === 'en') return /^en(-[a-z]{4})?-us\b/.test(l) ? 'en-US' : 'en-GB';
+      if (has(b)) return b;
+    }
+    return 'en-GB';
+  }
+
+  function onePlural(n) { return n === 1 ? 'one' : 'other'; }
+  // groupMin — с какого числа цифр отделять разряды (по-испански 3600, но 36 000)
+  var rules = {
+    'ru': { dec: ',', group: NB, groupMin: 4, mul: '·', div: ':', sign: '₽', money: '{v}' + NB + '{s}', sep: '; ', and: ' и ', ord: '{n}-е',
+      plural: function (n) { var d = n % 10, h = n % 100; return n % 1 ? 'few' : h >= 11 && h <= 14 ? 'many' : d === 1 ? 'one' : d >= 2 && d <= 4 ? 'few' : 'many'; } },
+    'en-GB': { dec: '.', group: ',', groupMin: 4, mul: '×', div: '÷', sign: '£', money: '{s}{v}', sep: ', ', and: ' and ', plural: onePlural, ord: null },
+    'en-US': { dec: '.', group: ',', groupMin: 4, mul: '×', div: '÷', sign: '$', money: '{s}{v}', sep: ', ', and: ' and ', plural: onePlural, ord: null },
+    'de': { dec: ',', group: '.', groupMin: 4, mul: '·', div: ':', sign: '€', money: '{v}' + NB + '{s}', sep: '; ', and: ' und ', plural: onePlural, ord: '{n}.' },
+    'fr': { dec: ',', group: NNB, groupMin: 4, mul: '×', div: '÷', sign: '€', money: '{v}' + NB + '{s}', sep: NNB + '; ', and: ' et ', ord: '{n}ᵉ',
+      plural: function (n) { return Math.abs(n) < 2 ? 'one' : 'other'; } },
+    'es': { dec: ',', group: NB, groupMin: 5, mul: '·', div: ':', sign: '€', money: '{v}' + NB + '{s}', sep: '; ', and: ' y ', plural: onePlural, ord: '{n}.º' },
+    'zh': { dec: '.', group: '', groupMin: 99, mul: '×', div: '÷', sign: '元', money: '{v}' + NB + '{s}', sep: '、', and: '和', plural: function () { return 'other'; }, ord: '{n}' }
+  };
+
+  function num(id, v) {
+    var r = rules[id], s = String(Math.round(Math.abs(v) * 100) / 100).split('.');
+    if (s[0].length >= r.groupMin) s[0] = s[0].replace(/\B(?=(\d{3})+$)/g, r.group);
+    return (v < 0 ? '−' : '') + s.join(r.dec);
+  }
+  function money(id, v) { return rules[id].money.replace('{v}', num(id, v)).replace('{s}', rules[id].sign); }
+  function sepList(id, vals) { return vals.map(function (v) { return num(id, v); }).join(rules[id].sep); }
+  // «a, b и c»: союз — перед последним
+  function join(id, words) {
+    if (words.length < 2) return words.join('');
+    return words.slice(0, -1).join(id === 'zh' ? '、' : ', ') + rules[id].and + words[words.length - 1];
+  }
+  function ord(id, k) {
+    if (rules[id].ord) return rules[id].ord.replace('{n}', k);
+    var h = k % 100, d = k % 10;
+    return k + (h > 10 && h < 14 ? 'th' : d === 1 ? 'st' : d === 2 ? 'nd' : d === 3 ? 'rd' : 'th');
+  }
+  function form(id, n, forms) {
+    var f = forms[rules[id].plural(n)];
+    return f === undefined ? forms.other : f;
+  }
+  // число со словом: forms — { one: '{v} балл', few: '{v} балла', … }
+  function count(id, n, forms) { return form(id, n, forms).replace('{v}', num(id, n)); }
+  function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+
+  // ---------- словари ----------
+  var dict = {}, missing = [];
+  // французский: неразрывный пробел перед : ; ? ! и внутри « »
+  function typo(id, v) {
+    if (id !== 'fr') return v;
+    if (typeof v === 'string') return v.replace(/ ([:»])/g, NB + '$1').replace(/ ([;?!])/g, NNB + '$1').replace(/« /g, '«' + NB);
+    var o = {}; for (var k in v) o[k] = typo(id, v[k]); return o;
+  }
+  function add(id, words) { dict[id] = dict[id] || {}; for (var k in words) dict[id][k] = typo(id, words[k]); }
+  function lost(id, key) { var m = id + ': ' + key; if (missing.indexOf(m) < 0) missing.push(m); return '[' + key + ']'; }
+  function word(id, key) { var v = dict[id] && dict[id][key]; return v === undefined ? lost(id, key) : v; }
+  function say(ui, task, key, p) {
+    var v = word(ui, key);
+    if (v && v.same !== undefined) v = base(ui) === base(task) ? v.same : v.mix;
+    if (v && typeof v === 'object') v = form(ui, p && p.n, v);
+    if (typeof v !== 'string') return lost(ui, key);
+    return v.replace(/\{(\w+)\}/g, function (m, k) { return p && p[k] !== undefined ? p[k] : lost(ui, key + ' {' + k + '}'); });
+  }
+
+  // ---------- разбор ввода ----------
+  // Полноширинные цифры и знаки → обычные; любые пробелы → пробел.
+  function plain(s) {
+    return String(s).replace(/[\uff01-\uff5e]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 0xfee0); })
+      .replace(/[\s\u00a0\u202f\u2007\u2009\u3000]/g, ' ').replace(/。/g, '.');
+  }
+  // Одно число: десятичный знак — точка или запятая при любом языке.
+  function number(s) {
+    s = plain(s).replace(/ /g, '').replace(',', '.');
+    return s === '' ? NaN : Number(s);
+  }
+  // Несколько целых чисел. Разделяют запятая, точка с запятой, 、 , пробел или союз. Но пробел бывает и внутри числа:
+  // «2 000». Он считается частью числа, если после него ровно три цифры. Запись двусмысленная («100 200» — это 100200
+  // или 100 и 200?) — выбираем прочтение, все числа которого есть среди have; подходят оба — то, где чисел меньше.
+  function numbers(s, have) {
+    have = have || [];
+    var out = [];
+    plain(s).replace(/、|&|(^|[\s\d])(?:и|and|und|et|y|e)(?=[\s\d]|$)|[和与跟及]/gi, function (m, p) { return (p || '') + ','; })
+      .split(/[,;]+/).forEach(function (part) {
+        var tk = part.trim().split(/\s+/).filter(Boolean), best = null;
+        if (!tk.length) return;
+        (function walk(i, acc) {
+          if (i === tk.length) {
+            var miss = acc.filter(function (v) { return have.indexOf(v) === -1; }).length;
+            if (!best || miss < best.miss || (miss === best.miss && acc.length < best.vals.length)) best = { miss: miss, vals: acc.slice() };
+            return;
+          }
+          var j = i, txt = tk[i];
+          acc.push(Number(txt)); walk(i + 1, acc); acc.pop();
+          if (!/^\d{1,3}$/.test(txt)) return;
+          while (j + 1 < tk.length && /^\d{3}$/.test(tk[j + 1])) { j++; txt += tk[j]; acc.push(Number(txt)); walk(j + 1, acc); acc.pop(); }
+        })(0, []);
+        out = out.concat(best.vals);
+      });
+    return out;
+  }
+
+  return { list: list, ids: ids, has: has, html: html, base: base, detect: detect, rules: rules, num: num, money: money, sepList: sepList, join: join,
+    ord: ord, count: count, cap: cap, add: add, word: word, say: say, dict: dict, missing: missing, number: number, numbers: numbers };
+})();
+
+/* ===== js/04-words-shared.js ===== */
+// ===================== Общие фразы тренажёров =====================
+// Один файл на все тренажёры этого вида (Fractions, Decimals, Negative Numbers, Exponents, Surds, Algebra Basics): переносить
+// вместе с 02-l10n.js, без правок. Про темы и задания здесь ничего нет — это в словаре приложения (05-words.js).
+// Подставляются сами (sayIn, 34-lang.js): {app} — название приложения, {code} — начало кода прогресса («FRC1.»), {m} — сколько верных
+// подряд нужно. Русский текст — тот же, что в версии 6; ru — на «вы», остальные — на «ты».
+// Настройки и установка — из Averages: названия кнопок сверены со справкой Apple, Google и Microsoft, по памяти не менять.
+// Знаки в инструкциях: [dots] [dotsv] [share] [plus] — рисунки, их подставляет 42-setup.js.
+(function (L) {
+  'use strict';
+  L.add('ru', {
+    tabProg: 'Программа', tabMix: 'Микс', navLabel: 'Разделы', meBtn: 'Ученик и прогресс', closeX: 'Закрыть', splashLoading: '{app} — загрузка',
+    tasksN: { one: '{n} задание', few: '{n} задания', many: '{n} заданий' }, tasksW: { one: 'задание', few: 'задания', many: 'заданий' },
+    ofN: '{a} из {b}', pct: '{n}%', levelLine: 'Уровень {n} · {t}',
+    whoName: 'Как вас зовут?', whoNote: 'Имя увидит репетитор, когда вы отправите ему прогресс.', name: 'Имя', start: 'Начать', haveCode: 'У меня есть код прогресса', typeName: 'Напишите имя',
+    today: 'Сегодня', statRight: 'верно', statMin: 'мин', masteredToday: 'Освоено сегодня', shareBtn: 'Отправить прогресс репетитору', mastered: 'освоено', masterRule: 'Тема освоена после {m} верных ответов подряд.',
+    dotsAria: '{n} из {m} подряд', taskOf: 'Задание {i} из {n}', masteredRow: 'освоено · подряд {n}', fbStar: '<b>Тема освоена!</b> {m} верных ответов подряд.', fbOk: 'Верно!', fbRow: 'Подряд: {n} из {m}.',
+    fbNo: '<b>Неверно.</b> Правильный ответ отмечен зелёным.', fbAgain: 'Серия начинается заново.', result: 'Итог', next: 'Дальше', nextTopic: 'Следующая тема: {t}', more: 'Ещё задание', toProg: 'К программе',
+    runTitle: 'Незаконченный микс', runText: 'Решено {a} из {b}, верно {c}.', cont: 'Продолжить', mixDrop: 'Закончить и посмотреть итог', levels: 'Уровни', howMany: 'Сколько заданий', less: 'Меньше', moreN: 'Больше',
+    pickLevel: 'Выберите хотя бы один уровень.', mixTopics: { one: 'В миксе {n} тема — задания вперемешку.', few: 'В миксе {n} темы — задания вперемешку.', many: 'В миксе {n} тем — задания вперемешку.' },
+    mixNew: 'Начать новый микс', past: 'Прошлые миксы', mixResTitle: 'Итог микса', pctRight: '{p} верно', noAnswers: 'Нет ответов', solvedOf: 'решено {a} из {b}', mistakes: 'Ошибки', yourAns: 'Ваш ответ', rightAns: 'Верно', clean: 'Без ошибок!', mixMore: 'Ещё микс', mixSet: 'К настройкам микса',
+    total: 'всего заданий', topicsDone: 'из {n} тем освоено', codeSpare: 'Запасной код', progress: 'Прогресс', share: 'Отправить прогресс', paste: 'Вставить код',
+    codeNoteCloud: 'Прогресс хранится на этом устройстве и в облаке. Отчёт и код для репетитора работают как раньше.', codeNote: 'Прогресс хранится только на этом устройстве. Отправляйте его репетитору — код можно вставить на другом устройстве и продолжить.',
+    students: 'Ученики на этом устройстве', now: 'сейчас', studentName: 'Имя ученика', add: 'Добавить', save: 'Сохранить', addStudent: '+ Добавить ученика', rename: 'Изменить имя',
+    theme: 'Тема оформления', themeAuto: 'Как в системе', themeLight: 'Светлая', themeDark: 'Тёмная',
+    copies: 'Копии на устройстве', copiesNote: 'Приложение раз в день и перед загрузкой кода сохраняет копию всех учеников.', noCopies: 'Копий пока нет.', whyDay: 'копия за день', whyCode: 'перед загрузкой кода', whyCloud: 'перед подключением облака', whyBack: 'перед возвратом копии',
+    checkUpd: 'проверить обновление', updSite: 'Проверка работает только на сайте', updFail: 'Не получилось проверить. Есть ли интернет?', updNew: 'Есть новая версия — включится, когда свернёте приложение', updLast: 'Это последняя версия',
+    pasteNote: 'Вставьте сообщение с кодом прогресса целиком — приложение само найдёт код (он начинается с {code}).', readCode: 'Прочитать код', inCode: 'В коде: {name}', onDevice: 'Сейчас на устройстве: {name}',
+    codeStat: '{tasks}, верно {ok}, освоено тем: {n}.', codeLast: 'Последнее занятие — {d}.', mergeNote: 'Прогресс объединится: по каждой теме останется более новое состояние, ничего не пропадёт. Перед этим приложение сохранит копию.',
+    mergeWith: 'Объединить с «{name}»', addFrom: 'Добавить ученика «{name}»', mergeCur: 'Объединить с текущим — «{name}»',
+    copyNote: 'Скопируйте текст и отправьте репетитору (Telegram, WhatsApp).', copy: 'Скопировать', copied: 'Скопировано — вставьте в сообщение', copyFail: 'Выделите текст и скопируйте вручную',
+    added: 'Добавлен ученик {name}', merged: 'Прогресс объединён', nowIs: 'Сейчас: {name}', restored: 'Копия возвращена', confirmRestore: 'Вернуть копию от {d}? Текущее состояние сохранится отдельной копией.', confirmRestoreCloud: 'То, что уже сохранено в облаке, добавится снова.',
+    codeCut: 'код оборван', codeBad: 'код испорчен', codeExtra: 'в коде лишние знаки', codeNone: 'Код не найден: он начинается с {code}', codeShort: 'Код слишком короткий — скопирован не целиком?', codeSum: 'Код испорчен или скопирован не целиком', codeNew: 'Код от более новой версии приложения — обновите приложение',
+    cloud: 'Облако', cloudBad: 'не сохранено', cloudOn: 'подключено', cloudAsk: 'Введите личный код — его даёт репетитор. У каждого ученика свой код.', checking: 'Проверяю…', connect: 'Подключить', savedAt: 'Сохранено {d}.', notSaved: 'Ещё не сохранено.', autoSend: 'Новые ответы отправятся сами.',
+    sameCode: 'Чтобы продолжить на другом устройстве, введите там тот же код.', myCode: 'Личный код:', saveNow: 'Сохранить сейчас', showCode: 'Показать код', otherCode: 'Другой код', disconnect: 'Отключить',
+    cloudWhy: 'По желанию. С личным кодом от репетитора прогресс сохраняется сам и складывается со всех ваших устройств. Имя в облако не отправляется.', enterCode: 'Ввести личный код', cloudDone: 'Подключено: прогресс сохраняется в облаке', sending: 'Отправляю…', savedCloud: 'Сохранено в облаке',
+    confirmOff: 'Отключить облако для «{name}»? Прогресс останется и на устройстве, и в облаке. Подключиться снова можно тем же кодом.',
+    ceNet: 'Нет связи с облаком. Прогресс сохранён на устройстве и отправится сам.', ceCode: 'Такого личного кода нет. Проверьте код или спросите новый у репетитора.', ceOff: 'Этот личный код отключён. Спросите у репетитора.', ceDevices: 'К этому коду подключено слишком много устройств. Напишите репетитору.', ceOften: 'Слишком много попыток подряд. Подождите минуту.', ceBusy: 'Облако сейчас не отвечает. Прогресс сохранён на устройстве и отправится сам.',
+    clBad: 'В личном коде 8 букв и цифр, например ABCD-2345. Букв O, I, L и цифр 0, 1 в нём не бывает.', clTwin: 'Этот код уже у ученика «{name}» на этом устройстве. У каждого ученика свой код.', clFail: 'Не получилось подключить. Попробуйте ещё раз.', clNet: 'Нет связи с облаком. Код не сохранён — попробуйте, когда будет интернет.', clBusy: 'Облако сейчас не отвечает. Попробуйте позже.',
+    saveFail: 'Не получается сохранять прогресс: возможно, включён частный режим браузера',
+
+    settings: 'Настройки',
+    pickLang: 'Выберите языки',
+    taskLang: 'Язык заданий',
+    taskNote: 'Задания, термины и запись чисел',
+    uiLang: 'Язык интерфейса',
+    uiNote: 'Кнопки, подсказки и объяснения',
+    close: 'Готово',
+    back: 'Назад',
+    later: 'Позже',
+    goOn: 'Дальше',
+    install: 'Установить',
+    installRow: 'Установить на экран',
+    installed: 'Уже установлено',
+    instTitle: 'Добавьте {app} на экран',
+    instWhy: 'Приложение будет открываться одним касанием, даже без интернета.',
+    instInApp: 'Страница открыта внутри другого приложения, отсюда установить нельзя.',
+    inApp1: 'Откройте меню [dots] и выберите пункт «Открыть в браузере» или «Открыть в Safari». Название зависит от приложения.',
+    inApp2: 'Или скопируйте ссылку и вставьте её в браузер.',
+    copyLink: 'Скопировать ссылку',
+    linkCopied: 'Скопировано',
+    inApp3: 'Дальше приложение подскажет, что делать.',
+    openSafari: 'Откройте эту страницу в Safari.',
+    openChrome: 'Откройте эту страницу в Chrome.',
+    openChromeEdge: 'Откройте эту страницу в Chrome или Edge.',
+    ios1: 'Нажмите [dots], затем <b>Поделиться</b> [share]. Если [share] видно сразу, нажмите его.',
+    ios2: 'Прокрутите список вниз и выберите <b>На экран «Домой»</b> [plus].',
+    ios3: 'Включите <b>Открыть как веб-приложение</b> и нажмите <b>Добавить</b>.',
+    ipad1: 'Нажмите [share] вверху экрана, затем <b>Показать больше</b>.',
+    ipad2: 'Выберите <b>На экран «Домой»</b> [plus].',
+    and1: 'Нажмите [dotsv] справа от адресной строки.',
+    and2: 'Выберите <b>Установить и создать ярлык</b>, затем <b>Установить</b>.',
+    and3: 'Следуйте инструкциям на экране.',
+    chr1: 'Нажмите [dotsv] в правом верхнем углу.',
+    chr2: 'Выберите <b>Транслировать, сохранить, поделиться</b>, затем <b>Установить страницу как приложение</b>.',
+    edg1: 'Нажмите [dots] <b>Параметры и многое другое</b> в верхнем углу.',
+    edg2: 'Выберите <b>Другие инструменты</b>, затем <b>Приложения</b>, затем <b>Установите этот сайт как приложение</b>.',
+    mac1: 'В строке меню выберите <b>Файл</b>, затем <b>Добавить в Dock</b>.',
+    mac2: 'Нажмите <b>Добавить</b>.',
+    macNote: 'Нужна macOS Sonoma 14 или новее.',
+    splashTap: 'Коснитесь, чтобы начать',
+    version: 'Версия {n}',
+  });
+
+  const gb = {
+    tabProg: 'Topics', tabMix: 'Mix', navLabel: 'Sections', meBtn: 'Student and progress', closeX: 'Close', splashLoading: '{app} — loading',
+    tasksN: { one: '{n} question', other: '{n} questions' }, tasksW: { one: 'question', other: 'questions' },
+    ofN: '{a} of {b}', pct: '{n}%', levelLine: 'Level {n} · {t}',
+    whoName: 'What’s your name?', whoNote: 'Your tutor will see your name when you send your progress.', name: 'Name', start: 'Start', haveCode: 'I have a progress code', typeName: 'Type your name',
+    today: 'Today', statRight: 'correct', statMin: 'min', masteredToday: 'Mastered today', shareBtn: 'Send progress to your tutor', mastered: 'mastered', masterRule: 'A topic is mastered after {m} correct answers in a row.',
+    dotsAria: '{n} of {m} in a row', taskOf: 'Question {i} of {n}', masteredRow: 'mastered · {n} in a row', fbStar: '<b>Topic mastered!</b> {m} correct answers in a row.', fbOk: 'Correct!', fbRow: 'In a row: {n} of {m}.',
+    fbNo: '<b>Not right.</b> The correct answer is marked in green.', fbAgain: 'Your streak starts again.', result: 'Results', next: 'Next', nextTopic: 'Next topic: {t}', more: 'Another question', toProg: 'Back to topics',
+    runTitle: 'Unfinished mix', runText: '{a} of {b} answered, {c} correct.', cont: 'Continue', mixDrop: 'Finish and see the results', levels: 'Levels', howMany: 'Number of questions', less: 'Fewer', moreN: 'More',
+    pickLevel: 'Choose at least one level.', mixTopics: { one: '{n} topic in the mix. The questions are shuffled.', other: '{n} topics in the mix. The questions are shuffled.' },
+    mixNew: 'Start a new mix', past: 'Past mixes', mixResTitle: 'Mix results', pctRight: '{p} correct', noAnswers: 'No answers', solvedOf: '{a} of {b} answered', mistakes: 'Mistakes', yourAns: 'Your answer', rightAns: 'Correct', clean: 'No mistakes!', mixMore: 'Another mix', mixSet: 'Back to mix settings',
+    total: 'questions in total', topicsDone: 'of {n} topics mastered', codeSpare: 'Backup code', progress: 'Progress', share: 'Send progress', paste: 'Paste a code',
+    codeNoteCloud: 'Your progress is saved on this device and in the cloud. The report and the code for your tutor still work as before.', codeNote: 'Your progress is saved on this device only. Send it to your tutor. You can also paste the code on another device and carry on there.',
+    students: 'Students on this device', now: 'now', studentName: 'Student’s name', add: 'Add', save: 'Save', addStudent: '+ Add a student', rename: 'Change name',
+    theme: 'Appearance', themeAuto: 'Same as device', themeLight: 'Light', themeDark: 'Dark',
+    copies: 'Copies on this device', copiesNote: 'Once a day, and before loading a code, the app saves a copy of all students.', noCopies: 'No copies yet.', whyDay: 'daily copy', whyCode: 'before loading a code', whyCloud: 'before connecting to the cloud', whyBack: 'before restoring a copy',
+    checkUpd: 'check for updates', updSite: 'This check only works on the website', updFail: 'Couldn’t check. Are you online?', updNew: 'There is a new version. It will turn on when you leave the app', updLast: 'You have the latest version',
+    pasteNote: 'Paste the whole message with the progress code. The app will find the code itself (it starts with {code}).', readCode: 'Read the code', inCode: 'In the code: {name}', onDevice: 'On this device now: {name}',
+    codeStat: '{tasks}, {ok} correct, topics mastered: {n}.', codeLast: 'Last practice: {d}.', mergeNote: 'The progress will be merged: for each topic the newer result is kept and nothing is lost. The app will save a copy first.',
+    mergeWith: 'Merge with “{name}”', addFrom: 'Add student “{name}”', mergeCur: 'Merge with the current student, “{name}”',
+    copyNote: 'Copy the text and send it to your tutor (Telegram, WhatsApp).', copy: 'Copy', copied: 'Copied. Now paste it into a message', copyFail: 'Select the text and copy it yourself',
+    added: 'Student added: {name}', merged: 'Progress merged', nowIs: 'Now: {name}', restored: 'Copy restored', confirmRestore: 'Restore the copy from {d}? The current state will be saved as a separate copy.', confirmRestoreCloud: 'Anything already saved in the cloud will be added again.',
+    codeCut: 'The code is cut off', codeBad: 'The code is damaged', codeExtra: 'The code has extra characters', codeNone: 'No code found. It starts with {code}', codeShort: 'The code is too short. Did you copy all of it?', codeSum: 'The code is damaged or wasn’t copied in full', codeNew: 'This code is from a newer version of the app. Please update the app',
+    cloud: 'Cloud', cloudBad: 'not saved', cloudOn: 'connected', cloudAsk: 'Enter your personal code. Your tutor will give it to you. Each student has their own code.', checking: 'Checking…', connect: 'Connect', savedAt: 'Saved {d}.', notSaved: 'Not saved yet.', autoSend: 'New answers will be sent automatically.',
+    sameCode: 'To carry on with another device, enter the same code there.', myCode: 'Personal code:', saveNow: 'Save now', showCode: 'Show code', otherCode: 'Different code', disconnect: 'Disconnect',
+    cloudWhy: 'Optional. With a personal code from your tutor, your progress is saved automatically and added up from all your devices. Your name is not sent to the cloud.', enterCode: 'Enter personal code', cloudDone: 'Connected: your progress is saved in the cloud', sending: 'Sending…', savedCloud: 'Saved in the cloud',
+    confirmOff: 'Disconnect the cloud for “{name}”? Your progress stays both on the device and in the cloud. You can connect again with the same code.',
+    ceNet: 'No connection to the cloud. Your progress is saved on the device and will be sent automatically.', ceCode: 'There is no such personal code. Check the code or ask your tutor for a new one.', ceOff: 'This personal code is switched off. Ask your tutor.', ceDevices: 'Too many devices are connected to this code. Message your tutor.', ceOften: 'Too many tries in a row. Wait a minute.', ceBusy: 'The cloud isn’t responding right now. Your progress is saved on the device and will be sent automatically.',
+    clBad: 'A personal code has 8 letters and digits, for example ABCD-2345. It never contains the letters O, I, L or the digits 0, 1.', clTwin: 'The student “{name}” on this device already has this code. Each student has their own code.', clFail: 'Couldn’t connect. Try again.', clNet: 'No connection to the cloud. The code wasn’t saved. Try again when you’re online.', clBusy: 'The cloud isn’t responding right now. Try again later.',
+    saveFail: 'Your progress can’t be saved. Your browser may be in private mode',
+
+    settings: 'Settings',
+    pickLang: 'Choose your languages',
+    taskLang: 'Question language',
+    taskNote: 'Questions, terms and how numbers are written',
+    uiLang: 'App language',
+    uiNote: 'Buttons, hints and explanations',
+    close: 'Done',
+    back: 'Back',
+    later: 'Later',
+    goOn: 'Next',
+    install: 'Install',
+    installRow: 'Add to your screen',
+    installed: 'Already installed',
+    instTitle: 'Add {app} to your screen',
+    instWhy: 'It will open with one tap, even without the internet.',
+    instInApp: 'This page is open inside another app, so you can’t install it from here.',
+    inApp1: 'Open the [dots] menu and choose “Open in browser” or “Open in Safari”. The wording depends on the app.',
+    inApp2: 'Or copy the link and paste it into your browser.',
+    copyLink: 'Copy link',
+    linkCopied: 'Copied',
+    inApp3: 'The app will then show you what to do.',
+    openSafari: 'Open this page in Safari.',
+    openChrome: 'Open this page in Chrome.',
+    openChromeEdge: 'Open this page in Chrome or Edge.',
+    ios1: 'Tap [dots], then tap <b>Share</b> [share]. If you can already see [share], tap it.',
+    ios2: 'Scroll down the list and tap <b>Add to Home Screen</b> [plus].',
+    ios3: 'Turn on <b>Open as Web App</b> and tap <b>Add</b>.',
+    ipad1: 'Tap [share] at the top of the screen, then tap <b>View More</b>.',
+    ipad2: 'Tap <b>Add to Home Screen</b> [plus].',
+    and1: 'Tap [dotsv] to the right of the address bar.',
+    and2: 'Tap <b>Install and create shortcut</b>, then <b>Install</b>.',
+    and3: 'Follow the on-screen instructions.',
+    chr1: 'Click [dotsv] at the top right.',
+    chr2: 'Choose <b>Cast, save and share</b>, then <b>Install page as app…</b>',
+    edg1: 'Click [dots] <b>Settings and more</b> in the top corner.',
+    edg2: 'Choose <b>More tools</b>, then <b>Apps</b>, then <b>Install this site as an app</b>.',
+    mac1: 'In the menu bar, choose <b>File</b>, then <b>Add to Dock</b>.',
+    mac2: 'Click <b>Add</b>.',
+    macNote: 'You need macOS Sonoma 14 or later.',
+    splashTap: 'Tap to start',
+    version: 'Version {n}',
+  };
+  L.add('en-GB', gb);
+  L.add('en-US', gb);
+  L.add('en-US', {
+    chr2: 'Choose <b>Cast, save, and share</b>, then <b>Install page as app…</b>',
+  });
+
+  L.add('de', {
+    tabProg: 'Themen', tabMix: 'Mix', navLabel: 'Bereiche', meBtn: 'Profil und Fortschritt', closeX: 'Schließen', splashLoading: '{app} wird geladen',
+    tasksN: { one: '{n} Aufgabe', other: '{n} Aufgaben' }, tasksW: { one: 'Aufgabe', other: 'Aufgaben' },
+    ofN: '{a} von {b}', pct: '{n}\u00a0%', levelLine: 'Level {n} · {t}',
+    whoName: 'Wie heißt du?', whoNote: 'Deine Lehrkraft sieht den Namen, wenn du ihr deinen Fortschritt schickst.', name: 'Name', start: 'Starten', haveCode: 'Ich habe einen Fortschrittscode', typeName: 'Gib deinen Namen ein',
+    today: 'Heute', statRight: 'richtig', statMin: 'min', masteredToday: 'Heute geschafft', shareBtn: 'Fortschritt an die Lehrkraft senden', mastered: 'geschafft', masterRule: 'Ein Thema ist geschafft, wenn du {m} Antworten hintereinander richtig hast.',
+    dotsAria: '{n} von {m} hintereinander', taskOf: 'Aufgabe {i} von {n}', masteredRow: 'geschafft · {n} hintereinander', fbStar: '<b>Thema geschafft!</b> {m} richtige Antworten hintereinander.', fbOk: 'Richtig!', fbRow: 'Hintereinander: {n} von {m}.',
+    fbNo: '<b>Nicht richtig.</b> Die richtige Antwort ist grün markiert.', fbAgain: 'Die Serie beginnt von vorn.', result: 'Ergebnis', next: 'Weiter', nextTopic: 'Nächstes Thema: {t}', more: 'Noch eine Aufgabe', toProg: 'Zu den Themen',
+    runTitle: 'Nicht beendeter Mix', runText: '{a} von {b} gelöst, {c} richtig.', cont: 'Fortsetzen', mixDrop: 'Beenden und Ergebnis ansehen', levels: 'Level', howMany: 'Anzahl der Aufgaben', less: 'Weniger', moreN: 'Mehr',
+    pickLevel: 'Wähle mindestens ein Level.', mixTopics: { one: '{n} Thema im Mix, die Aufgaben sind gemischt.', other: '{n} Themen im Mix, die Aufgaben sind gemischt.' },
+    mixNew: 'Neuen Mix starten', past: 'Frühere Mixe', mixResTitle: 'Ergebnis des Mixes', pctRight: '{p} richtig', noAnswers: 'Keine Antworten', solvedOf: '{a} von {b} gelöst', mistakes: 'Fehler', yourAns: 'Deine Antwort', rightAns: 'Richtig', clean: 'Keine Fehler!', mixMore: 'Noch ein Mix', mixSet: 'Zu den Mix-Einstellungen',
+    total: 'Aufgaben insgesamt', topicsDone: 'von {n} Themen geschafft', codeSpare: 'Ersatzcode', progress: 'Fortschritt', share: 'Fortschritt senden', paste: 'Code einfügen',
+    codeNoteCloud: 'Dein Fortschritt ist auf diesem Gerät und in der Cloud gespeichert. Bericht und Code für die Lehrkraft funktionieren wie bisher.', codeNote: 'Dein Fortschritt ist nur auf diesem Gerät gespeichert. Schick ihn deiner Lehrkraft. Du kannst den Code auch auf einem anderen Gerät einfügen und dort weitermachen.',
+    students: 'Profile auf diesem Gerät', now: 'aktiv', studentName: 'Name', add: 'Hinzufügen', save: 'Speichern', addStudent: '+ Profil hinzufügen', rename: 'Namen ändern',
+    theme: 'Darstellung', themeAuto: 'Wie im System', themeLight: 'Hell', themeDark: 'Dunkel',
+    copies: 'Kopien auf dem Gerät', copiesNote: 'Einmal am Tag und vor dem Laden eines Codes speichert die App eine Kopie aller Profile.', noCopies: 'Noch keine Kopien.', whyDay: 'Tageskopie', whyCode: 'vor dem Laden eines Codes', whyCloud: 'vor dem Verbinden mit der Cloud', whyBack: 'vor dem Zurückholen einer Kopie',
+    checkUpd: 'nach Updates suchen', updSite: 'Die Suche funktioniert nur auf der Website', updFail: 'Suche fehlgeschlagen. Hast du Internet?', updNew: 'Es gibt eine neue Version. Sie startet, wenn du die App verlässt', updLast: 'Du hast die neueste Version',
+    pasteNote: 'Füge die ganze Nachricht mit dem Fortschrittscode ein. Die App findet den Code selbst (er beginnt mit {code}).', readCode: 'Code lesen', inCode: 'Im Code: {name}', onDevice: 'Jetzt auf dem Gerät: {name}',
+    codeStat: '{tasks}, {ok} richtig, geschaffte Themen: {n}.', codeLast: 'Zuletzt geübt: {d}.', mergeNote: 'Der Fortschritt wird zusammengeführt: Bei jedem Thema bleibt der neuere Stand, nichts geht verloren. Vorher speichert die App eine Kopie.',
+    mergeWith: 'Mit „{name}“ zusammenführen', addFrom: 'Profil „{name}“ hinzufügen', mergeCur: 'Mit dem aktuellen Profil „{name}“ zusammenführen',
+    copyNote: 'Kopiere den Text und schick ihn deiner Lehrkraft (Telegram, WhatsApp).', copy: 'Kopieren', copied: 'Kopiert. Füge den Text jetzt in eine Nachricht ein', copyFail: 'Markiere den Text und kopiere ihn selbst',
+    added: 'Profil hinzugefügt: {name}', merged: 'Fortschritt zusammengeführt', nowIs: 'Jetzt: {name}', restored: 'Kopie zurückgeholt', confirmRestore: 'Kopie vom {d} zurückholen? Der jetzige Stand wird als eigene Kopie gespeichert.', confirmRestoreCloud: 'Was schon in der Cloud gespeichert ist, kommt wieder dazu.',
+    codeCut: 'Der Code ist abgeschnitten', codeBad: 'Der Code ist beschädigt', codeExtra: 'Der Code enthält überzählige Zeichen', codeNone: 'Kein Code gefunden. Er beginnt mit {code}', codeShort: 'Der Code ist zu kurz. Hast du ihn ganz kopiert?', codeSum: 'Der Code ist beschädigt oder nicht ganz kopiert', codeNew: 'Der Code stammt aus einer neueren Version der App. Bitte aktualisiere die App',
+    cloud: 'Cloud', cloudBad: 'nicht gespeichert', cloudOn: 'verbunden', cloudAsk: 'Gib deinen persönlichen Code ein. Du bekommst ihn von deiner Lehrkraft. Jedes Profil hat einen eigenen Code.', checking: 'Prüfe…', connect: 'Verbinden', savedAt: 'Gespeichert: {d}.', notSaved: 'Noch nicht gespeichert.', autoSend: 'Neue Antworten werden automatisch gesendet.',
+    sameCode: 'Um auf einem anderen Gerät weiterzumachen, gib dort denselben Code ein.', myCode: 'Persönlicher Code:', saveNow: 'Jetzt speichern', showCode: 'Code anzeigen', otherCode: 'Anderer Code', disconnect: 'Trennen',
+    cloudWhy: 'Freiwillig. Mit einem persönlichen Code von deiner Lehrkraft wird dein Fortschritt automatisch gespeichert und von allen deinen Geräten zusammengezählt. Dein Name wird nicht an die Cloud gesendet.', enterCode: 'Persönlichen Code eingeben', cloudDone: 'Verbunden: Dein Fortschritt wird in der Cloud gespeichert', sending: 'Wird gesendet…', savedCloud: 'In der Cloud gespeichert',
+    confirmOff: 'Cloud für „{name}“ trennen? Der Fortschritt bleibt auf dem Gerät und in der Cloud. Mit demselben Code kannst du dich wieder verbinden.',
+    ceNet: 'Keine Verbindung zur Cloud. Der Fortschritt ist auf dem Gerät gespeichert und wird automatisch gesendet.', ceCode: 'Diesen persönlichen Code gibt es nicht. Prüfe den Code oder frag deine Lehrkraft nach einem neuen.', ceOff: 'Dieser persönliche Code ist abgeschaltet. Frag deine Lehrkraft.', ceDevices: 'Mit diesem Code sind zu viele Geräte verbunden. Schreib deiner Lehrkraft.', ceOften: 'Zu viele Versuche hintereinander. Warte eine Minute.', ceBusy: 'Die Cloud antwortet gerade nicht. Der Fortschritt ist auf dem Gerät gespeichert und wird automatisch gesendet.',
+    clBad: 'Ein persönlicher Code hat 8 Buchstaben und Ziffern, zum Beispiel ABCD-2345. Die Buchstaben O, I, L und die Ziffern 0, 1 kommen nie vor.', clTwin: 'Diesen Code hat schon das Profil „{name}“ auf diesem Gerät. Jedes Profil hat einen eigenen Code.', clFail: 'Verbinden hat nicht geklappt. Versuch es noch einmal.', clNet: 'Keine Verbindung zur Cloud. Der Code wurde nicht gespeichert. Versuch es, wenn du Internet hast.', clBusy: 'Die Cloud antwortet gerade nicht. Versuch es später.',
+    saveFail: 'Der Fortschritt kann nicht gespeichert werden. Vielleicht ist der private Modus des Browsers an',
+
+    settings: 'Einstellungen',
+    pickLang: 'Wähle deine Sprachen',
+    taskLang: 'Sprache der Aufgaben',
+    taskNote: 'Aufgaben, Begriffe und Schreibweise der Zahlen',
+    uiLang: 'Sprache der App',
+    uiNote: 'Tasten, Tipps und Erklärungen',
+    close: 'Fertig',
+    back: 'Zurück',
+    later: 'Später',
+    goOn: 'Weiter',
+    install: 'Installieren',
+    installRow: 'Als App hinzufügen',
+    installed: 'Schon installiert',
+    instTitle: '{app} als App hinzufügen',
+    instWhy: 'Dann öffnest du die App mit einem Tippen, auch ohne Internet.',
+    instInApp: 'Diese Seite ist in einer anderen App geöffnet. Von hier aus kannst du sie nicht installieren.',
+    inApp1: 'Öffne das Menü [dots] und wähle „Im Browser öffnen“ oder „In Safari öffnen“. Der Name hängt von der App ab.',
+    inApp2: 'Oder kopiere den Link und füge ihn im Browser ein.',
+    copyLink: 'Link kopieren',
+    linkCopied: 'Kopiert',
+    inApp3: 'Danach zeigt dir die App, wie es weitergeht.',
+    openSafari: 'Öffne diese Seite in Safari.',
+    openChrome: 'Öffne diese Seite in Chrome.',
+    openChromeEdge: 'Öffne diese Seite in Chrome oder Edge.',
+    ios1: 'Tippe auf [dots] und dann auf <b>Teilen</b> [share]. Wenn du [share] schon siehst, tippe direkt darauf.',
+    ios2: 'Scrolle in der Liste nach unten und tippe auf <b>Zu Home-Bildschirm hinzufügen</b> [plus].',
+    ios3: 'Aktiviere <b>Als Web-App öffnen</b> und tippe auf <b>Hinzufügen</b>.',
+    ipad1: 'Tippe oben auf [share] und dann auf <b>Mehr anzeigen</b>.',
+    ipad2: 'Tippe auf <b>Zum Home-Bildschirm</b> [plus].',
+    and1: 'Tippe rechts neben der Adressleiste auf [dotsv].',
+    and2: 'Tippe auf <b>Installieren und Verknüpfung erstellen</b> und dann auf <b>Installieren</b>.',
+    and3: 'Folge der Anleitung auf dem Bildschirm.',
+    chr1: 'Klicke rechts oben auf [dotsv].',
+    chr2: 'Wähle <b>Streamen, speichern und teilen</b> und dann <b>Seite als App installieren…</b>',
+    edg1: 'Klicke oben in der Ecke auf [dots] <b>Einstellungen und mehr</b>.',
+    edg2: 'Wähle <b>Weitere Tools</b>, dann <b>Apps</b> und dann <b>Installieren Sie diese Website als App</b>.',
+    mac1: 'Wähle in der Menüleiste <b>Ablage</b> und dann <b>Zum Dock hinzufügen</b>.',
+    mac2: 'Klicke auf <b>Hinzufügen</b>.',
+    macNote: 'Dafür brauchst du macOS Sonoma 14 oder neuer.',
+    splashTap: 'Zum Starten tippen',
+    version: 'Version {n}',
+  });
+
+  L.add('fr', {
+    tabProg: 'Programme', tabMix: 'Mélange', navLabel: 'Sections', meBtn: 'Élève et progression', closeX: 'Fermer', splashLoading: '{app} : chargement',
+    tasksN: { one: '{n} exercice', other: '{n} exercices' }, tasksW: { one: 'exercice', other: 'exercices' },
+    ofN: '{a} sur {b}', pct: '{n}\u202f%', levelLine: 'Niveau {n} · {t}',
+    whoName: 'Comment t’appelles-tu ?', whoNote: 'Ton prof verra ton prénom quand tu lui enverras ta progression.', name: 'Prénom', start: 'Commencer', haveCode: 'J’ai un code de progression', typeName: 'Écris ton prénom',
+    today: 'Aujourd’hui', statRight: 'juste', statMin: 'min', masteredToday: 'Maîtrisé aujourd’hui', shareBtn: 'Envoyer ma progression à mon prof', mastered: 'maîtrisé', masterRule: 'Un thème est maîtrisé après {m} bonnes réponses de suite.',
+    dotsAria: '{n} sur {m} de suite', taskOf: 'Exercice {i} sur {n}', masteredRow: 'maîtrisé · {n} de suite', fbStar: '<b>Thème maîtrisé !</b> {m} bonnes réponses de suite.', fbOk: 'Juste !', fbRow: 'De suite : {n} sur {m}.',
+    fbNo: '<b>Ce n’est pas ça.</b> La bonne réponse est en vert.', fbAgain: 'La série repart de zéro.', result: 'Résultat', next: 'Suivant', nextTopic: 'Thème suivant : {t}', more: 'Encore un exercice', toProg: 'Retour au programme',
+    runTitle: 'Mélange non terminé', runText: '{a} sur {b} faits, bonnes réponses : {c}.', cont: 'Continuer', mixDrop: 'Terminer et voir le résultat', levels: 'Niveaux', howMany: 'Nombre d’exercices', less: 'Moins', moreN: 'Plus',
+    pickLevel: 'Choisis au moins un niveau.', mixTopics: { one: '{n} thème, exercices mélangés.', other: '{n} thèmes, exercices mélangés.' },
+    mixNew: 'Commencer un nouveau mélange', past: 'Mélanges précédents', mixResTitle: 'Résultat du mélange', pctRight: '{p} de bonnes réponses', noAnswers: 'Aucune réponse', solvedOf: '{a} sur {b} faits', mistakes: 'Erreurs', yourAns: 'Ta réponse', rightAns: 'Bonne réponse', clean: 'Aucune erreur !', mixMore: 'Encore un mélange', mixSet: 'Réglages du mélange',
+    total: 'exercices en tout', topicsDone: 'sur {n} thèmes maîtrisés', codeSpare: 'Code de secours', progress: 'Progression', share: 'Envoyer ma progression', paste: 'Coller un code',
+    codeNoteCloud: 'Ta progression est enregistrée sur cet appareil et dans le cloud. Le bilan et le code pour ton prof marchent comme avant.', codeNote: 'Ta progression est enregistrée seulement sur cet appareil. Envoie-la à ton prof. Tu peux aussi coller le code sur un autre appareil et continuer.',
+    students: 'Élèves sur cet appareil', now: 'actif', studentName: 'Prénom de l’élève', add: 'Ajouter', save: 'Enregistrer', addStudent: '+ Ajouter un élève', rename: 'Changer le prénom',
+    theme: 'Apparence', themeAuto: 'Automatique', themeLight: 'Clair', themeDark: 'Sombre',
+    copies: 'Copies sur l’appareil', copiesNote: 'Une fois par jour et avant de charger un code, l’appli enregistre une copie de tous les élèves.', noCopies: 'Pas encore de copie.', whyDay: 'copie du jour', whyCode: 'avant de charger un code', whyCloud: 'avant la connexion au cloud', whyBack: 'avant de rétablir une copie',
+    checkUpd: 'chercher une mise à jour', updSite: 'La recherche ne marche que sur le site', updFail: 'Impossible de vérifier. As-tu Internet ?', updNew: 'Une nouvelle version est prête. Elle s’activera quand tu quitteras l’appli', updLast: 'Tu as la dernière version',
+    pasteNote: 'Colle tout le message avec le code de progression. L’appli trouvera le code toute seule (il commence par {code}).', readCode: 'Lire le code', inCode: 'Dans le code : {name}', onDevice: 'Sur cet appareil : {name}',
+    codeStat: '{tasks}, bonnes réponses : {ok}, thèmes maîtrisés : {n}.', codeLast: 'Dernière séance : {d}.', mergeNote: 'Les progressions seront réunies : pour chaque thème, on garde l’état le plus récent et rien n’est perdu. L’appli enregistre d’abord une copie.',
+    mergeWith: 'Réunir avec « {name} »', addFrom: 'Ajouter l’élève « {name} »', mergeCur: 'Réunir avec l’élève actuel, « {name} »',
+    copyNote: 'Copie le texte et envoie-le à ton prof (Telegram, WhatsApp).', copy: 'Copier', copied: 'Copié. Colle-le maintenant dans un message', copyFail: 'Sélectionne le texte et copie-le toi-même',
+    added: 'Élève ajouté : {name}', merged: 'Progressions réunies', nowIs: 'Maintenant : {name}', restored: 'Copie rétablie', confirmRestore: 'Rétablir la copie du {d} ? L’état actuel sera enregistré dans une copie à part.', confirmRestoreCloud: 'Ce qui est déjà dans le cloud sera ajouté de nouveau.',
+    codeCut: 'Le code est coupé', codeBad: 'Le code est abîmé', codeExtra: 'Le code contient des caractères en trop', codeNone: 'Aucun code trouvé. Il commence par {code}', codeShort: 'Le code est trop court. L’as-tu copié en entier ?', codeSum: 'Le code est abîmé ou n’a pas été copié en entier', codeNew: 'Ce code vient d’une version plus récente de l’appli. Mets l’appli à jour',
+    cloud: 'Cloud', cloudBad: 'non enregistré', cloudOn: 'connecté', cloudAsk: 'Entre ton code personnel. C’est ton prof qui te le donne. Chaque élève a son propre code.', checking: 'Vérification…', connect: 'Connecter', savedAt: 'Enregistré le {d}.', notSaved: 'Pas encore enregistré.', autoSend: 'Les nouvelles réponses partiront toutes seules.',
+    sameCode: 'Pour continuer sur un autre appareil, entres-y le même code.', myCode: 'Code personnel :', saveNow: 'Enregistrer maintenant', showCode: 'Voir le code', otherCode: 'Autre code', disconnect: 'Déconnecter',
+    cloudWhy: 'Facultatif. Avec un code personnel donné par ton prof, ta progression s’enregistre toute seule et s’additionne sur tous tes appareils. Ton prénom n’est pas envoyé dans le cloud.', enterCode: 'Entrer un code personnel', cloudDone: 'Connecté : ta progression s’enregistre dans le cloud', sending: 'Envoi…', savedCloud: 'Enregistré dans le cloud',
+    confirmOff: 'Déconnecter le cloud pour « {name} » ? La progression reste sur l’appareil et dans le cloud. Tu pourras te reconnecter avec le même code.',
+    ceNet: 'Pas de connexion au cloud. Ta progression est enregistrée sur l’appareil et partira toute seule.', ceCode: 'Ce code personnel n’existe pas. Vérifie-le ou demande un nouveau code à ton prof.', ceOff: 'Ce code personnel est désactivé. Demande à ton prof.', ceDevices: 'Trop d’appareils sont connectés à ce code. Écris à ton prof.', ceOften: 'Trop d’essais de suite. Attends une minute.', ceBusy: 'Le cloud ne répond pas pour le moment. Ta progression est enregistrée sur l’appareil et partira toute seule.',
+    clBad: 'Un code personnel a 8 lettres et chiffres, par exemple ABCD-2345. Il ne contient jamais les lettres O, I, L ni les chiffres 0, 1.', clTwin: 'L’élève « {name} » a déjà ce code sur cet appareil. Chaque élève a son propre code.', clFail: 'La connexion a échoué. Essaie encore.', clNet: 'Pas de connexion au cloud. Le code n’est pas enregistré. Essaie quand tu auras Internet.', clBusy: 'Le cloud ne répond pas pour le moment. Essaie plus tard.',
+    saveFail: 'Impossible d’enregistrer la progression. Le navigateur est peut-être en mode privé',
+
+    settings: 'Réglages',
+    pickLang: 'Choisis tes langues',
+    taskLang: 'Langue des exercices',
+    taskNote: 'Énoncés, vocabulaire et écriture des nombres',
+    uiLang: 'Langue de l’appli',
+    uiNote: 'Boutons, indices et explications',
+    close: 'OK',
+    back: 'Retour',
+    later: 'Plus tard',
+    goOn: 'Suivant',
+    install: 'Installer',
+    installRow: 'Ajouter à l’écran',
+    installed: 'Déjà installée',
+    instTitle: 'Ajoute {app} à ton écran',
+    instWhy: 'L’appli s’ouvrira d’un seul geste, même sans Internet.',
+    instInApp: 'Cette page est ouverte dans une autre application. On ne peut pas l’installer d’ici.',
+    inApp1: 'Ouvre le menu [dots] et choisis « Ouvrir dans le navigateur » ou « Ouvrir dans Safari ». Le nom dépend de l’application.',
+    inApp2: 'Ou copie le lien et colle-le dans ton navigateur.',
+    copyLink: 'Copier le lien',
+    linkCopied: 'Copié',
+    inApp3: 'L’appli te dira ensuite quoi faire.',
+    openSafari: 'Ouvre cette page dans Safari.',
+    openChrome: 'Ouvre cette page dans Chrome.',
+    openChromeEdge: 'Ouvre cette page dans Chrome ou Edge.',
+    ios1: 'Touche [dots], puis <b>Partager</b> [share]. Si tu vois déjà [share], touche-le.',
+    ios2: 'Fais défiler la liste et touche <b>Sur l’écran d’accueil</b> [plus].',
+    ios3: 'Active <b>Ouvrir comme app web</b> et touche <b>Ajouter</b>.',
+    ipad1: 'Touche [share] en haut de l’écran, puis <b>En voir plus</b>.',
+    ipad2: 'Touche <b>Sur l’écran d’accueil</b> [plus].',
+    and1: 'Touche [dotsv] à droite de la barre d’adresse.',
+    and2: 'Touche <b>Installer et créer un raccourci</b>, puis <b>Installer</b>.',
+    and3: 'Suis les instructions à l’écran.',
+    chr1: 'Clique sur [dotsv] en haut à droite.',
+    chr2: 'Choisis <b>Caster, enregistrer et partager</b>, puis <b>Installer la page en tant qu’appli</b>.',
+    edg1: 'Clique sur [dots] <b>Paramètres et plus encore</b> dans le coin supérieur.',
+    edg2: 'Choisis <b>Autres outils</b>, puis <b>Apps</b>, puis <b>Installez ce site en tant qu’application</b>.',
+    mac1: 'Dans la barre des menus, choisis <b>Fichier</b>, puis <b>Ajouter au Dock</b>.',
+    mac2: 'Clique sur <b>Ajouter</b>.',
+    macNote: 'Il faut macOS Sonoma 14 ou une version plus récente.',
+    splashTap: 'Touche l’écran pour commencer',
+    version: 'Version {n}',
+  });
+
+  L.add('es', {
+    tabProg: 'Temas', tabMix: 'Mezcla', navLabel: 'Secciones', meBtn: 'Estudiante y progreso', closeX: 'Cerrar', splashLoading: '{app}: cargando',
+    tasksN: { one: '{n} ejercicio', other: '{n} ejercicios' }, tasksW: { one: 'ejercicio', other: 'ejercicios' },
+    ofN: '{a} de {b}', pct: '{n}\u00a0%', levelLine: 'Nivel {n} · {t}',
+    whoName: '¿Cómo te llamas?', whoNote: 'Tu profe verá tu nombre cuando le envíes tu progreso.', name: 'Nombre', start: 'Empezar', haveCode: 'Tengo un código de progreso', typeName: 'Escribe tu nombre',
+    today: 'Hoy', statRight: 'correcto', statMin: 'min', masteredToday: 'Dominado hoy', shareBtn: 'Enviar el progreso a mi profe', mastered: 'dominado', masterRule: 'Un tema está dominado después de {m} respuestas correctas seguidas.',
+    dotsAria: '{n} de {m} seguidas', taskOf: 'Ejercicio {i} de {n}', masteredRow: 'dominado · {n} seguidas', fbStar: '<b>¡Tema dominado!</b> {m} respuestas correctas seguidas.', fbOk: '¡Correcto!', fbRow: 'Seguidas: {n} de {m}.',
+    fbNo: '<b>No es correcto.</b> La respuesta correcta está en verde.', fbAgain: 'La serie empieza de nuevo.', result: 'Resultado', next: 'Siguiente', nextTopic: 'Siguiente tema: {t}', more: 'Otro ejercicio', toProg: 'Volver a los temas',
+    runTitle: 'Mezcla sin terminar', runText: '{a} de {b} hechos, respuestas correctas: {c}.', cont: 'Continuar', mixDrop: 'Terminar y ver el resultado', levels: 'Niveles', howMany: 'Número de ejercicios', less: 'Menos', moreN: 'Más',
+    pickLevel: 'Elige al menos un nivel.', mixTopics: { one: '{n} tema, con los ejercicios mezclados.', other: '{n} temas, con los ejercicios mezclados.' },
+    mixNew: 'Empezar una mezcla nueva', past: 'Mezclas anteriores', mixResTitle: 'Resultado de la mezcla', pctRight: '{p} de respuestas correctas', noAnswers: 'No hay respuestas', solvedOf: '{a} de {b} hechos', mistakes: 'Errores', yourAns: 'Tu respuesta', rightAns: 'Correcta', clean: '¡Sin errores!', mixMore: 'Otra mezcla', mixSet: 'Ajustes de la mezcla',
+    total: 'ejercicios en total', topicsDone: 'de {n} temas dominados', codeSpare: 'Código de reserva', progress: 'Progreso', share: 'Enviar el progreso', paste: 'Pegar un código',
+    codeNoteCloud: 'Tu progreso está guardado en este dispositivo y en la nube. El informe y el código para tu profe funcionan como antes.', codeNote: 'Tu progreso está guardado solo en este dispositivo. Envíaselo a tu profe. También puedes pegar el código en otro dispositivo y continuar.',
+    students: 'Estudiantes en este dispositivo', now: 'ahora', studentName: 'Nombre', add: 'Añadir', save: 'Guardar', addStudent: '+ Añadir estudiante', rename: 'Cambiar el nombre',
+    theme: 'Apariencia', themeAuto: 'Automática', themeLight: 'Clara', themeDark: 'Oscura',
+    copies: 'Copias en el dispositivo', copiesNote: 'Una vez al día y antes de cargar un código, la aplicación guarda una copia de todos los estudiantes.', noCopies: 'Todavía no hay copias.', whyDay: 'copia del día', whyCode: 'antes de cargar un código', whyCloud: 'antes de conectar la nube', whyBack: 'antes de recuperar una copia',
+    checkUpd: 'buscar actualizaciones', updSite: 'Esto solo funciona en el sitio web', updFail: 'No se ha podido comprobar. ¿Tienes internet?', updNew: 'Hay una versión nueva. Se activará cuando salgas de la aplicación', updLast: 'Tienes la última versión',
+    pasteNote: 'Pega el mensaje completo con el código de progreso. La aplicación encontrará el código (empieza por {code}).', readCode: 'Leer el código', inCode: 'En el código: {name}', onDevice: 'Ahora en el dispositivo: {name}',
+    codeStat: '{tasks}, respuestas correctas: {ok}, temas dominados: {n}.', codeLast: 'Última sesión: {d}.', mergeNote: 'El progreso se unirá: en cada tema queda el estado más reciente y no se pierde nada. Antes, la aplicación guardará una copia.',
+    mergeWith: 'Unir con «{name}»', addFrom: 'Añadir a «{name}»', mergeCur: 'Unir con el estudiante actual, «{name}»',
+    copyNote: 'Copia el texto y envíaselo a tu profe (Telegram, WhatsApp).', copy: 'Copiar', copied: 'Copiado. Ahora pégalo en un mensaje', copyFail: 'Selecciona el texto y cópialo tú',
+    added: 'Añadido: {name}', merged: 'Progreso unido', nowIs: 'Ahora: {name}', restored: 'Copia recuperada', confirmRestore: '¿Recuperar la copia del {d}? El estado actual se guardará en una copia aparte.', confirmRestoreCloud: 'Lo que ya está guardado en la nube se añadirá de nuevo.',
+    codeCut: 'El código está cortado', codeBad: 'El código está dañado', codeExtra: 'Al código le sobran caracteres', codeNone: 'No se ha encontrado ningún código. Empieza por {code}', codeShort: 'El código es demasiado corto. ¿Lo has copiado entero?', codeSum: 'El código está dañado o no se ha copiado entero', codeNew: 'Este código es de una versión más nueva. Actualiza la aplicación',
+    cloud: 'Nube', cloudBad: 'sin guardar', cloudOn: 'conectada', cloudAsk: 'Escribe tu código personal. Te lo da tu profe. Cada estudiante tiene su propio código.', checking: 'Comprobando…', connect: 'Conectar', savedAt: 'Guardado: {d}.', notSaved: 'Todavía no se ha guardado.', autoSend: 'Las respuestas nuevas se enviarán solas.',
+    sameCode: 'Para continuar en otro dispositivo, escribe allí el mismo código.', myCode: 'Código personal:', saveNow: 'Guardar ahora', showCode: 'Ver el código', otherCode: 'Otro código', disconnect: 'Desconectar',
+    cloudWhy: 'Opcional. Con un código personal de tu profe, el progreso se guarda solo y se suma el de todos tus dispositivos. Tu nombre no se envía a la nube.', enterCode: 'Escribir un código personal', cloudDone: 'Conectado: tu progreso se guarda en la nube', sending: 'Enviando…', savedCloud: 'Guardado en la nube',
+    confirmOff: '¿Desconectar la nube de «{name}»? El progreso se queda en el dispositivo y en la nube. Puedes volver a conectarte con el mismo código.',
+    ceNet: 'No hay conexión con la nube. El progreso está guardado en el dispositivo y se enviará solo.', ceCode: 'Ese código personal no existe. Revísalo o pide otro a tu profe.', ceOff: 'Este código personal está desactivado. Pregunta a tu profe.', ceDevices: 'Hay demasiados dispositivos conectados a este código. Escribe a tu profe.', ceOften: 'Demasiados intentos seguidos. Espera un minuto.', ceBusy: 'La nube no responde ahora mismo. El progreso está guardado en el dispositivo y se enviará solo.',
+    clBad: 'Un código personal tiene 8 letras y cifras, por ejemplo ABCD-2345. Nunca lleva las letras O, I, L ni las cifras 0, 1.', clTwin: '«{name}» ya tiene este código en este dispositivo. Cada estudiante tiene su propio código.', clFail: 'No se ha podido conectar. Inténtalo de nuevo.', clNet: 'No hay conexión con la nube. El código no se ha guardado. Inténtalo cuando tengas internet.', clBusy: 'La nube no responde ahora mismo. Inténtalo más tarde.',
+    saveFail: 'No se puede guardar el progreso. Puede que el navegador esté en modo privado',
+
+    settings: 'Ajustes',
+    pickLang: 'Elige tus idiomas',
+    taskLang: 'Idioma de los ejercicios',
+    taskNote: 'Ejercicios, términos y forma de escribir los números',
+    uiLang: 'Idioma de la aplicación',
+    uiNote: 'Botones, pistas y explicaciones',
+    close: 'Listo',
+    back: 'Atrás',
+    later: 'Más tarde',
+    goOn: 'Siguiente',
+    install: 'Instalar',
+    installRow: 'Añadir a la pantalla',
+    installed: 'Ya está instalada',
+    instTitle: 'Añade {app} a tu pantalla',
+    instWhy: 'Se abrirá con un toque, incluso sin internet.',
+    instInApp: 'Esta página está abierta dentro de otra aplicación y desde aquí no se puede instalar.',
+    inApp1: 'Abre el menú [dots] y elige «Abrir en el navegador» o «Abrir en Safari». El nombre depende de la aplicación.',
+    inApp2: 'O copia el enlace y pégalo en el navegador.',
+    copyLink: 'Copiar enlace',
+    linkCopied: 'Copiado',
+    inApp3: 'Después, la aplicación te dirá qué hacer.',
+    openSafari: 'Abre esta página en Safari.',
+    openChrome: 'Abre esta página en Chrome.',
+    openChromeEdge: 'Abre esta página en Chrome o Edge.',
+    ios1: 'Toca [dots] y luego <b>Compartir</b> [share]. Si ya ves [share], tócalo.',
+    ios2: 'Baja por la lista y toca <b>Añadir a pantalla de inicio</b> [plus].',
+    ios3: 'Activa <b>Abrir como app web</b> y toca <b>Añadir</b>.',
+    ipad1: 'Toca [share] en la parte superior y luego <b>Ver más</b>.',
+    ipad2: 'Toca <b>Añadir a pantalla de inicio</b> [plus].',
+    and1: 'Toca [dotsv] a la derecha de la barra de direcciones.',
+    and2: 'Toca <b>Instalar y crear acceso directo</b> y luego <b>Instalar</b>.',
+    and3: 'Sigue las instrucciones de la pantalla.',
+    chr1: 'Haz clic en [dotsv] arriba a la derecha.',
+    chr2: 'Elige <b>Enviar, guardar y compartir</b> y luego <b>Instalar página como aplicación…</b>',
+    edg1: 'Haz clic en [dots] <b>Configuración y más</b> en la esquina superior.',
+    edg2: 'Elige <b>Más herramientas</b>, luego <b>Aplicaciones</b> y luego <b>Instala este sitio como una aplicación</b>.',
+    mac1: 'En la barra de menús, elige <b>Archivo</b> y luego <b>Añadir al Dock</b>.',
+    mac2: 'Haz clic en <b>Añadir</b>.',
+    macNote: 'Necesitas macOS Sonoma 14 o posterior.',
+    splashTap: 'Toca para empezar',
+    version: 'Versión {n}',
+  });
+
+  L.add('zh', {
+    tabProg: '学习内容', tabMix: '混合练习', navLabel: '栏目', meBtn: '学生和进度', closeX: '关闭', splashLoading: '{app} 正在加载',
+    tasksN: { other: '{n} 道题' }, tasksW: { other: '道题' },
+    ofN: '{a}/{b}', pct: '{n}%', levelLine: '第 {n} 级 · {t}',
+    whoName: '你叫什么名字？', whoNote: '你把进度发给老师时，老师会看到这个名字。', name: '名字', start: '开始', haveCode: '我有进度代码', typeName: '请写上名字',
+    today: '今天', statRight: '正确率', statMin: '分钟', masteredToday: '今天掌握', shareBtn: '把进度发给老师', mastered: '已掌握', masterRule: '连续答对 {m} 道题，就掌握了这个知识点。',
+    dotsAria: '连续答对 {n}/{m}', taskOf: '第 {i} 题，共 {n} 题', masteredRow: '已掌握 · 连续答对 {n} 题', fbStar: '<b>掌握了！</b>连续答对 {m} 道题。', fbOk: '正确！', fbRow: '连续答对：{n}/{m}。',
+    fbNo: '<b>不对。</b>正确答案已用绿色标出。', fbAgain: '连续答对的次数重新计算。', result: '查看结果', next: '下一题', nextTopic: '下一个知识点：{t}', more: '再来一题', toProg: '返回学习内容',
+    runTitle: '未完成的混合练习', runText: '已做 {a}/{b} 题，答对 {c} 题。', cont: '继续', mixDrop: '结束并查看结果', levels: '级别', howMany: '题目数量', less: '减少', moreN: '增加',
+    pickLevel: '请至少选择一个级别。', mixTopics: { other: '共 {n} 个知识点，题目顺序打乱。' },
+    mixNew: '开始新的混合练习', past: '以前的混合练习', mixResTitle: '混合练习结果', pctRight: '正确率 {p}', noAnswers: '没有作答', solvedOf: '已做 {a}/{b} 题', mistakes: '错题', yourAns: '你的答案', rightAns: '正确答案', clean: '全部正确！', mixMore: '再来一组', mixSet: '返回练习设置',
+    total: '道题（总数）', topicsDone: '个知识点已掌握（共 {n} 个）', codeSpare: '备用代码', progress: '进度', share: '发送进度', paste: '粘贴代码',
+    codeNoteCloud: '进度保存在这台设备和云端。给老师的报告和代码仍然可以使用。', codeNote: '进度只保存在这台设备上。请把它发给老师。也可以在另一台设备上粘贴代码，继续学习。',
+    students: '这台设备上的学生', now: '当前', studentName: '学生名字', add: '添加', save: '保存', addStudent: '+ 添加学生', rename: '修改名字',
+    theme: '外观', themeAuto: '跟随系统', themeLight: '浅色', themeDark: '深色',
+    copies: '设备上的备份', copiesNote: '应用每天一次，以及在载入代码之前，会备份所有学生的进度。', noCopies: '还没有备份。', whyDay: '每日备份', whyCode: '载入代码之前', whyCloud: '连接云端之前', whyBack: '恢复备份之前',
+    checkUpd: '检查更新', updSite: '只有在网站上才能检查更新', updFail: '无法检查更新。有网络吗？', updNew: '有新版本，离开应用后会自动启用', updLast: '已经是最新版本',
+    pasteNote: '把带有进度代码的消息全部粘贴进来，应用会自己找到代码（以 {code} 开头）。', readCode: '读取代码', inCode: '代码中的学生：{name}', onDevice: '设备上的学生：{name}',
+    codeStat: '{tasks}，答对 {ok} 题，已掌握知识点：{n}。', codeLast: '最近一次练习：{d}。', mergeNote: '两份进度会合并：每个知识点保留较新的状态，不会丢失内容。合并之前应用会先备份。',
+    mergeWith: '与“{name}”合并', addFrom: '添加学生“{name}”', mergeCur: '与当前学生“{name}”合并',
+    copyNote: '复制这段文字，发给老师（Telegram、WhatsApp）。', copy: '复制', copied: '已复制，请粘贴到消息里', copyFail: '请选中文字，手动复制',
+    added: '已添加学生：{name}', merged: '进度已合并', nowIs: '当前学生：{name}', restored: '备份已恢复', confirmRestore: '要恢复 {d} 的备份吗？现在的进度会另外备份。', confirmRestoreCloud: '已经保存到云端的内容会重新加回来。',
+    codeCut: '代码不完整', codeBad: '代码已损坏', codeExtra: '代码中有多余的字符', codeNone: '没有找到代码。代码的开头是 {code}', codeShort: '代码太短，是不是没有复制完整？', codeSum: '代码已损坏，或没有复制完整', codeNew: '这个代码来自更新的版本，请先更新应用',
+    cloud: '云端', cloudBad: '未保存', cloudOn: '已连接', cloudAsk: '请输入个人代码，由老师提供。每个学生的代码都不同。', checking: '正在检查…', connect: '连接', savedAt: '保存时间：{d}。', notSaved: '还没有保存。', autoSend: '新的答案会自动发送。',
+    sameCode: '想在另一台设备上继续，请在那里输入同一个代码。', myCode: '个人代码：', saveNow: '立即保存', showCode: '显示代码', otherCode: '更换代码', disconnect: '断开连接',
+    cloudWhy: '可选。使用老师提供的个人代码，进度会自动保存，并把你所有设备上的进度加在一起。名字不会发送到云端。', enterCode: '输入个人代码', cloudDone: '已连接，进度会保存到云端', sending: '正在发送…', savedCloud: '已保存到云端',
+    confirmOff: '要断开“{name}”的云端连接吗？进度仍会保留在设备和云端。以后可以用同一个代码重新连接。',
+    ceNet: '无法连接云端。进度已保存在设备上，会自动发送。', ceCode: '没有这个个人代码。请检查一下，或者向老师要新的代码。', ceOff: '这个个人代码已停用，请问问老师。', ceDevices: '连接这个代码的设备太多了，请告诉老师。', ceOften: '连续尝试的次数太多，请等一分钟。', ceBusy: '云端现在没有响应。进度已保存在设备上，会自动发送。',
+    clBad: '个人代码由 8 个字母和数字组成，例如 ABCD-2345，不会出现字母 O、I、L 和数字 0、1。', clTwin: '这台设备上的学生“{name}”已经在使用这个代码。每个学生的代码都不同。', clFail: '连接失败，请再试一次。', clNet: '无法连接云端。代码没有保存，请在有网络时再试。', clBusy: '云端现在没有响应，请稍后再试。',
+    saveFail: '无法保存进度，浏览器可能处于无痕模式',
+
+    settings: '设置',
+    pickLang: '选择语言',
+    taskLang: '题目语言',
+    taskNote: '题目、术语和数字写法',
+    uiLang: '界面语言',
+    uiNote: '按钮、提示和讲解',
+    close: '完成',
+    back: '返回',
+    later: '以后再说',
+    goOn: '下一步',
+    install: '安装',
+    installRow: '添加到屏幕',
+    installed: '已安装',
+    instTitle: '把 {app} 添加到屏幕',
+    instWhy: '以后点一下就能打开，没有网络也能用。',
+    instInApp: '这个页面是在另一个应用里打开的，在这里无法安装。',
+    inApp1: '打开 [dots] 菜单，选择“在浏览器中打开”或“在 Safari 中打开”。不同应用的名称可能不一样。',
+    inApp2: '也可以复制链接，粘贴到浏览器里打开。',
+    copyLink: '复制链接',
+    linkCopied: '已复制',
+    inApp3: '接下来按照应用的提示操作就可以了。',
+    openSafari: '请用 Safari 浏览器打开这个页面。',
+    openChrome: '请用 Chrome 打开这个页面。',
+    openChromeEdge: '请用 Chrome 或 Edge 打开这个页面。',
+    ios1: '轻点 [dots]，然后轻点<b>共享</b> [share]。如果已经看到 [share]，直接轻点它。',
+    ios2: '向下滚动列表，轻点<b>添加到主屏幕</b> [plus]。',
+    ios3: '打开<b>作为网页 App 打开</b>，然后轻点<b>添加</b>。',
+    ipad1: '轻点屏幕顶部的 [share]，然后轻点<b>查看更多</b>。',
+    ipad2: '轻点<b>添加到主屏幕</b> [plus]。',
+    and1: '点按地址栏右侧的 [dotsv]。',
+    and2: '点按<b>安装并创建快捷方式</b>，然后点按<b>安装</b>。',
+    and3: '按照屏幕上的说明操作。',
+    chr1: '点击右上角的 [dotsv]。',
+    chr2: '选择<b>投放、保存和分享</b>，然后选择<b>将网页安装为应用…</b>',
+    edg1: '点击顶部角落的 [dots] <b>设置和更多</b>。',
+    edg2: '依次选择<b>更多工具</b>、<b>应用程序</b>、<b>将此站点安装为应用</b>。',
+    mac1: '在菜单栏中选取<b>文件</b>，然后选取<b>添加到程序坞</b>。',
+    mac2: '点按<b>添加</b>。',
+    macNote: '需要 macOS Sonoma 14 或更高版本。',
+    splashTap: '轻触屏幕开始',
+    version: '版本 {n}',
+  });
+})(window.L10N);
+
+/* ===== js/05-words.js ===== */
+// ===================== Фразы «Формул» =====================
+// Только то, чего нет в других тренажёрах: названия формул, уровни, темы, настройки заданий, формулировки, подпись заставки.
+//   fs, fd, fq — названия формул; lv1–3, ls1–3 — уровень и пояснение; t1–21, d1–21 — тема и пояснение (номер — id темы из 10-gen.js);
+//   cfg… — «Что включать в задания»; q… , x… , splash — на языке заданий: формулировки учебников страны, спорное — в CLAUDE.md, «Языки».
+// Русский текст — буква в букву как в версии 8 (проверка «языки: тексты как в версии 8»).
+// Названия формул — принятые в стране. В Великобритании у (a ± b)² своего названия нет — там сама запись.
+// «ОГЭ» — только в русском интерфейсе: этот экзамен есть только в России.
+// qFactor — с названием формулы: ответ бывает вида (3y − 9)(3y + 9), то есть по формуле, а не до конца; голое Factorise значило бы «до конца».
+(function (L) {
+  'use strict';
+  L.add('ru', {
+    lead: 'Тренажёр: квадрат суммы, квадрат разности, разность квадратов',
+    formulas: 'Формулы', fs: 'Квадрат суммы', fd: 'Квадрат разности', fq: 'Разность квадратов',
+    lv1: 'База', ls1: 'Формулы в чистом виде',
+    lv2: 'ОГЭ · первая часть', ls2: 'Сложнее коэффициенты, две переменные, корни, «замаскированные» формулы',
+    lv3: 'ОГЭ · вторая часть', ls3: 'Упрощение, дроби, уравнения',
+    cfgTitle: 'Что включать в задания', cfgNote: 'Действует и в темах, и в миксе.', cfgTwo: 'Две переменные', cfgFrac: 'Дробные коэффициенты', cfgRoots: 'Корни',
+    needRoots: 'нужны корни', rootsOff: 'Эта тема — с корнями: включите «Корни» в настройках выше',
+    pickBoth: 'Выберите хотя бы одну формулу и один уровень.', pickMore: 'Для такого выбора нет заданий: включите ещё формулу или уровень (или корни в «Программе»).',
+    t1: 'Квадрат суммы', d1: 'Раскрыть скобки',
+    t2: 'Квадрат разности', d2: 'Раскрыть скобки',
+    t3: 'Разность квадратов: умножение', d3: 'Перемножить скобки',
+    t4: 'Разность квадратов: разложение', d4: 'Разложить на множители',
+    t5: 'Свернуть в квадрат', d5: 'Трёхчлен → квадрат двучлена',
+    t6: 'Какое равенство верное', d6: 'Найти верную формулу среди ошибок',
+    t7: 'Устный счёт', d7: 'Считать в уме по формулам',
+    t8: 'Многочлен: сложные случаи', d8: 'Две переменные, дроби, минус впереди',
+    t9: 'Разложение: сложные случаи', d9: 'Квадрат двучлена и разность квадратов',
+    t10: 'Пропущенный одночлен', d10: 'Дополнить до квадрата двучлена',
+    t11: 'Устный счёт · ОГЭ', d11: 'Большие числа — по формулам',
+    t12: 'Выражения с корнями', d12: 'Значение выражения с корнями',
+    t13: 'Значение выражения', d13: 'Сначала упростить, потом подставить',
+    t14: 'Найди ошибку', d14: 'В каком равенстве ошибка',
+    t15: '«Замаскированные» формулы', d15: 'Формулы в непривычной записи',
+    t16: 'Упростите выражение', d16: 'Раскрыть скобки и привести подобные',
+    t17: 'Упростите выражение с корнями', d17: 'Корни и формулы вместе',
+    t18: 'Сократите дробь', d18: 'Разложить и сократить',
+    t19: 'Значение дроби', d19: 'Сократить, потом подставить',
+    t20: 'Уравнения', d20: 'После формул — линейное уравнение',
+    t21: 'Вычислите удобным способом', d21: 'Дроби из больших чисел',
+    qPoly: 'Представьте в виде многочлена', qFactor: 'Разложите на множители', qSquare: 'Представьте в виде квадрата двучлена',
+    qTrue: 'Какое равенство верное?', qWrong: 'В каком равенстве ошибка?', qCalc: 'Вычислите, используя формулу', qQuick: 'Вычислите удобным способом',
+    qMono: 'Какой одночлен нужно вставить вместо *, чтобы получился квадрат двучлена?', qTerm: 'Какое слагаемое нужно вставить вместо *, чтобы получился квадрат двучлена?',
+    qPair: 'Вставьте пропущенные одночлены (по порядку: 1 и 2)', qRoots: 'Найдите значение выражения', qValue: 'Найдите значение выражения',
+    qSame: 'Какое выражение тождественно равно данному?', qSimplify: 'Упростите выражение', qReduce: 'Сократите дробь', qSolve: 'Решите уравнение',
+    xAt: 'при {a}', xAt2: 'при {a}, {b}', xAnd: 'и', xNone: 'корней нет', xAny: '{v} — любое число',
+    splash: 'Квадрат\u00a0суммы · Квадрат\u00a0разности · Разность\u00a0квадратов',
+    codeNoteCloud: 'Прогресс и так сохраняется в облаке. Код пригодится, если облако недоступно: отправьте его репетитору или вставьте на другом устройстве.'
+  });
+
+  var gb = {
+    lead: 'Practise (a + b)², (a − b)² and the difference of two squares',
+    formulas: 'Formulas', fs: '(a + b)²', fd: '(a − b)²', fq: 'Difference of two squares',
+    lv1: 'Basics', ls1: 'The formulas in their simplest form',
+    lv2: 'Intermediate', ls2: 'Harder coefficients, two letters, surds, formulas in disguise',
+    lv3: 'Advanced', ls3: 'Simplifying, algebraic fractions, equations',
+    cfgTitle: 'What to include in the questions', cfgNote: 'Applies to both the topics and the mix.', cfgTwo: 'Two letters', cfgFrac: 'Fractional coefficients', cfgRoots: 'Surds',
+    needRoots: 'needs surds', rootsOff: 'This topic uses surds. Turn on “Surds” in the settings above',
+    pickBoth: 'Choose at least one formula and one level.', pickMore: 'There are no questions for this choice. Add another formula or level (or turn on surds in “Topics”).',
+    t1: 'Expanding (a + b)²', d1: 'Expand the brackets',
+    t2: 'Expanding (a − b)²', d2: 'Expand the brackets',
+    t3: 'Expanding (a − b)(a + b)', d3: 'Multiply the brackets',
+    t4: 'Difference of two squares', d4: 'Factorise',
+    t5: 'Perfect squares', d5: 'Three terms → a squared bracket',
+    t6: 'Which one is true?', d6: 'Find the correct formula among mistakes',
+    t7: 'Mental maths', d7: 'Use the formulas to work it out in your head',
+    t8: 'Expanding: harder cases', d8: 'Two letters, fractions, a minus in front',
+    t9: 'Factorising: harder cases', d9: 'Perfect squares and the difference of two squares',
+    t10: 'The missing term', d10: 'Make a perfect square',
+    t11: 'Mental maths: larger numbers', d11: 'Use the formulas with large numbers',
+    t12: 'Expressions with surds', d12: 'The value of an expression with surds',
+    t13: 'The value of an expression', d13: 'Simplify first, then substitute',
+    t14: 'Find the mistake', d14: 'Which equation has a mistake?',
+    t15: 'Formulas in disguise', d15: 'The formulas written in an unusual way',
+    t16: 'Simplifying expressions', d16: 'Expand and collect like terms',
+    t17: 'Simplifying with surds', d17: 'Surds and formulas together',
+    t18: 'Simplifying algebraic fractions', d18: 'Factorise and cancel',
+    t19: 'The value of a fraction', d19: 'Simplify first, then substitute',
+    t20: 'Equations', d20: 'Expand to get a linear equation',
+    t21: 'Quick calculations', d21: 'Fractions with large numbers',
+    qPoly: 'Expand and simplify', qFactor: 'Factorise using the difference of two squares', qSquare: 'Write as a perfect square',
+    qTrue: 'Which equation is always true?', qWrong: 'Which equation has a mistake?', qCalc: 'Work out using one of the formulas', qQuick: 'Work out using a quick method',
+    qMono: 'Which term should replace * to make a perfect square?', qTerm: 'Which term should replace * to make a perfect square?',
+    qPair: 'Find the missing terms (in order: 1, then 2)', qRoots: 'Work out the value of the expression', qValue: 'Work out the value of the expression',
+    qSame: 'Which expression is equivalent to this one?', qSimplify: 'Expand and simplify', qReduce: 'Simplify fully', qSolve: 'Solve the equation',
+    xAt: 'when {a}', xAt2: 'when {a} and {b}', xAnd: 'and', xNone: 'no solutions', xAny: '{v} is any number',
+    splash: '(a\u00a0+\u00a0b)² · (a\u00a0−\u00a0b)² · Difference\u00a0of\u00a0two\u00a0squares',
+    codeNoteCloud: 'Your progress is already saved in the cloud. The code is useful if the cloud isn’t available: send it to your tutor or paste it on another device.'
+  };
+  L.add('en-GB', gb);
+  L.add('en-US', gb);
+  L.add('en-US', {
+    lead: 'Practice the square of a sum, the square of a difference and the difference of squares',
+    fs: 'Square of a sum', fd: 'Square of a difference', fq: 'Difference of squares',
+    ls2: 'Harder coefficients, two variables, radicals, formulas in disguise', ls3: 'Simplifying, rational expressions, equations',
+    cfgTwo: 'Two variables', cfgRoots: 'Radicals', needRoots: 'needs radicals', rootsOff: 'This topic uses radicals. Turn on “Radicals” in the settings above',
+    pickMore: 'There are no questions for this choice. Add another formula or level (or turn on radicals in “Topics”).',
+    t1: 'Square of a sum', d1: 'Multiply out the square',
+    t2: 'Square of a difference', d2: 'Multiply out the square',
+    t3: 'Product of a sum and a difference', d3: 'Multiply the binomials',
+    t4: 'Difference of squares', d4: 'Factor',
+    t5: 'Perfect square trinomials', d5: 'Trinomial → square of a binomial',
+    t7: 'Mental math', t8: 'Multiplying: harder cases', d8: 'Two variables, fractions, a minus sign in front',
+    t9: 'Factoring: harder cases', d9: 'Perfect square trinomials and the difference of squares',
+    d10: 'Make a perfect square trinomial', t11: 'Mental math: larger numbers',
+    t12: 'Expressions with radicals', d12: 'The value of an expression with radicals',
+    d16: 'Multiply and combine like terms',
+    t17: 'Simplifying with radicals', d17: 'Radicals and formulas together',
+    t18: 'Simplifying rational expressions', d18: 'Factor and cancel',
+    d20: 'Multiply out to get a linear equation',
+    qPoly: 'Multiply and simplify', qFactor: 'Factor using the difference of squares formula', qSquare: 'Write as the square of a binomial',
+    qCalc: 'Evaluate using one of the formulas', qQuick: 'Evaluate using a shortcut',
+    qMono: 'Which term should replace * to make a perfect square trinomial?', qTerm: 'Which term should replace * to make a perfect square trinomial?',
+    qRoots: 'Evaluate the expression', qValue: 'Evaluate the expression',
+    qSimplify: 'Simplify the expression', qReduce: 'Simplify the rational expression',
+    xNone: 'no solution',
+    splash: 'Square\u00a0of\u00a0a\u00a0sum · Square\u00a0of\u00a0a\u00a0difference · Difference\u00a0of\u00a0squares'
+  });
+
+  L.add('de', {
+    lead: 'Übe die drei binomischen Formeln',
+    formulas: 'Formeln', fs: '1. binomische Formel', fd: '2. binomische Formel', fq: '3. binomische Formel',
+    lv1: 'Grundlagen', ls1: 'Die Formeln in einfacher Form',
+    lv2: 'Mittel', ls2: 'Schwierigere Koeffizienten, zwei Variablen, Wurzeln, versteckte Formeln',
+    lv3: 'Schwer', ls3: 'Vereinfachen, Bruchterme, Gleichungen',
+    cfgTitle: 'Was in den Aufgaben vorkommt', cfgNote: 'Gilt für die Themen und für den Mix.', cfgTwo: 'Zwei Variablen', cfgFrac: 'Brüche als Koeffizienten', cfgRoots: 'Wurzeln',
+    needRoots: 'braucht Wurzeln', rootsOff: 'In diesem Thema kommen Wurzeln vor. Schalte oben „Wurzeln“ ein',
+    pickBoth: 'Wähle mindestens eine Formel und ein Level.', pickMore: 'Für diese Auswahl gibt es keine Aufgaben. Nimm eine Formel oder ein Level dazu (oder schalte bei „Themen“ die Wurzeln ein).',
+    t1: '1. binomische Formel', d1: '(a + b)² ausmultiplizieren',
+    t2: '2. binomische Formel', d2: '(a − b)² ausmultiplizieren',
+    t3: '3. binomische Formel', d3: '(a − b)(a + b) ausmultiplizieren',
+    t4: '3. binomische Formel rückwärts', d4: 'a² − b² faktorisieren',
+    t5: 'Als Quadrat schreiben', d5: 'Drei Summanden → Quadrat eines Binoms',
+    t6: 'Welche Gleichung stimmt?', d6: 'Finde die richtige Formel unter den falschen',
+    t7: 'Kopfrechnen', d7: 'Mit den Formeln im Kopf rechnen',
+    t8: 'Klammern: schwierigere Fälle', d8: 'Zwei Variablen, Brüche, Minus davor',
+    t9: 'Faktorisieren: schwierigere Fälle', d9: 'Alle drei binomischen Formeln rückwärts',
+    t10: 'Der fehlende Summand', d10: 'Zum Quadrat eines Binoms ergänzen',
+    t11: 'Kopfrechnen: größere Zahlen', d11: 'Große Zahlen mit den Formeln',
+    t12: 'Terme mit Wurzeln', d12: 'Wert eines Terms mit Wurzeln',
+    t13: 'Wert eines Terms', d13: 'Erst vereinfachen, dann einsetzen',
+    t14: 'Finde den Fehler', d14: 'In welcher Gleichung steckt ein Fehler?',
+    t15: 'Versteckte Formeln', d15: 'Die Formeln in ungewohnter Schreibweise',
+    t16: 'Terme vereinfachen', d16: 'Klammern auflösen und zusammenfassen',
+    t17: 'Vereinfachen mit Wurzeln', d17: 'Wurzeln und Formeln zusammen',
+    t18: 'Bruchterme kürzen', d18: 'Faktorisieren und kürzen',
+    t19: 'Wert eines Bruchterms', d19: 'Erst kürzen, dann einsetzen',
+    t20: 'Gleichungen', d20: 'Mit den Formeln zur linearen Gleichung',
+    t21: 'Geschickt rechnen', d21: 'Brüche mit großen Zahlen',
+    qPoly: 'Multipliziere aus und fasse zusammen', qFactor: 'Faktorisiere mit der 3. binomischen Formel', qSquare: 'Schreibe als Quadrat eines Binoms',
+    qTrue: 'Welche Gleichung stimmt immer?', qWrong: 'In welcher Gleichung steckt ein Fehler?', qCalc: 'Berechne mit einer binomischen Formel', qQuick: 'Berechne geschickt',
+    qMono: 'Welcher Term muss für * stehen, damit das Quadrat eines Binoms entsteht?', qTerm: 'Welcher Term muss für * stehen, damit das Quadrat eines Binoms entsteht?',
+    qPair: 'Ergänze die fehlenden Terme (der Reihe nach: 1, dann 2)', qRoots: 'Berechne den Wert des Terms', qValue: 'Berechne den Wert des Terms',
+    qSame: 'Welcher Term ist gleichwertig?', qSimplify: 'Vereinfache den Term', qReduce: 'Kürze so weit wie möglich', qSolve: 'Löse die Gleichung',
+    xAt: 'für {a}', xAt2: 'für {a} und {b}', xAnd: 'und', xNone: 'keine Lösung', xAny: '{v} beliebig',
+    splash: '1.,\u00a02.\u00a0und 3.\u00a0binomische\u00a0Formel',
+    codeNoteCloud: 'Dein Fortschritt wird schon in der Cloud gespeichert. Den Code brauchst du nur, wenn die Cloud nicht erreichbar ist: Schick ihn deiner Lehrkraft oder füge ihn auf einem anderen Gerät ein.'
+  });
+
+  L.add('fr', {
+    lead: 'Entraîne-toi sur les identités remarquables',
+    formulas: 'Formules', fs: 'Carré d’une somme', fd: 'Carré d’une différence', fq: 'Différence de deux carrés',
+    lv1: 'Les bases', ls1: 'Les formules sous leur forme simple',
+    lv2: 'Intermédiaire', ls2: 'Coefficients plus difficiles, deux lettres, racines carrées, formules cachées',
+    lv3: 'Avancé', ls3: 'Simplifications, fractions, équations',
+    cfgTitle: 'Que mettre dans les exercices', cfgNote: 'Valable pour les thèmes et pour le mélange.', cfgTwo: 'Deux lettres', cfgFrac: 'Coefficients fractionnaires', cfgRoots: 'Racines carrées',
+    needRoots: 'avec racines carrées', rootsOff: 'Ce thème utilise les racines carrées. Active « Racines carrées » dans les réglages ci-dessus',
+    pickBoth: 'Choisis au moins une formule et un niveau.', pickMore: 'Il n’y a pas d’exercices pour ce choix. Ajoute une formule ou un niveau (ou active les racines carrées dans les thèmes).',
+    t1: 'Carré d’une somme', d1: 'Développer (a + b)²',
+    t2: 'Carré d’une différence', d2: 'Développer (a − b)²',
+    t3: 'Produit (a − b)(a + b)', d3: 'Développer le produit',
+    t4: 'Différence de deux carrés', d4: 'Factoriser a² − b²',
+    t5: 'Factoriser en un carré', d5: 'Trois termes → un carré',
+    t6: 'Quelle égalité est vraie ?', d6: 'Trouver la bonne formule parmi les erreurs',
+    t7: 'Calcul mental', d7: 'Calculer de tête avec les formules',
+    t8: 'Développer : cas plus difficiles', d8: 'Deux lettres, fractions, signe moins devant',
+    t9: 'Factoriser : cas plus difficiles', d9: 'Les trois identités remarquables',
+    t10: 'Le terme manquant', d10: 'Compléter pour obtenir un carré',
+    t11: 'Calcul mental : grands nombres', d11: 'De grands nombres avec les formules',
+    t12: 'Expressions avec racines carrées', d12: 'Valeur d’une expression avec racines carrées',
+    t13: 'Valeur d’une expression', d13: 'Simplifier d’abord, remplacer ensuite',
+    t14: 'Trouve l’erreur', d14: 'Quelle égalité contient une erreur ?',
+    t15: 'Formules cachées', d15: 'Les formules écrites autrement',
+    t16: 'Simplifier une expression', d16: 'Développer et réduire',
+    t17: 'Simplifier avec des racines carrées', d17: 'Racines carrées et formules ensemble',
+    t18: 'Simplifier une fraction', d18: 'Factoriser puis simplifier',
+    t19: 'Valeur d’une fraction', d19: 'Simplifier d’abord, remplacer ensuite',
+    t20: 'Équations', d20: 'Développer pour obtenir une équation du premier degré',
+    t21: 'Calcul astucieux', d21: 'Fractions avec de grands nombres',
+    qPoly: 'Développe et réduis', qFactor: 'Factorise à l’aide de l’identité a² − b²', qSquare: 'Écris sous la forme du carré d’une somme ou d’une différence',
+    qTrue: 'Quelle égalité est toujours vraie ?', qWrong: 'Quelle égalité contient une erreur ?', qCalc: 'Calcule à l’aide d’une identité remarquable', qQuick: 'Calcule astucieusement',
+    qMono: 'Par quel terme remplacer * pour obtenir le carré d’une somme ou d’une différence ?', qTerm: 'Par quel terme remplacer * pour obtenir le carré d’une somme ou d’une différence ?',
+    qPair: 'Trouve les termes manquants (dans l’ordre : 1, puis 2)', qRoots: 'Calcule la valeur de l’expression', qValue: 'Calcule la valeur de l’expression',
+    qSame: 'Quelle expression est toujours égale à celle-ci ?', qSimplify: 'Développe et réduis', qReduce: 'Simplifie la fraction', qSolve: 'Résous l’équation',
+    xAt: 'pour {a}', xAt2: 'pour {a} et {b}', xAnd: 'et', xNone: 'aucune solution', xAny: '{v} quelconque',
+    splash: 'Carré\u00a0d’une\u00a0somme · Carré\u00a0d’une\u00a0différence · Différence\u00a0de\u00a0deux\u00a0carrés',
+    codeNoteCloud: 'Ta progression est déjà enregistrée dans le cloud. Le code sert si le cloud n’est pas disponible : envoie-le à ton prof ou colle-le sur un autre appareil.'
+  });
+
+  L.add('es', {
+    lead: 'Practica los productos notables',
+    formulas: 'Fórmulas', fs: 'Cuadrado de una suma', fd: 'Cuadrado de una diferencia', fq: 'Diferencia de cuadrados',
+    lv1: 'Lo básico', ls1: 'Las fórmulas en su forma más sencilla',
+    lv2: 'Intermedio', ls2: 'Coeficientes más difíciles, dos letras, raíces, fórmulas camufladas',
+    lv3: 'Avanzado', ls3: 'Simplificar, fracciones algebraicas, ecuaciones',
+    cfgTitle: 'Qué incluir en los ejercicios', cfgNote: 'Vale para los temas y para la mezcla.', cfgTwo: 'Dos letras', cfgFrac: 'Coeficientes fraccionarios', cfgRoots: 'Raíces',
+    needRoots: 'necesita raíces', rootsOff: 'Este tema tiene raíces. Activa «Raíces» en los ajustes de arriba',
+    pickBoth: 'Elige al menos una fórmula y un nivel.', pickMore: 'No hay ejercicios para esta selección. Añade otra fórmula u otro nivel (o activa las raíces en los temas).',
+    t1: 'Cuadrado de una suma', d1: 'Desarrollar (a + b)²',
+    t2: 'Cuadrado de una diferencia', d2: 'Desarrollar (a − b)²',
+    t3: 'Suma por diferencia', d3: 'Multiplicar los paréntesis',
+    t4: 'Diferencia de cuadrados', d4: 'Factorizar a² − b²',
+    t5: 'Trinomio cuadrado perfecto', d5: 'Trinomio → cuadrado de un binomio',
+    t6: '¿Qué igualdad es cierta?', d6: 'Encontrar la fórmula correcta entre los errores',
+    t7: 'Cálculo mental', d7: 'Calcular de cabeza con las fórmulas',
+    t8: 'Desarrollar: casos más difíciles', d8: 'Dos letras, fracciones, signo menos delante',
+    t9: 'Factorizar: casos más difíciles', d9: 'Cuadrado de un binomio y diferencia de cuadrados',
+    t10: 'El término que falta', d10: 'Completar el cuadrado de un binomio',
+    t11: 'Cálculo mental: números grandes', d11: 'Números grandes con las fórmulas',
+    t12: 'Expresiones con raíces', d12: 'Valor de una expresión con raíces',
+    t13: 'Valor de una expresión', d13: 'Primero simplificar, luego sustituir',
+    t14: 'Encuentra el error', d14: '¿En qué igualdad hay un error?',
+    t15: 'Fórmulas camufladas', d15: 'Las fórmulas escritas de otra manera',
+    t16: 'Simplificar expresiones', d16: 'Desarrollar y reducir términos semejantes',
+    t17: 'Simplificar con raíces', d17: 'Raíces y fórmulas juntas',
+    t18: 'Simplificar fracciones algebraicas', d18: 'Factorizar y simplificar',
+    t19: 'Valor de una fracción', d19: 'Primero simplificar, luego sustituir',
+    t20: 'Ecuaciones', d20: 'Desarrollar para llegar a una ecuación de primer grado',
+    t21: 'Calcular con ingenio', d21: 'Fracciones con números grandes',
+    qPoly: 'Desarrolla y reduce', qFactor: 'Factoriza como suma por diferencia', qSquare: 'Escribe como el cuadrado de un binomio',
+    qTrue: '¿Qué igualdad es siempre cierta?', qWrong: '¿En qué igualdad hay un error?', qCalc: 'Calcula usando un producto notable', qQuick: 'Calcula de la forma más sencilla',
+    qMono: '¿Qué término hay que poner en lugar de * para obtener el cuadrado de un binomio?', qTerm: '¿Qué término hay que poner en lugar de * para obtener el cuadrado de un binomio?',
+    qPair: 'Escribe los términos que faltan (en orden: 1 y luego 2)', qRoots: 'Calcula el valor de la expresión', qValue: 'Calcula el valor de la expresión',
+    qSame: '¿Qué expresión es equivalente a esta?', qSimplify: 'Simplifica la expresión', qReduce: 'Simplifica la fracción algebraica', qSolve: 'Resuelve la ecuación',
+    // «y» между выражениями читалась бы как переменная y
+    xAt: 'para {a}', xAt2: 'para {a}, {b}', xAnd: ';', xNone: 'sin solución', xAny: '{v} es cualquier número',
+    splash: 'Cuadrado\u00a0de\u00a0una\u00a0suma · Cuadrado\u00a0de\u00a0una\u00a0diferencia · Diferencia\u00a0de\u00a0cuadrados',
+    codeNoteCloud: 'Tu progreso ya se guarda en la nube. El código sirve si la nube no está disponible: envíalo a tu profe o pégalo en otro dispositivo.'
+  });
+
+  L.add('zh', {
+    lead: '乘法公式练习：完全平方公式和平方差公式',
+    formulas: '公式', fs: '两数和的完全平方公式', fd: '两数差的完全平方公式', fq: '平方差公式',
+    lv1: '基础', ls1: '直接套用公式',
+    lv2: '提高', ls2: '系数更复杂、两个字母、根式、变形的公式',
+    lv3: '综合', ls3: '化简、分式、方程',
+    cfgTitle: '题目里包含什么', cfgNote: '对各个主题和混合练习都有效。', cfgTwo: '两个字母', cfgFrac: '分数系数', cfgRoots: '根式',
+    needRoots: '需要根式', rootsOff: '这个主题有根式，请先在上面打开“根式”',
+    pickBoth: '请至少选择一个公式和一个级别。', pickMore: '这样选没有题目。请再选一个公式或一个级别（或者在主题页打开“根式”）。',
+    t1: '两数和的平方', d1: '展开 (a + b)²',
+    t2: '两数差的平方', d2: '展开 (a − b)²',
+    t3: '平方差公式：乘法', d3: '计算 (a − b)(a + b)',
+    t4: '平方差公式：因式分解', d4: '分解 a² − b²',
+    t5: '写成完全平方', d5: '三项式 → 二项式的平方',
+    t6: '哪个等式成立', d6: '从错误的式子中找出正确的公式',
+    t7: '口算', d7: '用公式口算',
+    t8: '展开：较难的题', d8: '两个字母、分数、前面有负号',
+    t9: '因式分解：较难的题', d9: '完全平方公式和平方差公式',
+    t10: '缺少的单项式', d10: '补成完全平方式',
+    t11: '口算：较大的数', d11: '用公式计算较大的数',
+    t12: '含根式的式子', d12: '求含根式的式子的值',
+    t13: '求代数式的值', d13: '先化简，再求值',
+    t14: '找错误', d14: '哪个等式有错误',
+    t15: '变形的公式', d15: '公式的另一种写法',
+    t16: '化简', d16: '去括号，合并同类项',
+    t17: '根式的化简', d17: '根式和公式结合',
+    t18: '约分', d18: '先因式分解，再约分',
+    t19: '求分式的值', d19: '先约分，再求值',
+    t20: '方程', d20: '用公式化为一元一次方程',
+    t21: '简便计算', d21: '含较大数的分数',
+    qPoly: '运用乘法公式计算', qFactor: '用平方差公式分解因式', qSquare: '写成二项式的平方',
+    qTrue: '哪个等式一定成立？', qWrong: '哪个等式有错误？', qCalc: '运用乘法公式计算', qQuick: '用简便方法计算',
+    qMono: '把 * 换成哪个单项式，才能得到完全平方式？', qTerm: '把 * 换成哪一项，才能得到完全平方式？',
+    qPair: '填写缺少的单项式（依次为 1 和 2）', qRoots: '求式子的值', qValue: '求代数式的值',
+    qSame: '哪个式子与这个式子恒等？', qSimplify: '化简', qReduce: '约分', qSolve: '解方程',
+    xAt: '其中 {a}', xAt2: '其中 {a}，{b}', xAnd: '和', xNone: '无解', xAny: '{v} 为任意数',
+    splash: '完全平方公式 · 平方差公式',
+    codeNoteCloud: '进度已经保存在云端。云端无法使用时可以用这个代码：发给老师，或者粘贴到另一台设备上。'
+  });
+})(window.L10N);
 
 /* ===== js/10-gen.js ===== */
 // ===================== Генераторы заданий =====================
@@ -1393,42 +2300,43 @@ function genEquation(f, o) {
 }
 
 // ---------- темы ----------
+// Названия и пояснения уровней, тем и формул — в словаре (05-words.js: lv, ls, t, d, f).
 // id — постоянный номер (по нему в коде прогресса узнаётся тема): только дописывать, не менять.
 // lv: 1 — база, 2 — ОГЭ, первая часть, 3 — ОГЭ, вторая часть.
 const LEVELS = [
-  { lv: 1, name: 'База', sub: 'Формулы в чистом виде' },
-  { lv: 2, name: 'ОГЭ · первая часть', sub: 'Сложнее коэффициенты, две переменные, корни, «замаскированные» формулы' },
-  { lv: 3, name: 'ОГЭ · вторая часть', sub: 'Упрощение, дроби, уравнения' },
+  { lv: 1 }, // База
+  { lv: 2 }, // ОГЭ · первая часть
+  { lv: 3 }, // ОГЭ · вторая часть
 ];
 const VT = (f, g, need) => ({ f, g, need });
 const TOPICS = [
-  { id: 1, lv: 1, t: 'Квадрат суммы', d: 'Раскрыть скобки', vs: [VT(['s'], (o) => genExpand('s', 1, o))] },
-  { id: 2, lv: 1, t: 'Квадрат разности', d: 'Раскрыть скобки', vs: [VT(['d'], (o) => genExpand('d', 1, o))] },
-  { id: 3, lv: 1, t: 'Разность квадратов: умножение', d: 'Перемножить скобки', vs: [VT(['q'], (o) => genExpand('q', 1, o))] },
-  { id: 4, lv: 1, t: 'Разность квадратов: разложение', d: 'Разложить на множители', vs: [VT(['q'], (o) => genFold('q', 1, o))] },
-  { id: 5, lv: 1, t: 'Свернуть в квадрат', d: 'Трёхчлен → квадрат двучлена', vs: [VT(['s'], (o) => genFold('s', 1, o)), VT(['d'], (o) => genFold('d', 1, o))] },
-  { id: 6, lv: 1, t: 'Какое равенство верное', d: 'Найти верную формулу среди ошибок', vs: [VT(['*'], (o) => genStmt(1, o, true))] },
-  { id: 7, lv: 1, t: 'Устный счёт', d: 'Считать в уме по формулам', vs: [VT(['s'], () => genCalc(1, 's')), VT(['d'], () => genCalc(1, 'd')), VT(['q'], () => genCalc(1, 'q'))] },
-  { id: 8, lv: 2, t: 'Многочлен: сложные случаи', d: 'Две переменные, дроби, минус впереди', vs: [VT(['s'], (o) => genExpand('s', 2, o)), VT(['d'], (o) => genExpand('d', 2, o)), VT(['q'], (o) => genExpand('q', 2, o))] },
-  { id: 9, lv: 2, t: 'Разложение: сложные случаи', d: 'Квадрат двучлена и разность квадратов', vs: [VT(['s'], (o) => genFold('s', 2, o)), VT(['d'], (o) => genFold('d', 2, o)), VT(['q'], (o) => genFold('q', 2, o))] },
-  { id: 10, lv: 2, t: 'Пропущенный одночлен', d: 'Дополнить до квадрата двучлена', vs: [VT(['s'], (o) => genMissing(2, o, 's')), VT(['d'], (o) => genMissing(2, o, 'd'))] },
-  { id: 11, lv: 2, t: 'Устный счёт · ОГЭ', d: 'Большие числа — по формулам', vs: [VT(['s'], () => genCalc(2, 's')), VT(['d'], () => genCalc(2, 'd')), VT(['q'], () => genCalc(2, 'q'))] },
-  { id: 12, lv: 2, t: 'Выражения с корнями', d: 'Значение выражения с корнями', vs: [VT(['s'], () => genRoots(2, 's'), 'roots'), VT(['d'], () => genRoots(2, 'd'), 'roots'), VT(['q'], () => genRoots(2, 'q'), 'roots')] },
-  { id: 13, lv: 2, t: 'Значение выражения', d: 'Сначала упростить, потом подставить', vs: [VT(['s'], (o) => genValue('s', o)), VT(['d'], (o) => genValue('d', o)), VT(['q'], (o) => genValue('q', o)), VT(['s', 'd'], (o) => genValue('sd', o))] },
-  { id: 14, lv: 2, t: 'Найди ошибку', d: 'В каком равенстве ошибка', vs: [VT(['*'], (o) => genStmt(2, o, false))] },
-  { id: 15, lv: 2, t: '«Замаскированные» формулы', d: 'Формулы в непривычной записи', vs: [VT(['s'], (o) => genMasked('s', o)), VT(['d'], (o) => genMasked('d', o)), VT(['q'], (o) => genMasked('q', o))] },
-  { id: 16, lv: 3, t: 'Упростите выражение', d: 'Раскрыть скобки и привести подобные', vs: ['s', 'd', 'q', 'sd', 'sq', 'dq'].map((f) => VT(f.split(''), (o) => genSimplify(f, o))) },
-  { id: 17, lv: 3, t: 'Упростите выражение с корнями', d: 'Корни и формулы вместе', vs: [VT(['s'], () => genRoots(3, 's'), 'roots'), VT(['d'], () => genRoots(3, 'd'), 'roots'), VT(['q'], () => genRoots(3, 'q'), 'roots')] },
-  { id: 18, lv: 3, t: 'Сократите дробь', d: 'Разложить и сократить', vs: ['q', 'sq', 'dq'].map((f) => VT(f.split(''), (o) => genFrac(f, o))) },
-  { id: 19, lv: 3, t: 'Значение дроби', d: 'Сократить, потом подставить', vs: ['q', 'sq', 'dq'].map((f) => VT(f.split(''), (o) => genFracValue(f, o))) },
-  { id: 20, lv: 3, t: 'Уравнения', d: 'После формул — линейное уравнение', vs: ['s', 'd', 'q', 'sd', 'sq', 'dq'].map((f) => VT(f.split(''), (o) => genEquation(f, o))) },
-  { id: 21, lv: 3, t: 'Вычислите удобным способом', d: 'Дроби из больших чисел', vs: [VT(['s'], () => genCalc(3, 's')), VT(['d'], () => genCalc(3, 'd')), VT(['q'], () => genCalc(3, 'q'))] },
+  { id: 1, lv: 1, vs: [VT(['s'], (o) => genExpand('s', 1, o))] }, // Квадрат суммы
+  { id: 2, lv: 1, vs: [VT(['d'], (o) => genExpand('d', 1, o))] }, // Квадрат разности
+  { id: 3, lv: 1, vs: [VT(['q'], (o) => genExpand('q', 1, o))] }, // Разность квадратов: умножение
+  { id: 4, lv: 1, vs: [VT(['q'], (o) => genFold('q', 1, o))] }, // Разность квадратов: разложение
+  { id: 5, lv: 1, vs: [VT(['s'], (o) => genFold('s', 1, o)), VT(['d'], (o) => genFold('d', 1, o))] }, // Свернуть в квадрат
+  { id: 6, lv: 1, vs: [VT(['*'], (o) => genStmt(1, o, true))] }, // Какое равенство верное
+  { id: 7, lv: 1, vs: [VT(['s'], () => genCalc(1, 's')), VT(['d'], () => genCalc(1, 'd')), VT(['q'], () => genCalc(1, 'q'))] }, // Устный счёт
+  { id: 8, lv: 2, vs: [VT(['s'], (o) => genExpand('s', 2, o)), VT(['d'], (o) => genExpand('d', 2, o)), VT(['q'], (o) => genExpand('q', 2, o))] }, // Многочлен: сложные случаи
+  { id: 9, lv: 2, vs: [VT(['s'], (o) => genFold('s', 2, o)), VT(['d'], (o) => genFold('d', 2, o)), VT(['q'], (o) => genFold('q', 2, o))] }, // Разложение: сложные случаи
+  { id: 10, lv: 2, vs: [VT(['s'], (o) => genMissing(2, o, 's')), VT(['d'], (o) => genMissing(2, o, 'd'))] }, // Пропущенный одночлен
+  { id: 11, lv: 2, vs: [VT(['s'], () => genCalc(2, 's')), VT(['d'], () => genCalc(2, 'd')), VT(['q'], () => genCalc(2, 'q'))] }, // Устный счёт · ОГЭ
+  { id: 12, lv: 2, vs: [VT(['s'], () => genRoots(2, 's'), 'roots'), VT(['d'], () => genRoots(2, 'd'), 'roots'), VT(['q'], () => genRoots(2, 'q'), 'roots')] }, // Выражения с корнями
+  { id: 13, lv: 2, vs: [VT(['s'], (o) => genValue('s', o)), VT(['d'], (o) => genValue('d', o)), VT(['q'], (o) => genValue('q', o)), VT(['s', 'd'], (o) => genValue('sd', o))] }, // Значение выражения
+  { id: 14, lv: 2, vs: [VT(['*'], (o) => genStmt(2, o, false))] }, // Найди ошибку
+  { id: 15, lv: 2, vs: [VT(['s'], (o) => genMasked('s', o)), VT(['d'], (o) => genMasked('d', o)), VT(['q'], (o) => genMasked('q', o))] }, // «Замаскированные» формулы
+  { id: 16, lv: 3, vs: ['s', 'd', 'q', 'sd', 'sq', 'dq'].map((f) => VT(f.split(''), (o) => genSimplify(f, o))) }, // Упростите выражение
+  { id: 17, lv: 3, vs: [VT(['s'], () => genRoots(3, 's'), 'roots'), VT(['d'], () => genRoots(3, 'd'), 'roots'), VT(['q'], () => genRoots(3, 'q'), 'roots')] }, // Упростите выражение с корнями
+  { id: 18, lv: 3, vs: ['q', 'sq', 'dq'].map((f) => VT(f.split(''), (o) => genFrac(f, o))) }, // Сократите дробь
+  { id: 19, lv: 3, vs: ['q', 'sq', 'dq'].map((f) => VT(f.split(''), (o) => genFracValue(f, o))) }, // Значение дроби
+  { id: 20, lv: 3, vs: ['s', 'd', 'q', 'sd', 'sq', 'dq'].map((f) => VT(f.split(''), (o) => genEquation(f, o))) }, // Уравнения
+  { id: 21, lv: 3, vs: [VT(['s'], () => genCalc(3, 's')), VT(['d'], () => genCalc(3, 'd')), VT(['q'], () => genCalc(3, 'q'))] }, // Вычислите удобным способом
 ];
 const TOPIC = {}; TOPICS.forEach((t) => { TOPIC[t.id] = t; });
 const FORMULAS = [
-  { f: 's', name: 'Квадрат суммы', l: A.sq(A.bin(pvar('a'), pvar('b'), 1)), r: P(evp(A.sq(A.bin(pvar('a'), pvar('b'), 1)))) },
-  { f: 'd', name: 'Квадрат разности', l: A.sq(A.bin(pvar('a'), pvar('b'), -1)), r: P(evp(A.sq(A.bin(pvar('a'), pvar('b'), -1)))) },
-  { f: 'q', name: 'Разность квадратов', l: P(psub(sqP(pvar('a')), sqP(pvar('b')))), r: A.mul(A.bin(pvar('a'), pvar('b'), -1), A.bin(pvar('a'), pvar('b'), 1)) },
+  { f: 's', l: A.sq(A.bin(pvar('a'), pvar('b'), 1)), r: P(evp(A.sq(A.bin(pvar('a'), pvar('b'), 1)))) }, // Квадрат суммы
+  { f: 'd', l: A.sq(A.bin(pvar('a'), pvar('b'), -1)), r: P(evp(A.sq(A.bin(pvar('a'), pvar('b'), -1)))) }, // Квадрат разности
+  { f: 'q', l: P(psub(sqP(pvar('a')), sqP(pvar('b')))), r: A.mul(A.bin(pvar('a'), pvar('b'), -1), A.bin(pvar('a'), pvar('b'), 1)) }, // Разность квадратов
 ];
 
 // какие варианты темы доступны при настройках o = {two, frac, roots, f: ['s','d','q']}
@@ -1468,7 +2376,7 @@ function genTask(topicId, o, recent) {
 //             mixes: [{d, n, ok, f, lv}], run: незаконченный микс или null,
 //             cloud: подключение к облаку (36-cloud.js; нет — не подключён), imp: правда, если вставляли код FSU1 или подключались раньше }
 //   n — ответов, ok — верных, st — верных подряд, m — день освоения (номер дня, 0 — не освоена), t — время последнего ответа (минуты)
-const APP = { key: 'fsu:', master: 7, dbv: 1 };
+const APP = { name: 'Формулы сокращённого умножения', short: 'Формулы', key: 'fsu:', master: 7, dbv: 1 };
 const MASTER_N = APP.master;
 const EPOCH = Date.UTC(2026, 0, 1);
 
@@ -1609,9 +2517,9 @@ function writer() {
 function reader(b) {
   let i = 0;
   const r = {
-    u() { let n = 0, mul = 1; for (;;) { if (i >= b.length) throw new Error('код оборван'); const x = b[i++]; n += (x & 127) * mul; if (x < 128) break; mul *= 128; if (mul > 2 ** 49) throw new Error('код испорчен'); } return n; },
-    str() { const n = r.u(); if (i + n > b.length) throw new Error('код оборван'); const s = b.slice(i, i + n); i += n; return typeof TextDecoder === 'function' ? new TextDecoder().decode(new Uint8Array(s)) : decodeURIComponent(escape(String.fromCharCode(...s))); },
-    list() { const n = r.u(); if (n > 1000) throw new Error('код испорчен'); const a = []; for (let k = 0; k < n; k++) a.push(r.u()); return a; },
+    u() { let n = 0, mul = 1; for (;;) { if (i >= b.length) throw new Error(U('codeCut')); const x = b[i++]; n += (x & 127) * mul; if (x < 128) break; mul *= 128; if (mul > 2 ** 49) throw new Error(U('codeBad')); } return n; },
+    str() { const n = r.u(); if (i + n > b.length) throw new Error(U('codeCut')); const s = b.slice(i, i + n); i += n; return typeof TextDecoder === 'function' ? new TextDecoder().decode(new Uint8Array(s)) : decodeURIComponent(escape(String.fromCharCode(...s))); },
+    list() { const n = r.u(); if (n > 1000) throw new Error(U('codeBad')); const a = []; for (let k = 0; k < n; k++) a.push(r.u()); return a; },
     left: () => b.length - i,
   };
   return r;
@@ -1630,7 +2538,7 @@ function fromB64(s) {
   let buf = 0, bits = 0;
   for (const ch of s) {
     const v = B64.indexOf(ch);
-    if (v < 0) throw new Error('в коде лишние знаки');
+    if (v < 0) throw new Error(U('codeExtra'));
     buf = (buf << 6) | v; bits += 6;
     if (bits >= 8) { bits -= 8; out.push((buf >> bits) & 255); }
   }
@@ -1664,14 +2572,14 @@ function packProfile(p) {
 // найти код в тексте (его могут прислать вместе с сообщением) и прочитать
 function unpackCode(text) {
   const m = String(text || '').replace(/\s+/g, '').match(/FSU1\.([A-Za-z0-9_-]+)/);
-  if (!m) throw new Error('Код не найден: он начинается с FSU1.');
+  if (!m) throw new Error(U('codeNone'));
   const all = fromB64(m[1]);
-  if (all.length < 4) throw new Error('Код слишком короткий — скопирован не целиком?');
+  if (all.length < 4) throw new Error(U('codeShort'));
   const b = all.slice(0, -2), c = sum16(b);
-  if (all[all.length - 2] !== c >> 8 || all[all.length - 1] !== (c & 255)) throw new Error('Код испорчен или скопирован не целиком');
+  if (all[all.length - 2] !== c >> 8 || all[all.length - 1] !== (c & 255)) throw new Error(U('codeSum'));
   const r = reader(b);
   const ver = r.u();
-  if (ver !== 1) throw new Error('Код от более новой версии приложения — обновите приложение');
+  if (ver !== 1) throw new Error(U('codeNew'));
   const p = newProfile(r.str());
   p.created = r.u();
   const cfg = r.u(); p.cfg = { two: !!(cfg & 1), frac: !!(cfg & 2), roots: !!(cfg & 4) };
@@ -1709,6 +2617,94 @@ function mergeProfile(dst, src) {
   dst.created = Math.min(dst.created, src.created);
   return dst;
 }
+
+/* ===== js/34-lang.js ===== */
+// ===================== Языки на этом устройстве =====================
+// Язык интерфейса и язык заданий выбираются отдельно, выбор общий для устройства (не для профиля):
+//   fsu:langUi, fsu:langTask — выбранные языки; fsu:setup — 'new' → 'done' (экраны первого запуска пройдены).
+// U(ключ) — фраза на языке интерфейса, T(ключ) — на языке заданий, RU(ключ) — всегда по-русски (отчёт для репетитора).
+//
+// Задание внутри приложения всегда записано по-русски, как в версии 8: «Решите уравнение», «·», «0,5», «при x = 3», «корней нет».
+// В таком виде оно лежит в хранилище и в appScreen, его же проверяет tests/gen.js. На язык заданий переводится только показ:
+// taskQ — формулировка, taskX — условие и варианты, taskX2 — вторая строка условия («при x = 3»).
+const LANG = (() => {
+  const L = window.L10N, nav = typeof navigator === 'undefined' ? {} : navigator;
+  const dev = L.detect(nav.languages && nav.languages.length ? nav.languages : [nav.language || '']);
+  let setup = store.get('setup', null);
+  if (setup === null) {
+    // До версии 9 этих ключей не было. Есть любой другой ключ приложения или страница открылась после обновления в фоне —
+    // человек уже занимался: интерфейс и задания русские, экранов первого запуска нет.
+    // Проверяется до заставки: она сама пишет ключи.
+    let old = false;
+    try { for (let i = 0; i < localStorage.length; i++) if (localStorage.key(i).startsWith(APP.key)) old = true; } catch (e) { /* нет хранилища */ }
+    if (old || window.appUpdated) { setup = 'done'; store.set('langUi', 'ru'); store.set('langTask', 'ru'); } else setup = 'new';
+    store.set('setup', setup);
+  }
+  const saved = (k) => { const id = store.get(k, null); return L.has(id) ? id : dev; };
+  const S = {
+    device: dev, first: setup !== 'done', ui: saved('langUi'), task: saved('langTask'),
+    choose(which, id) { S[which] = id; if (!S.first) S.save(); },
+    save() { store.set('langUi', S.ui); store.set('langTask', S.task); },
+    done() { S.first = false; S.save(); store.set('setup', 'done'); },
+  };
+  return S;
+})();
+
+// На экран «Домой» приложение ставится под коротким названием — в приглашении установить стоит оно
+const sayIn = (ui, task, key, p) => window.L10N.say(ui, task, key, Object.assign({ app: key === 'instTitle' ? APP.short : APP.name, code: CODE_PREFIX, m: MASTER_N }, p));
+const U = (key, p) => sayIn(LANG.ui, LANG.task, key, p);
+const T = (key, p) => sayIn(LANG.task, LANG.task, key, p);
+const RU = (key, p) => sayIn('ru', 'ru', key, p);
+const taskLang = () => window.L10N.html(LANG.task);
+
+// ---------- уровни, темы, формулы ----------
+const levelName = (lv) => U('lv' + lv);
+const topicName = (id) => U('t' + id);
+const topicSub = (id) => U('d' + id);
+const topicRu = (id) => RU('t' + id);
+const formulaName = (f) => U('f' + f);
+
+// ---------- задание на языке заданий ----------
+const TASK_Q = {
+  'Представьте в виде многочлена': 'qPoly', 'Разложите на множители': 'qFactor', 'Представьте в виде квадрата двучлена': 'qSquare',
+  'Какое равенство верное?': 'qTrue', 'В каком равенстве ошибка?': 'qWrong', 'Вычислите, используя формулу': 'qCalc', 'Вычислите удобным способом': 'qQuick',
+  'Какой одночлен нужно вставить вместо *, чтобы получился квадрат двучлена?': 'qMono', 'Какое слагаемое нужно вставить вместо *, чтобы получился квадрат двучлена?': 'qTerm',
+  'Вставьте пропущенные одночлены (по порядку: 1 и 2)': 'qPair', 'Найдите значение выражения': 'qRoots', 'Какое выражение тождественно равно данному?': 'qSame',
+  'Упростите выражение': 'qSimplify', 'Сократите дробь': 'qReduce', 'Решите уравнение': 'qSolve',
+};
+// x2 — вторая строка условия: значение выражения с буквами (по-китайски это другое слово)
+const taskQ = (q, x2) => (TASK_Q[q] ? T(q === 'Найдите значение выражения' && x2 ? 'qValue' : TASK_Q[q]) : q); // незнакомое (задание сохранила другая версия) — как есть
+// Числа: десятичный знак и разряды — как в стране. Русская запись — как в версии 8: разряды не отделяются.
+function taskNum(s) {
+  if (LANG.task === 'ru') return s;
+  const r = window.L10N.rules[LANG.task];
+  return s.replace(/\d+(?:,\d+)?/g, (m) => {
+    const [a, b] = m.split(',');
+    return (a.length >= r.groupMin ? a.replace(/\B(?=(\d{3})+$)/g, r.group) : a) + (b ? r.dec + b : '');
+  });
+}
+const NB = '\u00a0';
+// Условие или вариант ответа (html из 00-math.js и 10-gen.js): числа, знак умножения, «и» между ответами, «корней нет», «любое число»
+function taskX(h) {
+  if (LANG.task === 'ru') return h;
+  if (h === 'корней нет') return T('xNone');
+  const any = /^(<i>\w<\/i>) — любое число$/.exec(h);
+  if (any) return T('xAny', { v: any[1] });
+  const mul = window.L10N.rules[LANG.task].mul;
+  return taskNum(String(h).replace('<span class="sep">и</span>', () => '<span class="sep">' + T('xAnd') + '</span>')).replace(/·/g, mul === '·' ? mul : NB + mul + NB);
+}
+// «при a = 1,5, b = 2»: запятая между равенствами — с пробелом, десятичная — без
+function taskX2(x2) {
+  if (LANG.task === 'ru' || !x2 || !x2.startsWith('при ')) return x2;
+  const [a, b] = x2.slice(4).split(', ').map(taskX);
+  return b ? T('xAt2', { a, b }) : T('xAt', { a });
+}
+
+// ---------- даты и проценты ----------
+const dateText = (d, opt) => new Date(d).toLocaleString(LANG.ui === 'ru' ? 'ru-RU' : window.L10N.html(LANG.ui), opt);
+const whenText = (ms) => dateText(ms, { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
+const pctText = (a, b) => U('pct', { n: pct(a, b) });
+const sentences = (...a) => a.filter(Boolean).join(LANG.ui === 'zh' ? '' : ' ');
 
 /* ===== js/36-cloud.js ===== */
 // ===================== Прогресс в облаке =====================
@@ -1878,14 +2874,8 @@ async function cloudOnce(text, leaving, ms) {
   } catch (e) { return { ok: 0, error: 'net' }; } finally { clearTimeout(tm); }
 }
 
-const CLOUD_ERR = {
-  net: 'Нет связи с облаком. Прогресс сохранён на устройстве и отправится сам.',
-  code: 'Такого личного кода нет. Проверьте код или спросите новый у репетитора.',
-  off: 'Этот личный код отключён. Спросите у репетитора.',
-  devices: 'К этому коду подключено слишком много устройств. Напишите репетитору.',
-  often: 'Слишком много попыток подряд. Подождите минуту.',
-};
-const cloudErr = (e) => CLOUD_ERR[e] || 'Облако сейчас не отвечает. Прогресс сохранён на устройстве и отправится сам.';
+const CLOUD_ERR = { net: 'ceNet', code: 'ceCode', off: 'ceOff', devices: 'ceDevices', often: 'ceOften' }; // ключи словаря
+const cloudErr = (e) => U(CLOUD_ERR[e] || 'ceBusy');
 const CLOUD_STOP = ['code', 'off', 'devices']; // само не пройдёт: пробуем только при запуске и по кнопке
 
 // ---------- когда отправлять ----------
@@ -1920,14 +2910,14 @@ function cloudStart() {
 // Подключить профиль к коду. Код сохраняется, только когда сервер его принял. → '' или текст ошибки
 async function cloudLink(p, text) {
   const code = normCloudCode(text);
-  if (!code) return 'В личном коде 8 букв и цифр, например ABCD-2345. Букв O, I, L и цифр 0, 1 в нём не бывает.';
+  if (!code) return U('clBad');
   const twin = Object.values(DB.profiles).find((x) => x !== p && x.cloud && x.cloud.code === code);
-  if (twin) return 'Этот код уже у ученика «' + twin.name + '» на этом устройстве. У каждого ученика свой код.';
+  if (twin) return U('clTwin', { name: twin.name });
   if (p.cloud && p.cloud.code === code) { await cloudSync(p, 'force'); return p.cloud && p.cloud.err ? cloudErr(p.cloud.err) : ''; }
   const c = newCloud(p, code), sent = cloudMark(c), was = JSON.stringify(sliceOf(p));
   const res = await cloudPost(cloudBody(c));
-  if (DB.profiles[p.id] !== p) return 'Не получилось подключить. Попробуйте ещё раз.';
-  if (!res.ok) return res.error === 'net' ? 'Нет связи с облаком. Код не сохранён — попробуйте, когда будет интернет.' : CLOUD_ERR[res.error] || 'Облако сейчас не отвечает. Попробуйте позже.';
+  if (DB.profiles[p.id] !== p) return U('clFail');
+  if (!res.ok) return U(res.error === 'net' ? 'clNet' : CLOUD_ERR[res.error] || 'clBusy');
   backup('перед подключением облака');
   const now = sliceOf(p);
   p.cloud = c;
@@ -1940,7 +2930,8 @@ async function cloudLink(p, text) {
 /* ===== js/40-ui.js ===== */
 // ===================== Экраны =====================
 // Два раздела: «Программа» (сегодня, настройки, темы по уровням → тренировка) и «Микс» (настройка → N заданий → итог).
-// Кнопка «Формулы» — всегда в шапке; кнопка «Ученик» — имя, отправить и вставить код, ученики, облако, тема, копии.
+// Кнопка «Формулы» — всегда в шапке; кнопка «Ученик» — имя, отправить и вставить код, ученики, облако, тема, копии; «Настройки» — языки и установка.
+// Все фразы — в словарях (04-words-shared.js, 05-words.js): U — на языке интерфейса, T, taskQ, taskX — на языке заданий (34-lang.js).
 const $ = (s, r) => (r || document).querySelector(s);
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const UI = { tab: 'prog', view: null, topic: null, task: null, answered: null, shownAt: 0, recent: [], sheet: null, mixRes: null, sharing: false, linking: false, sample: {} };
@@ -1958,30 +2949,32 @@ function toast(text, ms) {
   clearTimeout(toastTm);
   toastTm = setTimeout(() => { el.hidden = true; }, ms || 2600);
 }
-const plural = (n, a, b, c) => { const m10 = n % 10, m100 = n % 100; return m10 === 1 && m100 !== 11 ? a : m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14) ? b : c; };
-const tasksWord = (n) => n + ' ' + plural(n, 'задание', 'задания', 'заданий');
+const tasksWord = (n) => U('tasksN', { n });
 const pct = (a, b) => (b ? Math.round((a / b) * 100) : 0);
 const MONTHS = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
-const dayText = (k) => { const [, m, d] = k.split('-').map(Number); return d + ' ' + MONTHS[m - 1]; };
+const dayRu = (k) => { const [, m, d] = k.split('-').map(Number); return d + ' ' + MONTHS[m - 1]; }; // для отчёта
+const dayText = (k) => { const [y, m, d] = k.split('-').map(Number); return LANG.ui === 'ru' ? dayRu(k) : dateText(new Date(y, m - 1, d), { day: 'numeric', month: 'long' }); };
+// почему сделана копия: в хранилище — по-русски, как в прежних версиях, на экране — на языке интерфейса
+const WHY = { 'копия за день': 'whyDay', 'перед загрузкой кода': 'whyCode', 'перед подключением облака': 'whyCloud', 'перед возвратом копии': 'whyBack' };
 
 const optsFor = (p, f) => Object.assign({ f: f || ['s', 'd', 'q'] }, p.cfg);
-const levelName = (lv) => LEVELS.find((x) => x.lv === lv).name;
 const formulaHtml = (F) => render(F.l) + OP('=') + render(F.r);
 
 // пример задания для списка тем (одинаковый при каждом открытии)
 function sampleOf(t) {
-  if (UI.sample[t.id] !== undefined) return UI.sample[t.id];
+  const k = t.id + LANG.task;
+  if (UI.sample[k] !== undefined) return UI.sample[k];
   const keep = RND;
   let h = '';
   try {
     seedRnd(1000 + t.id * 7);
     const task = genTask(t.id, { f: ['s', 'd', 'q'], two: true, frac: false, roots: true }, null);
-    h = task.x || task.opts[0].h;
+    h = taskX(task.x || task.opts[0].h);
   } catch (e) { h = ''; }
   RND = keep;
-  return (UI.sample[t.id] = h);
+  return (UI.sample[k] = h);
 }
-const dots = (n, big) => '<span class="dots' + (big ? ' big' : '') + '" aria-label="' + n + ' из ' + MASTER_N + ' подряд">' + Array.from({ length: MASTER_N }, (_, i) => '<i class="' + (i < n ? 'on' : '') + '"></i>').join('') + '</span>';
+const dots = (n, big) => '<span class="dots' + (big ? ' big' : '') + '" aria-label="' + U('dotsAria', { n }) + '">' + Array.from({ length: MASTER_N }, (_, i) => '<i class="' + (i < n ? 'on' : '') + '"></i>').join('') + '</span>';
 
 // ---------- шапка и вкладки ----------
 function setBar() {
@@ -1991,14 +2984,15 @@ function setBar() {
   $('#abBack').hidden = root;
   $('#tMe').hidden = !root || !me();
   $('#tF').hidden = !me();
-  let title = 'Формулы';
+  let title = APP.short;
   if (me()) {
-    if (UI.view === 'topic') title = TOPIC[UI.topic].t;
-    else if (UI.view === 'mixrun') title = 'Микс';
-    else if (UI.view === 'mixres') title = 'Итог микса';
-    else title = UI.tab === 'mix' ? 'Микс' : 'Программа';
+    if (UI.view === 'topic') title = topicName(UI.topic);
+    else if (UI.view === 'mixrun') title = U('tabMix');
+    else if (UI.view === 'mixres') title = U('mixResTitle');
+    else title = U(UI.tab === 'mix' ? 'tabMix' : 'tabProg');
   }
   $('#abTitle').textContent = title;
+  $('#tF').textContent = U('formulas');
   document.querySelectorAll('.tab').forEach((b) => b.classList.toggle('on', b.dataset.tab === UI.tab));
 }
 function show() {
@@ -2011,6 +3005,7 @@ function show() {
   else if (UI.view === 'topic' || UI.view === 'mixrun') app.innerHTML = viewTrain();
   else if (UI.view === 'mixres') app.innerHTML = viewMixRes();
   else app.innerHTML = UI.tab === 'mix' ? viewMix() : viewProg();
+  fitTitle(); // ещё раз: класс train, от которого зависит размер, уже стоит
   fitTask();
   if (UI.view === 'mixres') document.querySelectorAll('.mist .mx, .mist .ans span').forEach((e) => splitSegs(e));
 }
@@ -2033,6 +3028,12 @@ function shrinkTo(el, over, min) {
   let s = parseFloat(getComputedStyle(el).fontSize);
   while (over() && s > min) { s = Math.max(min, s - 1); el.style.fontSize = s + 'px'; }
   return !over();
+}
+// Заголовок целиком: длинное слово («Замаскированные») на узком телефоне — мельче, но не меньше 12 px
+function fitTitle() {
+  const el = $('#abTitle');
+  el.style.fontSize = '';
+  shrinkTo(el, () => el.scrollWidth > el.clientWidth || el.scrollHeight > el.clientHeight + 2, 12);
 }
 function fitTask() {
   const wrap = $('.qcard .mxwrap'), box = $('.ta .opts');
@@ -2068,12 +3069,13 @@ function go(patch) { Object.assign(UI, patch); show(); window.scrollTo(0, 0); en
 // ---------- первое открытие ----------
 function viewStart() {
   return '<div class="start">'
-    + '<div class="logo">Формулы<br>сокращённого умножения</div>'
+    + '<div class="logo" lang="ru">Формулы<br>сокращённого умножения</div>'
+    + (LANG.ui === 'ru' ? '' : '<p class="lead">' + U('lead') + '</p>') // название русское — на других языках под ним сказано, что это
     + '<div class="card fml" style="text-align:center"><div class="start-f">' + FORMULAS.map((F) => '<div class="mx" style="font-size:22px">' + formulaHtml(F) + '</div>').join('') + '</div></div>'
-    + '<div class="card"><h3>Как вас зовут?</h3><p>Имя увидит репетитор, когда вы отправите ему прогресс.</p>'
-    + '<div style="margin-top:12px"><input class="text" id="inName" type="text" autocomplete="given-name" maxlength="40" placeholder="Имя" enterkeyhint="go"></div>'
-    + '<div class="row" style="margin-top:12px"><button type="button" class="btn primary big wide" data-act="start">Начать</button></div></div>'
-    + '<button type="button" class="btn ghost" data-act="paste">У меня есть код прогресса</button>'
+    + '<div class="card"><h3>' + U('whoName') + '</h3><p>' + U('whoNote') + '</p>'
+    + '<div style="margin-top:12px"><input class="text" id="inName" type="text" autocomplete="given-name" maxlength="40" placeholder="' + U('name') + '" enterkeyhint="go"></div>'
+    + '<div class="row" style="margin-top:12px"><button type="button" class="btn primary big wide" data-act="start">' + U('start') + '</button></div></div>'
+    + '<button type="button" class="btn ghost" data-act="paste">' + U('haveCode') + '</button>'
     + '</div>';
 }
 
@@ -2081,12 +3083,12 @@ function viewStart() {
 function todayCard(p) {
   const d = p.days[dayKey()] || { n: 0, ok: 0, s: 0, m: [], tp: [] };
   const mins = Math.round(d.s / 60);
-  let h = '<section class="card today"><div class="row" style="justify-content:space-between"><h2>Сегодня</h2><span class="small">' + esc(p.name) + ' · ' + dayText(dayKey()) + '</span></div>';
-  h += '<div class="stats"><div class="stat"><b>' + d.n + '</b><span>' + plural(d.n, 'задание', 'задания', 'заданий') + '</span></div>'
-    + '<div class="stat"><b>' + (d.n ? pct(d.ok, d.n) + '%' : '—') + '</b><span>верно</span></div>'
-    + '<div class="stat"><b>' + mins + '</b><span>мин</span></div></div>';
-  if (d.m.length) h += '<div><span class="pill g">Освоено сегодня</span> ' + d.m.map((id) => esc(TOPIC[id].t)).join(', ') + '</div>';
-  h += '<button type="button" class="btn primary wide" data-act="share">Отправить прогресс репетитору</button></section>';
+  let h = '<section class="card today"><div class="row" style="justify-content:space-between"><h2>' + U('today') + '</h2><span class="small">' + esc(p.name) + ' · ' + dayText(dayKey()) + '</span></div>';
+  h += '<div class="stats"><div class="stat"><b>' + d.n + '</b><span>' + U('tasksW', { n: d.n }) + '</span></div>'
+    + '<div class="stat"><b>' + (d.n ? pctText(d.ok, d.n) : '—') + '</b><span>' + U('statRight') + '</span></div>'
+    + '<div class="stat"><b>' + mins + '</b><span>' + U('statMin') + '</span></div></div>';
+  if (d.m.length) h += '<div><span class="pill g">' + U('masteredToday') + '</span> ' + d.m.map((id) => esc(topicName(id))).join(', ') + '</div>';
+  h += '<button type="button" class="btn primary wide" data-act="share">' + U('shareBtn') + '</button></section>';
   return h;
 }
 function cfgCard(p) {
@@ -2096,8 +3098,8 @@ function cfgCard(p) {
     roots: A.mul(A.bin(prad(7), pconst(2), -1), A.bin(prad(7), pconst(2), 1)),
   };
   const row = (k, name) => '<button type="button" class="chk" data-cfg="' + k + '" aria-pressed="' + !!p.cfg[k] + '"><span class="bxc"></span><span class="nm"><b>' + name + '</b><span class="mxs">' + render(ex[k]) + '</span></span></button>';
-  return '<section class="card"><h3>Что включать в задания</h3><p>Действует и в темах, и в миксе.</p><div class="chks">'
-    + row('two', 'Две переменные') + row('frac', 'Дробные коэффициенты') + row('roots', 'Корни') + '</div></section>';
+  return '<section class="card"><h3>' + U('cfgTitle') + '</h3><p>' + U('cfgNote') + '</p><div class="chks">'
+    + row('two', U('cfgTwo')) + row('frac', U('cfgFrac')) + row('roots', U('cfgRoots')) + '</div></section>';
 }
 function viewProg() {
   const p = me(), o = optsFor(p);
@@ -2105,20 +3107,19 @@ function viewProg() {
   for (const L of LEVELS) {
     const ts = TOPICS.filter((t) => t.lv === L.lv);
     const done = ts.filter((t) => isMastered(p, t.id)).length;
-    h += '<div class="lvhead"><h2>' + L.name + ' <span class="pill ' + (done === ts.length ? 'g' : 'b') + '">' + done + ' из ' + ts.length + '</span></h2><p>' + L.sub + '</p></div><div class="topics">';
+    h += '<div class="lvhead"><h2>' + levelName(L.lv) + ' <span class="pill ' + (done === ts.length ? 'g' : 'b') + '">' + U('ofN', { a: done, b: ts.length }) + '</span></h2><p>' + U('ls' + L.lv) + '</p></div><div class="topics">';
     for (const t of ts) {
       const on = topicOn(t, o), r = p.topics[t.id] || { n: 0, ok: 0, st: 0, m: 0 };
-      const pr = !on ? '<span class="small">нужны корни</span>'
-        : r.m ? '<span class="pill g">освоено</span>' + (r.n ? '<span>' + r.ok + ' из ' + r.n + '</span>' : '')
-          : dots(r.st) + (r.n ? '<span>' + r.ok + ' из ' + r.n + '</span>' : '');
+      const cnt = r.n ? '<span>' + U('ofN', { a: r.ok, b: r.n }) + '</span>' : '';
+      const pr = !on ? '<span class="small">' + U('needRoots') + '</span>' : (r.m ? '<span class="pill g">' + U('mastered') + '</span>' : dots(r.st)) + cnt;
       const smp = sampleOf(t);
       h += '<button type="button" class="trow' + (on ? '' : ' off') + (r.m ? ' done' : '') + '" data-topic="' + t.id + '"' + (on ? '' : ' aria-disabled="true"') + '>'
-        + '<span class="nm"><b>' + esc(t.t) + '</b><span>' + esc(t.d) + '</span>' + (smp ? '<span class="mxs">' + smp + '</span>' : '') + '</span>'
+        + '<span class="nm"><b>' + esc(topicName(t.id)) + '</b><span>' + esc(topicSub(t.id)) + '</span>' + (smp ? '<span class="mxs" lang="' + taskLang() + '">' + smp + '</span>' : '') + '</span>'
         + '<span class="pr">' + pr + '</span></button>';
     }
     h += '</div>';
   }
-  h += '<p class="small" style="text-align:center;margin:6px 0 0">Тема освоена после ' + MASTER_N + ' верных ответов подряд.</p>';
+  h += '<p class="small" style="text-align:center;margin:6px 0 0">' + U('masterRule') + '</p>';
   return h;
 }
 
@@ -2147,32 +3148,32 @@ function viewTrain() {
     const run = p.run;
     const i = Math.min(run.i + (UI.answered ? 0 : 1), run.n);
     // «ОГЭ» уже есть в названии уровня — у темы 11 здесь его не повторяем
-    h += '<div class="tmeta mixm"><span>Задание ' + i + ' из ' + run.n + '</span><span>' + esc(levelName(topic.lv)) + ' · ' + esc(topic.t.replace(/ · ОГЭ$/, '')) + '</span></div><div class="bar"><i style="width:' + pct(run.i, run.n) + '%"></i></div>';
+    h += '<div class="tmeta mixm"><span>' + U('taskOf', { i, n: run.n }) + '</span><span>' + esc(levelName(topic.lv)) + ' · ' + esc(topicName(topic.id).replace(/ · ОГЭ$/, '')) + '</span></div><div class="bar"><i style="width:' + pct(run.i, run.n) + '%"></i></div>';
   } else {
     const r = p.topics[t.topic] || { st: 0, m: 0 };
-    h += '<div class="tmeta"><span>' + esc(levelName(topic.lv)) + '</span>' + (r.m ? '<span class="pill g">освоено · подряд ' + r.st + '</span>' : dots(Math.min(r.st, MASTER_N), true)) + '</div>';
+    h += '<div class="tmeta"><span>' + esc(levelName(topic.lv)) + '</span>' + (r.m ? '<span class="pill g">' + U('masteredRow', { n: r.st }) + '</span>' : dots(Math.min(r.st, MASTER_N), true)) + '</div>';
   }
-  h += '<section class="card qcard"><div class="qtext">' + esc(t.q) + '</div>'
-    + (t.x ? '<div class="mxwrap"><div class="mx">' + t.x + '</div></div>' : '')
-    + (t.x2 ? '<div class="qx2">' + t.x2 + '</div>' : '') + '</section></div>';
-  h += '<div class="ta"><div class="opts' + (t.wide ? ' wide' : '') + '">' + t.opts.map((x, i) => {
+  h += '<section class="card qcard" lang="' + taskLang() + '"><div class="qtext">' + esc(taskQ(t.q, t.x2)) + '</div>'
+    + (t.x ? '<div class="mxwrap"><div class="mx">' + taskX(t.x) + '</div></div>' : '')
+    + (t.x2 ? '<div class="qx2">' + taskX2(t.x2) + '</div>' : '') + '</section></div>';
+  h += '<div class="ta"><div class="opts' + (t.wide ? ' wide' : '') + '" lang="' + taskLang() + '">' + t.opts.map((x, i) => {
     let cls = 'opt';
     if (UI.answered) { if (x.ok) cls += ' right'; else if (UI.answered.i === i) cls += ' wrong'; }
-    return '<button type="button" class="' + cls + '" data-opt="' + i + '"' + (UI.answered ? ' disabled' : '') + '><span class="k">' + (i + 1) + '</span><span class="ov">' + x.h + '</span></button>';
+    return '<button type="button" class="' + cls + '" data-opt="' + i + '"' + (UI.answered ? ' disabled' : '') + '><span class="k">' + (i + 1) + '</span><span class="ov">' + taskX(x.h) + '</span></button>';
   }).join('') + '</div>';
   if (UI.answered) {
     const a = UI.answered;
-    if (a.mastered) h += '<div class="fb star"><b>Тема освоена!</b> ' + MASTER_N + ' верных ответов подряд.</div>';
-    else if (a.ok) h += '<div class="fb ok"><b>Верно!</b>' + (!mix && !a.wasMastered ? ' Подряд: ' + Math.min(a.st, MASTER_N) + ' из ' + MASTER_N + '.' : '') + '</div>';
-    else h += '<div class="fb no"><b>Неверно.</b> Правильный ответ отмечен зелёным.' + (!mix && !a.wasMastered && a.prevSt ? ' Серия начинается заново.' : '') + '</div>';
+    if (a.mastered) h += '<div class="fb star">' + U('fbStar') + '</div>';
+    else if (a.ok) h += '<div class="fb ok">' + sentences('<b>' + U('fbOk') + '</b>', !mix && !a.wasMastered && U('fbRow', { n: Math.min(a.st, MASTER_N) })) + '</div>';
+    else h += '<div class="fb no">' + sentences(U('fbNo'), !mix && !a.wasMastered && a.prevSt && U('fbAgain')) + '</div>';
     h += '<div class="next">';
-    if (mix) h += '<button type="button" class="btn primary big wide" data-act="next" id="bNext">' + (mixDone(p.run) ? 'Итог' : 'Дальше') + '</button>';
+    if (mix) h += '<button type="button" class="btn primary big wide" data-act="next" id="bNext">' + U(mixDone(p.run) ? 'result' : 'next') + '</button>';
     else if (a.mastered) {
       const nx = nextTopic(UI.topic);
-      if (nx) h += '<button type="button" class="btn primary big wide" data-act="goto" data-id="' + nx.id + '" id="bNext">Следующая тема: ' + esc(nx.t) + '</button>';
-      h += '<button type="button" class="btn big wide" data-act="next"' + (nx ? '' : ' id="bNext"') + '>Ещё задание</button>';
-      if (!nx) h += '<button type="button" class="btn ghost wide" data-act="back">К программе</button>';
-    } else h += '<button type="button" class="btn primary big wide" data-act="next" id="bNext">Дальше</button>';
+      if (nx) h += '<button type="button" class="btn primary big wide" data-act="goto" data-id="' + nx.id + '" id="bNext">' + U('nextTopic', { t: esc(topicName(nx.id)) }) + '</button>';
+      h += '<button type="button" class="btn big wide" data-act="next"' + (nx ? '' : ' id="bNext"') + '>' + U('more') + '</button>';
+      if (!nx) h += '<button type="button" class="btn ghost wide" data-act="back">' + U('toProg') + '</button>';
+    } else h += '<button type="button" class="btn primary big wide" data-act="next" id="bNext">' + U('next') + '</button>';
     h += '</div>';
   }
   return h + '</div>';
@@ -2229,23 +3230,23 @@ function viewMix() {
   const p = me(), m = p.mix;
   let h = '';
   if (p.run) {
-    h += '<section class="card"><h2>Незаконченный микс</h2><p>Решено ' + p.run.i + ' из ' + Math.max(p.run.n, p.run.i) + ', верно ' + p.run.ok + '.</p>'
-      + '<div class="next" style="margin-top:12px"><button type="button" class="btn primary big wide" data-act="mixgo">Продолжить</button>'
-      + '<button type="button" class="btn ghost wide danger" data-act="mixdrop">Закончить и посмотреть итог</button></div></section>';
+    h += '<section class="card"><h2>' + U('runTitle') + '</h2><p>' + U('runText', { a: p.run.i, b: Math.max(p.run.n, p.run.i), c: p.run.ok }) + '</p>'
+      + '<div class="next" style="margin-top:12px"><button type="button" class="btn primary big wide" data-act="mixgo">' + U('cont') + '</button>'
+      + '<button type="button" class="btn ghost wide danger" data-act="mixdrop">' + U('mixDrop') + '</button></div></section>';
   }
   const chk = (attr, val, on, title, sub) => '<button type="button" class="chk" data-' + attr + '="' + val + '" aria-pressed="' + on + '"><span class="bxc"></span><span class="nm"><b>' + title + '</b>' + sub + '</span></button>';
-  h += '<section class="card"><h3>Формулы</h3><div class="chks">'
-    + FORMULAS.map((F) => chk('mf', F.f, m.f.includes(F.f), F.name, '<span class="mxs">' + formulaHtml(F) + '</span>')).join('') + '</div></section>';
-  h += '<section class="card"><h3>Уровни</h3><div class="chks">'
-    + LEVELS.map((L) => chk('ml', L.lv, m.lv.includes(L.lv), L.name, '<span>' + L.sub + '</span>')).join('') + '</div></section>';
-  h += '<section class="card"><h3>Сколько заданий</h3><div class="stepper"><button type="button" class="btn" data-act="mixn" data-d="-5" aria-label="Меньше"' + (m.n <= 5 ? ' disabled' : '') + '>−</button><output>' + m.n + '</output><button type="button" class="btn" data-act="mixn" data-d="5" aria-label="Больше"' + (m.n >= 100 ? ' disabled' : '') + '>+</button></div></section>';
+  h += '<section class="card"><h3>' + U('formulas') + '</h3><div class="chks">'
+    + FORMULAS.map((F) => chk('mf', F.f, m.f.includes(F.f), formulaName(F.f), '<span class="mxs">' + formulaHtml(F) + '</span>')).join('') + '</div></section>';
+  h += '<section class="card"><h3>' + U('levels') + '</h3><div class="chks">'
+    + LEVELS.map((L) => chk('ml', L.lv, m.lv.includes(L.lv), levelName(L.lv), '<span>' + U('ls' + L.lv) + '</span>')).join('') + '</div></section>';
+  h += '<section class="card"><h3>' + U('howMany') + '</h3><div class="stepper"><button type="button" class="btn" data-act="mixn" data-d="-5" aria-label="' + U('less') + '"' + (m.n <= 5 ? ' disabled' : '') + '>−</button><output>' + m.n + '</output><button type="button" class="btn" data-act="mixn" data-d="5" aria-label="' + U('moreN') + '"' + (m.n >= 100 ? ' disabled' : '') + '>+</button></div></section>';
   const pool = mixPool(p, m);
-  if (!pool.length) h += '<div class="warn">' + (!m.f.length || !m.lv.length ? 'Выберите хотя бы одну формулу и один уровень.' : 'Для такого выбора нет заданий: включите ещё формулу или уровень (или корни в «Программе»).') + '</div>';
-  else h += '<p class="small" style="margin:0 4px">В миксе ' + pool.length + ' ' + plural(pool.length, 'тема', 'темы', 'тем') + ' — задания вперемешку.</p>';
+  if (!pool.length) h += '<div class="warn">' + U(!m.f.length || !m.lv.length ? 'pickBoth' : 'pickMore') + '</div>';
+  else h += '<p class="small" style="margin:0 4px">' + U('mixTopics', { n: pool.length }) + '</p>';
   // «Начать» закреплена над нижней панелью; есть незаконченный микс — на виду «Продолжить», а эта — на своём месте
-  h += '<div' + (p.run ? '' : ' class="dock"') + '><button type="button" class="btn primary big wide" data-act="mixstart"' + (pool.length ? '' : ' disabled') + '>' + (p.run ? 'Начать новый микс' : 'Начать') + '</button></div>';
+  h += '<div' + (p.run ? '' : ' class="dock"') + '><button type="button" class="btn primary big wide" data-act="mixstart"' + (pool.length ? '' : ' disabled') + '>' + U(p.run ? 'mixNew' : 'start') + '</button></div>';
   if (p.mixes.length) {
-    h += '<section class="card"><h3>Прошлые миксы</h3><div class="mixlist">' + p.mixes.slice().reverse().map((x) => '<div><span>' + dayText(dayFromNum(x.d)) + ' · ' + tasksWord(x.n) + '</span><b>' + x.ok + ' из ' + x.n + '</b></div>').join('') + '</div></section>';
+    h += '<section class="card"><h3>' + U('past') + '</h3><div class="mixlist">' + p.mixes.slice().reverse().map((x) => '<div><span>' + dayText(dayFromNum(x.d)) + ' · ' + tasksWord(x.n) + '</span><b>' + U('ofN', { a: x.ok, b: x.n }) + '</b></div>').join('') + '</div></section>';
   }
   return h;
 }
@@ -2265,13 +3266,13 @@ function finishMix() {
 }
 function viewMixRes() {
   const r = UI.mixRes;
-  let h = '<section class="card" style="text-align:center"><div class="score">' + r.ok + ' из ' + r.i + '</div><p style="text-align:center">' + (r.i ? pct(r.ok, r.i) + '% верно' : 'Нет ответов') + (r.i < r.n ? ' · решено ' + r.i + ' из ' + r.n : '') + '</p></section>';
+  let h = '<section class="card" style="text-align:center"><div class="score">' + U('ofN', { a: r.ok, b: r.i }) + '</div><p style="text-align:center">' + (r.i ? U('pctRight', { p: pctText(r.ok, r.i) }) : U('noAnswers')) + (r.i < r.n ? ' · ' + U('solvedOf', { a: r.i, b: r.n }) : '') + '</p></section>';
   if (r.wrong.length) {
-    h += '<h2 style="margin:6px 2px 0">Ошибки</h2><div class="mist">' + r.wrong.map((w) => '<section class="card"><div class="q">' + esc(TOPIC[w.topic].t) + ' · ' + esc(w.q) + '</div>'
-      + (w.x ? '<div class="mxwrap"><div class="mx">' + w.x + '</div></div>' : '') + (w.x2 ? '<div class="qx2" style="text-align:left">' + w.x2 + '</div>' : '')
-      + '<div class="ans"><small>Ваш ответ</small><span class="w">' + w.your + '</span></div><div class="ans"><small>Верно</small><span class="r">' + w.right + '</span></div></section>').join('') + '</div>';
-  } else if (r.i) h += '<div class="fb ok"><b>Без ошибок!</b></div>';
-  h += '<div class="next"><button type="button" class="btn primary big wide" data-act="mixstart">Ещё микс</button><button type="button" class="btn wide" data-act="back">К настройкам микса</button></div>';
+    h += '<h2 style="margin:6px 2px 0">' + U('mistakes') + '</h2><div class="mist">' + r.wrong.map((w) => '<section class="card"><div class="q">' + esc(topicName(w.topic)) + ' · <span lang="' + taskLang() + '">' + esc(taskQ(w.q, w.x2)) + '</span></div>'
+      + (w.x ? '<div class="mxwrap"><div class="mx" lang="' + taskLang() + '">' + taskX(w.x) + '</div></div>' : '') + (w.x2 ? '<div class="qx2" style="text-align:left" lang="' + taskLang() + '">' + taskX2(w.x2) + '</div>' : '')
+      + '<div class="ans"><small>' + U('yourAns') + '</small><span class="w">' + taskX(w.your) + '</span></div><div class="ans"><small>' + U('rightAns') + '</small><span class="r">' + taskX(w.right) + '</span></div></section>').join('') + '</div>';
+  } else if (r.i) h += '<div class="fb ok"><b>' + U('clean') + '</b></div>';
+  h += '<div class="next"><button type="button" class="btn primary big wide" data-act="mixstart">' + U('mixMore') + '</button><button type="button" class="btn wide" data-act="back">' + U('mixSet') + '</button></div>';
   return h;
 }
 
@@ -2285,11 +3286,11 @@ function openSheet(kind, data) {
   root.classList.add('lock');
   const el = $('#sheet');
   el.hidden = false;
-  el.innerHTML = sheetHtml();
+  drawSheet();
   el.scrollTop = 0;
   if (!opened) return;
   anim($('#veil'), [{ opacity: 0 }, { opacity: 1 }]);
-  if (kind !== 'paste') anim(el, [{ transform: 'translate(-50%,100%)' }, { transform: 'translate(-50%,0)' }], 200); // в «Вставить код» сразу поле ввода: под клавиатурой окно не двигаем
+  if (kind !== 'paste' && !setupFull(UI.sheet)) anim(el, [{ transform: 'translate(-50%,100%)' }, { transform: 'translate(-50%,0)' }], 200); // в «Вставить код» сразу поле ввода: под клавиатурой окно не двигаем
 }
 // Окно закрывается сразу, а уезжает его снимок: он без номеров и кнопок для программы, нажатия проходят сквозь него
 function sheetGhost() {
@@ -2305,59 +3306,67 @@ function sheetGhost() {
   }
 }
 function closeSheet() { UI.sheet = null; document.documentElement.classList.remove('lock'); sheetGhost(); $('#veil').hidden = true; $('#sheet').hidden = true; $('#sheet').innerHTML = ''; }
-function refreshSheet() { if (UI.sheet) $('#sheet').innerHTML = sheetHtml(); }
-const sheetHead = (title) => '<div class="sh-head"><h2>' + title + '</h2><button type="button" class="sh-x" data-act="close" aria-label="Закрыть">✕</button></div>';
+function drawSheet() {
+  const el = $('#sheet');
+  el.innerHTML = sheetHtml();
+  el.classList.toggle('full', setupFull(UI.sheet)); // первый запуск — на весь экран
+  const h = el.querySelector('h1, h2');
+  el.setAttribute('aria-label', h ? h.textContent : APP.name);
+}
+function refreshSheet() { if (UI.sheet) drawSheet(); }
+const sheetHead = (title) => '<div class="sh-head"><h2>' + title + '</h2><button type="button" class="sh-x" data-act="close" aria-label="' + U('closeX') + '">✕</button></div>';
 function sheetHtml() {
   const s = UI.sheet, p = me();
+  if (SETUP.includes(s.kind)) return setupHtml(s);
   if (s.kind === 'formulas') {
-    return sheetHead('Формулы') + '<div class="fmls">' + FORMULAS.map((F) => '<div class="fml"><span class="label">' + F.name + '</span><div class="mxwrap"><div class="mx">' + formulaHtml(F) + '</div></div></div>').join('') + '</div>';
+    return sheetHead(U('formulas')) + '<div class="fmls">' + FORMULAS.map((F) => '<div class="fml"><span class="label">' + formulaName(F.f) + '</span><div class="mxwrap"><div class="mx">' + formulaHtml(F) + '</div></div></div>').join('') + '</div>';
   }
   if (s.kind === 'me') {
     const t = totals(p);
     const theme = store.get('theme', 'auto');
     let h = sheetHead(esc(p.name));
-    h += '<div class="card"><div class="stats"><div class="stat"><b>' + t.n + '</b><span>всего заданий</span></div><div class="stat"><b>' + (t.n ? pct(t.ok, t.n) + '%' : '—') + '</b><span>верно</span></div><div class="stat"><b>' + t.m + '</b><span>из ' + TOPICS.length + ' тем освоено</span></div></div></div>';
-    const btns = '<div class="next" style="margin-top:12px"><button type="button" class="btn' + (p.cloud ? '' : ' primary') + ' wide" data-act="share">Отправить прогресс</button><button type="button" class="btn wide" data-act="paste">Вставить код</button></div></div>';
-    // с облаком код прогресса — запасной путь: он внизу окна
-    if (!p.cloud) h += '<div class="card"><h3>Прогресс</h3><p>Прогресс хранится только на этом устройстве. Отправляйте его репетитору — код можно вставить на другом устройстве и продолжить.</p>' + btns;
+    h += '<div class="card"><div class="stats"><div class="stat"><b>' + t.n + '</b><span>' + U('total') + '</span></div><div class="stat"><b>' + (t.n ? pctText(t.ok, t.n) : '—') + '</b><span>' + U('statRight') + '</span></div><div class="stat"><b>' + t.m + '</b><span>' + U('topicsDone', { n: TOPICS.length }) + '</span></div></div></div>';
+    // подключённым к облаку код нужен редко — он внизу окна, под заголовком «Запасной код»
+    const codeCard = (title, text, main) => '<div class="card"' + (main ? '' : ' id="spare"') + '><h3>' + title + '</h3><p>' + text + '</p>'
+      + '<div class="next" style="margin-top:12px"><button type="button" class="btn' + main + ' wide" data-act="share">' + U('share') + '</button><button type="button" class="btn wide" data-act="paste">' + U('paste') + '</button></div></div>';
+    if (!p.cloud) h += codeCard(U('progress'), U('codeNote'), ' primary');
     h += cloudCard(p, s.data);
     const list = profileList();
-    h += '<div class="card"><h3>Ученики на этом устройстве</h3><div class="plist" style="margin-top:10px">' + list.map((x) => '<button type="button" class="btn wide" data-act="switch" data-id="' + x.id + '"><span>' + esc(x.name) + '</span>' + (x.id === p.id ? '<span class="pill g">сейчас</span>' : '<span class="small">' + tasksWord(totals(x).n) + '</span>') + '</button>').join('') + '</div>'
-      + (s.data.add ? '<div class="row" style="margin-top:10px"><input class="text" id="inNew" type="text" maxlength="40" placeholder="Имя ученика" style="flex:1"><button type="button" class="btn primary" data-act="addok">Добавить</button></div>'
-        : s.data.rename ? '<div class="row" style="margin-top:10px"><input class="text" id="inRen" type="text" maxlength="40" value="' + esc(p.name) + '" style="flex:1"><button type="button" class="btn primary" data-act="renok">Сохранить</button></div>'
-          : '<div class="row" style="margin-top:8px"><button type="button" class="btn ghost" data-act="add">+ Добавить ученика</button><button type="button" class="btn ghost" data-act="rename">Изменить имя</button></div>') + '</div>';
-    h += '<div class="card"><h3>Тема оформления</h3><div class="seg" style="margin-top:10px" role="group">' + [['auto', 'Как в системе'], ['light', 'Светлая'], ['dark', 'Тёмная']].map(([k, n]) => '<button type="button" data-theme-set="' + k + '" aria-pressed="' + (theme === k) + '">' + n + '</button>').join('') + '</div></div>';
+    h += '<div class="card"><h3>' + U('students') + '</h3><div class="plist" style="margin-top:10px">' + list.map((x) => '<button type="button" class="btn wide" data-act="switch" data-id="' + x.id + '"><span>' + esc(x.name) + '</span>' + (x.id === p.id ? '<span class="pill g">' + U('now') + '</span>' : '<span class="small">' + tasksWord(totals(x).n) + '</span>') + '</button>').join('') + '</div>'
+      + (s.data.add ? '<div class="row" style="margin-top:10px"><input class="text" id="inNew" type="text" maxlength="40" placeholder="' + U('studentName') + '" style="flex:1"><button type="button" class="btn primary" data-act="addok">' + U('add') + '</button></div>'
+        : s.data.rename ? '<div class="row" style="margin-top:10px"><input class="text" id="inRen" type="text" maxlength="40" value="' + esc(p.name) + '" style="flex:1"><button type="button" class="btn primary" data-act="renok">' + U('save') + '</button></div>'
+          : '<div class="row" style="margin-top:8px"><button type="button" class="btn ghost" data-act="add">' + U('addStudent') + '</button><button type="button" class="btn ghost" data-act="rename">' + U('rename') + '</button></div>') + '</div>';
+    h += '<div class="card"><h3>' + U('theme') + '</h3><div class="seg" style="margin-top:10px" role="group">' + [['auto', U('themeAuto')], ['light', U('themeLight')], ['dark', U('themeDark')]].map(([k, n]) => '<button type="button" data-theme-set="' + k + '" aria-pressed="' + (theme === k) + '">' + n + '</button>').join('') + '</div></div>';
     const bak = store.get('bak', []);
-    h += '<div class="card"><h3>Копии на устройстве</h3><p>Приложение раз в день и перед загрузкой кода сохраняет копию всех учеников.</p>'
-      + (bak.length ? '<div class="plist" style="margin-top:10px">' + bak.slice().reverse().map((b, i) => '<button type="button" class="btn wide" data-act="restore" data-i="' + (bak.length - 1 - i) + '"><span>' + new Date(b.at).toLocaleString('ru-RU', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }) + '</span><span class="small">' + esc(b.why) + '</span></button>').join('') + '</div>' : '<p>Копий пока нет.</p>') + '</div>';
-    if (p.cloud) h += '<div class="card" id="spare"><h3>Запасной код</h3><p>Прогресс и так сохраняется в облаке. Код пригодится, если облако недоступно: отправьте его репетитору или вставьте на другом устройстве.</p>' + btns;
-    h += '<p class="small" style="text-align:center">Версия ' + esc(VERSION) + ' · <button type="button" class="btn ghost" data-act="upd" style="min-height:44px;font-size:14px">проверить обновление</button></p>';
+    h += '<div class="card"><h3>' + U('copies') + '</h3><p>' + U('copiesNote') + '</p>'
+      + (bak.length ? '<div class="plist" style="margin-top:10px">' + bak.slice().reverse().map((b, i) => '<button type="button" class="btn wide" data-act="restore" data-i="' + (bak.length - 1 - i) + '"><span>' + whenText(b.at) + '</span><span class="small">' + esc(WHY[b.why] ? U(WHY[b.why]) : b.why) + '</span></button>').join('') + '</div>' : '<p>' + U('noCopies') + '</p>') + '</div>';
+    if (p.cloud) h += codeCard(U('codeSpare'), U('codeNoteCloud'), '');
+    h += '<p class="small" style="text-align:center">' + U('version', { n: esc(VERSION) }) + ' · <button type="button" class="btn ghost" data-act="upd" style="min-height:44px;font-size:14px">' + U('checkUpd') + '</button></p>';
     return h;
   }
   if (s.kind === 'paste') {
-    let h = sheetHead('Вставить код') + '<p class="small" style="margin:0">Вставьте сообщение с кодом прогресса целиком — приложение само найдёт код (он начинается с FSU1.).</p>'
-      + '<textarea class="text" id="inCode" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="FSU1.…">' + esc(s.data.text || '') + '</textarea>'
-      + '<button type="button" class="btn primary wide" data-act="readcode">Прочитать код</button>';
+    let h = sheetHead(U('paste')) + '<p class="small" style="margin:0">' + U('pasteNote') + '</p>'
+      + '<textarea class="text" id="inCode" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="' + CODE_PREFIX + '…">' + esc(s.data.text || '') + '</textarea>'
+      + '<button type="button" class="btn primary wide" data-act="readcode">' + U('readCode') + '</button>';
     if (s.data.err) h += '<div class="fb no">' + esc(s.data.err) + '</div>';
     const c = s.data.prof;
     if (c) {
-      const ct = totals(c);
+      const ct = totals(c), stat = (x) => U('codeStat', { tasks: tasksWord(x.n), ok: x.ok, n: x.m });
       const same = Object.values(DB.profiles).find((x) => x.name.toLowerCase() === c.name.toLowerCase());
       const last = Object.keys(c.days).sort().pop();
-      h += '<div class="card"><h3>В коде: ' + esc(c.name) + '</h3><p>' + tasksWord(ct.n) + ', верно ' + ct.ok + ', освоено тем: ' + ct.m + (last ? '. Последнее занятие — ' + dayText(last) : '') + '.</p></div>';
+      h += '<div class="card"><h3>' + U('inCode', { name: esc(c.name) }) + '</h3><p>' + sentences(stat(ct), last && U('codeLast', { d: dayText(last) })) + '</p></div>';
       if (same) {
-        const st = totals(same);
-        h += '<div class="card"><h3>Сейчас на устройстве: ' + esc(same.name) + '</h3><p>' + tasksWord(st.n) + ', верно ' + st.ok + ', освоено тем: ' + st.m + '. Прогресс объединится: по каждой теме останется более новое состояние, ничего не пропадёт. Перед этим приложение сохранит копию.</p></div>'
-          + '<button type="button" class="btn primary big wide" data-act="merge" data-id="' + same.id + '">Объединить с «' + esc(same.name) + '»</button>';
+        h += '<div class="card"><h3>' + U('onDevice', { name: esc(same.name) }) + '</h3><p>' + sentences(stat(totals(same)), U('mergeNote')) + '</p></div>'
+          + '<button type="button" class="btn primary big wide" data-act="merge" data-id="' + same.id + '">' + U('mergeWith', { name: esc(same.name) }) + '</button>';
       } else {
-        h += '<button type="button" class="btn primary big wide" data-act="addcode">Добавить ученика «' + esc(c.name) + '»</button>';
-        if (p) h += '<button type="button" class="btn wide" data-act="merge" data-id="' + p.id + '">Объединить с текущим — «' + esc(p.name) + '»</button>';
+        h += '<button type="button" class="btn primary big wide" data-act="addcode">' + U('addFrom', { name: esc(c.name) }) + '</button>';
+        if (p) h += '<button type="button" class="btn wide" data-act="merge" data-id="' + p.id + '">' + U('mergeCur', { name: esc(p.name) }) + '</button>';
       }
     }
     return h;
   }
   if (s.kind === 'copy') {
-    return sheetHead('Отправить прогресс') + '<p class="small" style="margin:0">Скопируйте текст и отправьте репетитору (Telegram, WhatsApp).</p><textarea class="text" id="outCode" readonly>' + esc(s.data.text) + '</textarea><button type="button" class="btn primary wide" data-act="copy">Скопировать</button>';
+    return sheetHead(U('share')) + '<p class="small" style="margin:0">' + U('copyNote') + '</p><textarea class="text" id="outCode" readonly>' + esc(s.data.text) + '</textarea><button type="button" class="btn primary wide" data-act="copy">' + U('copy') + '</button>';
   }
   return '';
 }
@@ -2365,23 +3374,22 @@ function sheetHtml() {
 // ---------- облако ----------
 function cloudCard(p, data) {
   const c = p.cloud;
-  let h = '<div class="card" id="cloud"><h3>Облако' + (c ? ' <span class="pill ' + (c.err ? 'b' : 'g') + '">' + (c.err ? 'не сохранено' : 'подключено') + '</span>' : '') + '</h3>';
+  let h = '<div class="card" id="cloud"><h3>' + U('cloud') + (c ? ' <span class="pill ' + (c.err ? 'b' : 'g') + '">' + U(c.err ? 'cloudBad' : 'cloudOn') + '</span>' : '') + '</h3>';
   if (data.cloud) {
-    h += '<p>Введите личный код — его даёт репетитор. У каждого ученика свой код.</p>'
+    h += '<p>' + U('cloudAsk') + '</p>'
       + '<div class="row" style="margin-top:10px"><input class="text" id="inCloud" type="text" maxlength="40" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="go" placeholder="ABCD-2345" value="' + esc(data.text || '') + '"' + (UI.linking ? ' disabled' : '') + ' style="flex:1">'
-      + '<button type="button" class="btn primary" data-act="cloudok"' + (UI.linking ? ' disabled' : '') + '>' + (UI.linking ? 'Проверяю…' : 'Подключить') + '</button></div>'
+      + '<button type="button" class="btn primary" data-act="cloudok"' + (UI.linking ? ' disabled' : '') + '>' + U(UI.linking ? 'checking' : 'connect') + '</button></div>'
       + (data.err ? '<div class="fb no" style="margin-top:10px">' + esc(data.err) + '</div>' : '');
   } else if (c) {
-    h += '<p>' + (c.at ? 'Сохранено ' + new Date(c.at).toLocaleString('ru-RU', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }) + '.' : 'Ещё не сохранено.')
-      + (c.dirty && !c.err ? ' Новые ответы отправятся сами.' : '') + ' Чтобы продолжить на другом устройстве, введите там тот же код.</p>'
+    h += '<p>' + sentences(c.at ? U('savedAt', { d: whenText(c.at) }) : U('notSaved'), c.dirty && !c.err && U('autoSend'), U('sameCode')) + '</p>'
       + (c.err ? '<div class="warn" style="margin-top:10px">' + esc(cloudErr(c.err)) + '</div>' : '')
-      + (data.showCode ? '<p style="margin-top:10px">Личный код: <b id="myCode">' + showCloudCode(c.code) + '</b></p>' : '')
-      + '<div class="next" style="margin-top:12px"><button type="button" class="btn wide" data-act="cloudnow">Сохранить сейчас</button></div>'
-      + '<div class="row" style="margin-top:8px;gap:0 10px">' + (data.showCode ? '' : '<button type="button" class="btn ghost" data-act="cloudshow">Показать код</button>')
-      + '<button type="button" class="btn ghost" data-act="cloudin">Другой код</button><button type="button" class="btn ghost danger" data-act="cloudoff">Отключить</button></div>';
+      + (data.showCode ? '<p style="margin-top:10px">' + U('myCode') + ' <b id="myCode">' + showCloudCode(c.code) + '</b></p>' : '')
+      + '<div class="next" style="margin-top:12px"><button type="button" class="btn wide" data-act="cloudnow">' + U('saveNow') + '</button></div>'
+      + '<div class="row" style="margin-top:8px;gap:0 10px">' + (data.showCode ? '' : '<button type="button" class="btn ghost" data-act="cloudshow">' + U('showCode') + '</button>')
+      + '<button type="button" class="btn ghost" data-act="cloudin">' + U('otherCode') + '</button><button type="button" class="btn ghost danger" data-act="cloudoff">' + U('disconnect') + '</button></div>';
   } else {
-    h += '<p>По желанию. С личным кодом от репетитора прогресс сохраняется сам и складывается со всех ваших устройств. Имя в облако не отправляется.</p>'
-      + '<div class="next" style="margin-top:12px"><button type="button" class="btn wide" data-act="cloudin">Ввести личный код</button></div>';
+    h += '<p>' + U('cloudWhy') + '</p>'
+      + '<div class="next" style="margin-top:12px"><button type="button" class="btn wide" data-act="cloudin">' + U('enterCode') + '</button></div>';
   }
   return h + '</div>';
 }
@@ -2403,20 +3411,21 @@ async function cloudConnect() {
   if (err) { if (here) { data.err = err; refreshSheet(); } else toast(err, 5000); return; }
   if (here) { UI.sheet.data = {}; refreshSheet(); }
   if (me() === p) cloudShown(true);
-  toast('Подключено: прогресс сохраняется в облаке', 3500);
+  toast(U('cloudDone'), 3500);
 }
 
 // ---------- отправить прогресс ----------
+// Отчёт читает репетитор: он всегда по-русски, при любых языках ученика
 function reportText(p) {
   const k = dayKey(), d = p.days[k];
   const t = totals(p);
-  const lines = ['Формулы сокращённого умножения — ' + p.name];
+  const lines = [APP.name + ' — ' + p.name], tasks = (n) => RU('tasksN', { n });
   if (d && d.n) {
-    lines.push('Сегодня, ' + dayText(k) + ': ' + tasksWord(d.n) + ', верно ' + d.ok + ' (' + pct(d.ok, d.n) + '%), ' + Math.round(d.s / 60) + ' мин.');
-    if (d.tp.length) lines.push('Темы: ' + d.tp.map((id) => TOPIC[id].t + (d.m.includes(id) ? ' (освоена)' : '')).join('; ') + '.');
+    lines.push('Сегодня, ' + dayRu(k) + ': ' + tasks(d.n) + ', верно ' + d.ok + ' (' + pct(d.ok, d.n) + '%), ' + Math.round(d.s / 60) + ' мин.');
+    if (d.tp.length) lines.push('Темы: ' + d.tp.map((id) => topicRu(id) + (d.m.includes(id) ? ' (освоена)' : '')).join('; ') + '.');
   } else {
     const last = Object.keys(p.days).filter((x) => p.days[x].n).sort().pop();
-    lines.push('Сегодня заданий не было' + (last ? '; последнее занятие — ' + dayText(last) : '') + '.');
+    lines.push('Сегодня заданий не было' + (last ? '; последнее занятие — ' + dayRu(last) : '') + '.');
   }
   lines.push('Всего освоено тем: ' + t.m + ' из ' + TOPICS.length + '.');
   lines.push('', 'Код прогресса (вставить в приложении: кнопка «Ученик» → «Вставить код»):', packProfile(p));
@@ -2432,7 +3441,9 @@ async function shareProgress() {
 }
 async function copyText(text) {
   try { await navigator.clipboard.writeText(text); return true; } catch (e) {
-    const ta = $('#outCode'); if (ta) { ta.focus(); ta.select(); try { return document.execCommand('copy'); } catch (e2) { return false; } }
+    let ta = $('#outCode');
+    if (!ta) { ta = document.createElement('textarea'); ta.className = 'text'; ta.value = text; $('#sheet').appendChild(ta); setTimeout(() => ta.remove(), 0); } // ссылка на приложение
+    if (ta) { ta.focus(); ta.select(); try { return document.execCommand('copy'); } catch (e2) { return false; } }
     return false;
   }
 }
@@ -2460,11 +3471,13 @@ function onClick(e) {
     return;
   }
   if (b.id === 'tF') { openSheet('formulas'); return; }
+  if (b.id === 'tSet') { openSheet('settings'); return; }
+  if (b.dataset.lang) { pickLang(b.dataset.which, b.dataset.lang); return; }
   if (b.id === 'tMe') { openSheet('me'); return; }
   if (b.dataset.tab) { if (UI.tab !== b.dataset.tab) go({ tab: b.dataset.tab, view: null }); return; }
   if (b.dataset.opt !== undefined) { answer(+b.dataset.opt); return; }
   if (b.dataset.topic) {
-    if (b.classList.contains('off')) { toast('Эта тема — с корнями: включите «Корни» в настройках выше'); return; }
+    if (b.classList.contains('off')) { toast(U('rootsOff')); return; }
     UI.topic = +b.dataset.topic; UI.view = 'topic'; UI.recent = []; newTask(); go(); return;
   }
   if (b.dataset.cfg) { p.cfg[b.dataset.cfg] = !p.cfg[b.dataset.cfg]; saveDb(); const y = window.scrollY; show(); window.scrollTo(0, y); return; }
@@ -2472,9 +3485,10 @@ function onClick(e) {
   if (b.dataset.ml) { const l = +b.dataset.ml; p.mix.lv = p.mix.lv.includes(l) ? p.mix.lv.filter((x) => x !== l) : p.mix.lv.concat(l).sort(); saveDb(); const y = window.scrollY; show(); window.scrollTo(0, y); return; }
   if (b.dataset.themeSet) { store.set('theme', b.dataset.themeSet); applyTheme(b.dataset.themeSet); refreshSheet(); return; }
   switch (act) {
+    case 'langnext': case 'install': case 'settings': case 'doinstall': case 'copylink': setupAct(act, b); return;
     case 'start': {
       const name = ($('#inName').value || '').trim();
-      if (!name) { toast('Напишите имя'); $('#inName').focus(); return; }
+      if (!name) { toast(U('typeName')); $('#inName').focus(); return; }
       addProfile(name); go({ tab: 'prog', view: null }); return;
     }
     case 'next': nextStep(); return;
@@ -2487,7 +3501,7 @@ function onClick(e) {
     case 'share': shareProgress(); return;
     case 'paste': openSheet('paste'); setTimeout(() => { const t = $('#inCode'); if (t) t.focus(); }, 50); return;
     case 'close': closeSheet(); return;
-    case 'copy': copyText(UI.sheet.data.text).then((ok) => toast(ok ? 'Скопировано — вставьте в сообщение' : 'Выделите текст и скопируйте вручную')); return;
+    case 'copy': copyText(UI.sheet.data.text).then((ok) => toast(U(ok ? 'copied' : 'copyFail'))); return;
     case 'readcode': {
       const text = $('#inCode').value;
       try { UI.sheet.data = { text, prof: unpackCode(text) }; } catch (err) { UI.sheet.data = { text, err: err.message }; }
@@ -2498,40 +3512,40 @@ function onClick(e) {
       if (me()) backup('перед загрузкой кода');
       c.id = newProfile(c.name).id; c.imp = true;
       DB.profiles[c.id] = c; DB.cur = c.id; saveDb();
-      closeSheet(); go({ view: null, tab: 'prog' }); toast('Добавлен ученик ' + c.name); return;
+      closeSheet(); go({ view: null, tab: 'prog' }); toast(U('added', { name: c.name })); return;
     }
     case 'merge': {
       const c = UI.sheet.data.prof, dst = DB.profiles[b.dataset.id];
       backup('перед загрузкой кода');
       mergeProfile(dst, c); cloudPaste(dst, c); DB.cur = dst.id; saveDb();
       if (dst.cloud) cloudSync(dst);
-      closeSheet(); go({ view: null, tab: 'prog' }); toast('Прогресс объединён'); return;
+      closeSheet(); go({ view: null, tab: 'prog' }); toast(U('merged')); return;
     }
-    case 'switch': if (b.dataset.id !== DB.cur) { DB.cur = b.dataset.id; saveDb(); closeSheet(); go({ view: null, tab: 'prog' }); toast('Сейчас: ' + me().name); cloudSync(me()); } return;
+    case 'switch': if (b.dataset.id !== DB.cur) { DB.cur = b.dataset.id; saveDb(); closeSheet(); go({ view: null, tab: 'prog' }); toast(U('nowIs', { name: me().name })); cloudSync(me()); } return;
     case 'add': UI.sheet.data = { add: true }; refreshSheet(); setTimeout(() => $('#inNew') && $('#inNew').focus(), 30); return;
-    case 'addok': { const n = ($('#inNew').value || '').trim(); if (!n) return; addProfile(n); closeSheet(); go({ view: null, tab: 'prog' }); toast('Добавлен ученик ' + n); return; }
+    case 'addok': { const n = ($('#inNew').value || '').trim(); if (!n) return; addProfile(n); closeSheet(); go({ view: null, tab: 'prog' }); toast(U('added', { name: n })); return; }
     case 'rename': UI.sheet.data = { rename: true }; refreshSheet(); setTimeout(() => $('#inRen') && $('#inRen').focus(), 30); return;
     case 'renok': { const n = ($('#inRen').value || '').trim(); if (!n) return; p.name = n.slice(0, 40); saveDb(); UI.sheet.data = {}; refreshSheet(); show(); return; }
     case 'restore': {
       const bak = store.get('bak', [])[+b.dataset.i];
-      if (!bak || !confirm('Вернуть копию от ' + new Date(bak.at).toLocaleString('ru-RU') + '? Текущее состояние сохранится отдельной копией.' + (Object.values(DB.profiles).some((x) => x.cloud) ? ' То, что уже сохранено в облаке, добавится снова.' : ''))) return;
+      if (!bak || !confirm(sentences(U('confirmRestore', { d: dateText(bak.at) }), Object.values(DB.profiles).some((x) => x.cloud) && U('confirmRestoreCloud')))) return;
       backup('перед возвратом копии');
       const was = DB.profiles;
-      store.set('db', bak.db); loadDb(); cloudAfterRestore(was); saveDb(); cloudAll('force'); closeSheet(); go({ view: null, tab: 'prog' }); toast('Копия возвращена'); return;
+      store.set('db', bak.db); loadDb(); cloudAfterRestore(was); saveDb(); cloudAll('force'); closeSheet(); go({ view: null, tab: 'prog' }); toast(U('restored')); return;
     }
     case 'cloudin': UI.sheet.data = { cloud: true }; refreshSheet(); setTimeout(() => $('#inCloud') && $('#inCloud').focus(), 30); return;
     case 'cloudok': cloudConnect(); return;
     case 'cloudshow': UI.sheet.data = { showCode: true }; refreshSheet(); return;
-    case 'cloudnow': cloudSync(p, 'force').then(() => { if (p.cloud) toast(p.cloud.err ? cloudErr(p.cloud.err) : p.cloud.dirty ? 'Отправляю…' : 'Сохранено в облаке', p.cloud.err ? 5000 : 2600); }); return;
+    case 'cloudnow': cloudSync(p, 'force').then(() => { if (p.cloud) toast(p.cloud.err ? cloudErr(p.cloud.err) : U(p.cloud.dirty ? 'sending' : 'savedCloud'), p.cloud.err ? 5000 : 2600); }); return;
     case 'cloudoff':
-      if (!confirm('Отключить облако для «' + p.name + '»? Прогресс останется и на устройстве, и в облаке. Подключиться снова можно тем же кодом.')) return;
+      if (!confirm(U('confirmOff', { name: p.name }))) return;
       cloudDrop(p); saveDb(); refreshSheet(); return;
     case 'upd': updManual(); return;
   }
 }
 function onKey(e) {
   if (UI.sheet) {
-    if (e.key === 'Escape') closeSheet();
+    if (e.key === 'Escape') { if (!setupFull(UI.sheet)) closeSheet(); }
     else if (e.key === 'Enter' && e.target.id === 'inCloud') { e.preventDefault(); cloudConnect(); }
     return;
   }
@@ -2543,6 +3557,118 @@ function onKey(e) {
     else if (UI.answered && e.key === 'Enter' && a === document.body) { const nb = $('#bNext'); if (nb) { nb.click(); e.preventDefault(); } }
   }
 }
+
+/* ===== js/42-setup.js ===== */
+// ===================== Первый запуск, настройки, установка на экран =====================
+// Перенесено из Averages (репозиторий numbers, версия 8). Окна: 'lang' — первый запуск (на весь экран, закрывается только
+// кнопкой), 'install' — установка, 'settings' — настройки. Рисует их sheetHtml (40-ui.js) через setupHtml.
+function icon(name) {
+  const I = {
+    dots: '<circle cx="6" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="18" cy="12" r="1.9"/>',
+    dotsv: '<circle cx="12" cy="6" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="12" cy="18" r="1.9"/>',
+    share: '<path class="l" d="M12 15V4M8 7.5 12 3.5l4 4M7.5 10.5H6v10h12v-10h-1.5"/>',
+    plus: '<path class="l" d="M7 4h10a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3zM12 8.5v7M8.500 12h7"/>',
+    phone: '<rect class="l" x="6.500" y="2.500" width="11" height="19" rx="2.500"/><rect x="9" y="6" width="6" height="6" rx="1.600"/><path class="l" d="M10.500 18.500h3"/>',
+    tablet: '<rect class="l" x="3.500" y="2.500" width="17" height="19" rx="2.500"/><rect x="8.500" y="7" width="7" height="7" rx="1.800"/>',
+    computer: '<rect class="l" x="3" y="4" width="18" height="12" rx="2"/><path class="l" d="M1.500 20h21"/><rect x="9.500" y="7.500" width="5" height="5" rx="1.300"/>',
+    away: '<path class="l" d="M10 5H5v14h14v-5M13.500 4.500h6v6M19 5l-8 8"/>',
+    ok: '<path class="l" d="M4.500 12.500l5 5 10-11"/>',
+  };
+  return '<svg class="pic" viewBox="0 0 24 24" aria-hidden="true">' + I[name] + '</svg>';
+}
+// Какое устройство и что ему показать. Определяем только то, что видно надёжно; iPad выдаёт себя за Mac — различаем по касанию.
+function deviceOf(env) {
+  const ua = env.ua, r = { type: 'computer', steps: 'chrome', pre: null };
+  const ios = /iPhone|iPod/.test(ua), pad = /iPad/.test(ua) || (/Macintosh/.test(ua) && env.touch > 1), android = /Android/.test(ua);
+  if (ios || pad) { r.type = ios ? 'phone' : 'tablet'; r.steps = ios ? 'iphone' : 'ipad'; }
+  else if (android) { r.type = 'phone'; r.steps = 'android'; }
+  else if (/Macintosh/.test(ua) && !/Chrome|Firefox/.test(ua)) r.steps = 'mac';
+  else if (/Edg\//.test(ua)) r.steps = 'edge';
+  if (env.standalone) { r.steps = 'installed'; return r; }
+  // внутри другого приложения: своё имя в строке браузера, признак Android WebView или iOS без «Safari»
+  if (env.telegram || /Telegram|Instagram|FBAN|FBAV|FB_IAB|MicroMessenger|Snapchat|BytedanceWebview|musical_ly|TikTok|VKAndroidApp|GSA\/|\bLine\//i.test(ua)
+    || (android && /; wv\)/.test(ua)) || ((ios || pad) && !/Safari\//.test(ua))) { r.steps = 'inapp'; return r; }
+  if (env.prompt) { r.steps = 'prompt'; return r; }
+  if (ios || pad) { if (/CriOS|FxiOS|EdgiOS|OPiOS|OPT\/|YaBrowser/.test(ua)) r.pre = 'openSafari'; }
+  else if (android) { if (!/Chrome\//.test(ua) || /SamsungBrowser|OPR\/|EdgA|YaBrowser|Firefox/.test(ua)) r.pre = 'openChrome'; }
+  else if (r.steps === 'chrome' && (!/Chrome\//.test(ua) || /OPR\/|YaBrowser/.test(ua))) r.pre = 'openChromeEdge';
+  return r;
+}
+const INST = { prompt: null, done: false }; // приглашение браузера поставить приложение (Android, Chrome, Edge)
+const myDevice = () => deviceOf({
+  ua: navigator.userAgent, touch: navigator.maxTouchPoints || 0, prompt: !!INST.prompt, telegram: !!(window.TelegramWebviewProxy || window.TelegramWebview),
+  standalone: !!(INST.done || navigator.standalone || (window.matchMedia && matchMedia('(display-mode: standalone)').matches)),
+});
+const STEPS = { iphone: ['ios1', 'ios2', 'ios3'], ipad: ['ipad1', 'ipad2', 'ios3'], android: ['and1', 'and2', 'and3'], chrome: ['chr1', 'chr2', 'and3'], edge: ['edg1', 'edg2', 'and3'], mac: ['mac1', 'mac2'], inapp: ['inApp1', 'inApp2'] };
+const stepText = (key) => U(key).replace(/\[(\w+)\]/g, (m, n) => icon(n));
+const installedLine = () => '<p class="inst-ok">' + icon('ok') + ' ' + U('installed') + '</p>';
+function installHtml(d) {
+  if (d.steps === 'installed') return installedLine();
+  let h = '<div class="inst-pic">' + icon(d.steps === 'inapp' ? 'away' : d.type) + '</div><p>' + U(d.steps === 'inapp' ? 'instInApp' : 'instWhy') + '</p>';
+  if (d.steps === 'prompt') return h + '<button type="button" class="btn primary big wide" data-act="doinstall">' + U('install') + '</button>';
+  h += '<ol class="steps">' + (d.pre ? [d.pre] : []).concat(STEPS[d.steps]).map((k) => '<li><span>' + stepText(k) + '</span></li>').join('') + '</ol>';
+  if (d.steps === 'inapp') h += '<button type="button" class="btn wide" data-act="copylink">' + U('copyLink') + '</button><p class="small">' + U('inApp3') + '</p>';
+  if (d.steps === 'mac') h += '<p class="small">' + U('macNote') + '</p>';
+  return h;
+}
+const langGroup = (which, title, note) => '<div class="card lg" role="group" aria-label="' + esc(U(title)) + '"><h3>' + U(title) + '</h3><p>' + U(note) + '</p><div class="langs">' + window.L10N.list.map((l) => {
+  const on = LANG[which] === l.id;
+  return '<button type="button" class="btn lang" lang="' + l.html + '" data-lang="' + l.id + '" data-which="' + which + '" aria-pressed="' + on + '">' + l.name + '</button>';
+}).join('') + '</div></div>';
+function setupHtml(s) {
+  const langs = () => langGroup('task', 'taskLang', 'taskNote') + langGroup('ui', 'uiLang', 'uiNote');
+  const foot = (act, text, cls) => '<div class="sheet-foot"><button type="button" class="btn big wide ' + cls + '" data-act="' + act + '">' + text + '</button></div>';
+  if (s.kind === 'lang') return '<h1>' + U('pickLang') + '</h1>' + langs() + foot('langnext', U('goOn'), 'primary');
+  if (s.kind === 'install') {
+    if (s.data.first) return '<h1>' + U('instTitle') + '</h1>' + installHtml(myDevice()) + foot('close', U('later'), '');
+    return sheetHead(U('instTitle')) + installHtml(myDevice()) + foot('settings', U('back'), '');
+  }
+  return sheetHead(U('settings')) + langs()
+    + (myDevice().steps === 'installed' ? installedLine() : '<button type="button" class="btn big wide" data-act="install">' + icon('phone') + ' ' + U('installRow') + '</button>');
+}
+const SETUP = ['lang', 'install', 'settings'];
+const setupFull = (s) => s.kind === 'lang' || (s.kind === 'install' && !!s.data.first);
+
+// Подписи, которые стоят в самой странице, а не рисуются show(): вызывается при запуске и при смене языка
+function drawLang() {
+  document.documentElement.lang = window.L10N.html(LANG.ui);
+  const label = (el, text) => { el.setAttribute('aria-label', text); el.title = text; };
+  label($('#abBack'), U('back')); label($('#tMe'), U('meBtn')); label($('#tSet'), U('settings'));
+  $('#tabbar').setAttribute('aria-label', U('navLabel'));
+  $('[data-tab="prog"] span').textContent = U('tabProg');
+  $('[data-tab="mix"] span').textContent = U('tabMix');
+  const sp = $('#splash');
+  if (!sp) return;
+  sp.setAttribute('aria-label', U('splashLoading'));
+  $('.sp-tap').textContent = U('splashTap');
+  const sub = $('#spSub');
+  sub.textContent = T('splash'); sub.lang = taskLang();
+}
+// Сменили язык: экран перерисовывается на месте — то же задание, тот же ответ, та же прокрутка
+function pickLang(which, id) {
+  if (LANG[which] === id) return;
+  const y = window.scrollY, sheet = $('#sheet'), sy = sheet.scrollTop, inp = $('#inName'), name = inp ? inp.value : '';
+  LANG.choose(which, id);
+  drawLang(); show(); refreshSheet();
+  if ($('#inName')) $('#inName').value = name;
+  window.scrollTo(0, y); sheet.scrollTop = sy;
+  const b = $('.lang[data-which="' + which + '"][aria-pressed="true"]');
+  if (b) b.focus({ preventScroll: true });
+}
+function setupAct(act, b) {
+  if (act === 'langnext') { LANG.done(); if (myDevice().steps === 'installed') closeSheet(); else openSheet('install', { first: true }); } // дальше сам не показывается, даже если закрыть приложение на установке
+  if (act === 'install') openSheet('install');
+  if (act === 'settings') openSheet('settings');
+  if (act === 'doinstall' && INST.prompt) {
+    const p = INST.prompt;
+    INST.prompt = null; p.prompt();
+    p.userChoice.then((c) => { if (c && c.outcome === 'accepted') INST.done = true; canInstall(); });
+  }
+  if (act === 'copylink') copyText(location.origin + location.pathname).then((ok) => { if (ok) b.textContent = U('linkCopied'); });
+}
+function canInstall() { if (UI.sheet && (UI.sheet.kind === 'install' || UI.sheet.kind === 'settings')) refreshSheet(); }
+window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); INST.prompt = e; canInstall(); });
+window.addEventListener('appinstalled', () => { INST.prompt = null; INST.done = true; canInstall(); });
 
 /* ===== js/90-splash.js ===== */
 // ===================== Заставка =====================
@@ -2623,7 +3749,7 @@ function splashRun() {
   const g = document.createElementNS(NS, 'g'); svg.appendChild(g);
   const mk = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); (parent || g).appendChild(e); return e; };
   // степень — обычная цифра, поднятая и уменьшенная (знак ² в шрифте слишком мелкий)
-  const kind = (t) => (/^[a-z]$/.test(t) ? 'v' : /^[+−=]$/.test(t) ? 'op' : t === '·' ? 'op mul' : /^[()]$/.test(t) ? 'par' : /^[²³]$/.test(t) ? 'sq' : '');
+  const kind = (t) => (/^[a-z]$/.test(t) ? 'v' : /^[+−=]$/.test(t) ? 'op' : t === '·' ? 'op mul' : t === '×' ? 'op mul x' : /^[()]$/.test(t) ? 'par' : /^[²³]$/.test(t) ? 'sq' : '');
   const gap = (a, b) => {
     if (/mul/.test(a.k) || /mul/.test(b.k)) return 5;
     if (/op/.test(a.k) || /op/.test(b.k)) return 12;
@@ -2632,7 +3758,9 @@ function splashRun() {
     return 2;
   };
   const YS = sc.rows.map((r, i) => 100 + 96 * i);
-  const rows = sc.rows.map((src, ri) => {
+  // умножение и числа — как в языке заданий
+  const mul = window.L10N.rules[LANG.task].mul;
+  const rows = sc.rows.map((r) => taskNum(r.replace(/·/g, mul))).map((src, ri) => {
     const toks = src.split(' ').map((s) => { const [t, c] = s.split('/'); return { t, k: kind(t), c: c || '' }; });
     toks.forEach((o) => {
       o.el = mk('text', { class: (o.k + ' ' + o.c).trim() });
@@ -2860,13 +3988,13 @@ function updStart() {
 }
 
 async function updManual() {
-  if (!UPD_ON) { toast('Проверка работает только на сайте'); return; }
+  if (!UPD_ON) { toast(U('updSite')); return; }
   const r = await updCheck();
-  toast(r === null ? 'Не получилось проверить. Есть ли интернет?' : r ? 'Есть новая версия — включится, когда свернёте приложение' : 'Это последняя версия', 3500);
+  toast(U(r === null ? 'updFail' : r ? 'updNew' : 'updLast'), 3500);
 }
 
 // ---------- что приложение сообщает обновлению ----------
-// Обновляться нельзя: идёт заставка; открыто окно, где что-то вводят или копируют; открыто «Поделиться»; проверяется личный код;
+// Обновляться нельзя: идёт заставка; открыты выбор языков, настройки или установка; открыто окно, где что-то вводят или копируют; открыто «Поделиться»; проверяется личный код;
 // прогресс не записывается на устройство (после перезагрузки он бы пропал).
 // Окна «Формулы» и «Ученик» сами по себе и задание без ответа не мешают: они возвращаются на место (appScreen).
 window.appBusy = () => {
@@ -2918,6 +4046,7 @@ function applyTheme(t) {
 
 // ---------- запуск ----------
 function boot() {
+  drawLang();
   if (window.appUpdated) { // человек возвращается туда, где был: заставку не показываем (в разметке её прячет класс upd)
     splashGone = true;
     const el = document.getElementById('splash');
@@ -2930,20 +4059,22 @@ function boot() {
   document.addEventListener('keydown', onKey);
   $('#veil').addEventListener('click', closeSheet);
   window.addEventListener('scroll', () => $('#appbar').classList.toggle('sc', window.scrollY > 4), { passive: true });
-  window.addEventListener('resize', fitTask); // повернули телефон или планшет
+  window.addEventListener('resize', () => { fitTitle(); fitTask(); }); // повернули телефон или планшет
   // незаконченный микс: открываем раздел «Микс», там кнопка «Продолжить»
   const p = me();
   if (p && p.run) UI.tab = 'mix';
   show();
+  if (LANG.first) openSheet('lang'); // первый запуск: языки → установка → имя
   document.addEventListener('visibilitychange', dayTurn);
   window.addEventListener('pageshow', dayTurn);
   setInterval(dayTurn, 30000); // полночь, пока приложение на экране
   cloudStart(); // раньше updStart: при сворачивании сначала отправить прогресс, потом обновляться
   updStart();
-  if (saveFail) afterSplash(() => toast('Не получается сохранять прогресс: возможно, включён частный режим браузера', 6000));
+  if (saveFail) afterSplash(() => toast(U('saveFail'), 6000));
 }
 // для проверок (tools/check.js)
-window.__app = { get build() { return BUILD; }, get on() { return UPD_ON; }, get found() { return updNew; }, check: updCheck, busy: isBusy, splashGone: () => splashGone, ui: UI, me, db: () => DB, seed: (n) => seedRnd(n) };
+window.__app = { get build() { return BUILD; }, get on() { return UPD_ON; }, get found() { return updNew; }, check: updCheck, busy: isBusy, splashGone: () => splashGone, ui: UI, me, db: () => DB, seed: (n) => seedRnd(n),
+  lang: LANG, setLang: (ui, task) => { pickLang('ui', ui); pickLang('task', task); }, missing: window.L10N.missing };
 window.__upd = window.__app;
 boot();
 </script>

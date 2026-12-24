@@ -1,6 +1,7 @@
 // ===================== Экраны =====================
 // Два раздела: «Программа» (сегодня, настройки, темы по уровням → тренировка) и «Микс» (настройка → N заданий → итог).
-// Кнопка «Формулы» — всегда в шапке; кнопка «Ученик» — имя, отправить и вставить код, ученики, облако, тема, копии.
+// Кнопка «Формулы» — всегда в шапке; кнопка «Ученик» — имя, отправить и вставить код, ученики, облако, тема, копии; «Настройки» — языки и установка.
+// Все фразы — в словарях (04-words-shared.js, 05-words.js): U — на языке интерфейса, T, taskQ, taskX — на языке заданий (34-lang.js).
 const $ = (s, r) => (r || document).querySelector(s);
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const UI = { tab: 'prog', view: null, topic: null, task: null, answered: null, shownAt: 0, recent: [], sheet: null, mixRes: null, sharing: false, linking: false, sample: {} };
@@ -18,30 +19,32 @@ function toast(text, ms) {
   clearTimeout(toastTm);
   toastTm = setTimeout(() => { el.hidden = true; }, ms || 2600);
 }
-const plural = (n, a, b, c) => { const m10 = n % 10, m100 = n % 100; return m10 === 1 && m100 !== 11 ? a : m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14) ? b : c; };
-const tasksWord = (n) => n + ' ' + plural(n, 'задание', 'задания', 'заданий');
+const tasksWord = (n) => U('tasksN', { n });
 const pct = (a, b) => (b ? Math.round((a / b) * 100) : 0);
 const MONTHS = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
-const dayText = (k) => { const [, m, d] = k.split('-').map(Number); return d + ' ' + MONTHS[m - 1]; };
+const dayRu = (k) => { const [, m, d] = k.split('-').map(Number); return d + ' ' + MONTHS[m - 1]; }; // для отчёта
+const dayText = (k) => { const [y, m, d] = k.split('-').map(Number); return LANG.ui === 'ru' ? dayRu(k) : dateText(new Date(y, m - 1, d), { day: 'numeric', month: 'long' }); };
+// почему сделана копия: в хранилище — по-русски, как в прежних версиях, на экране — на языке интерфейса
+const WHY = { 'копия за день': 'whyDay', 'перед загрузкой кода': 'whyCode', 'перед подключением облака': 'whyCloud', 'перед возвратом копии': 'whyBack' };
 
 const optsFor = (p, f) => Object.assign({ f: f || ['s', 'd', 'q'] }, p.cfg);
-const levelName = (lv) => LEVELS.find((x) => x.lv === lv).name;
 const formulaHtml = (F) => render(F.l) + OP('=') + render(F.r);
 
 // пример задания для списка тем (одинаковый при каждом открытии)
 function sampleOf(t) {
-  if (UI.sample[t.id] !== undefined) return UI.sample[t.id];
+  const k = t.id + LANG.task;
+  if (UI.sample[k] !== undefined) return UI.sample[k];
   const keep = RND;
   let h = '';
   try {
     seedRnd(1000 + t.id * 7);
     const task = genTask(t.id, { f: ['s', 'd', 'q'], two: true, frac: false, roots: true }, null);
-    h = task.x || task.opts[0].h;
+    h = taskX(task.x || task.opts[0].h);
   } catch (e) { h = ''; }
   RND = keep;
-  return (UI.sample[t.id] = h);
+  return (UI.sample[k] = h);
 }
-const dots = (n, big) => '<span class="dots' + (big ? ' big' : '') + '" aria-label="' + n + ' из ' + MASTER_N + ' подряд">' + Array.from({ length: MASTER_N }, (_, i) => '<i class="' + (i < n ? 'on' : '') + '"></i>').join('') + '</span>';
+const dots = (n, big) => '<span class="dots' + (big ? ' big' : '') + '" aria-label="' + U('dotsAria', { n }) + '">' + Array.from({ length: MASTER_N }, (_, i) => '<i class="' + (i < n ? 'on' : '') + '"></i>').join('') + '</span>';
 
 // ---------- шапка и вкладки ----------
 function setBar() {
@@ -51,14 +54,15 @@ function setBar() {
   $('#abBack').hidden = root;
   $('#tMe').hidden = !root || !me();
   $('#tF').hidden = !me();
-  let title = 'Формулы';
+  let title = APP.short;
   if (me()) {
-    if (UI.view === 'topic') title = TOPIC[UI.topic].t;
-    else if (UI.view === 'mixrun') title = 'Микс';
-    else if (UI.view === 'mixres') title = 'Итог микса';
-    else title = UI.tab === 'mix' ? 'Микс' : 'Программа';
+    if (UI.view === 'topic') title = topicName(UI.topic);
+    else if (UI.view === 'mixrun') title = U('tabMix');
+    else if (UI.view === 'mixres') title = U('mixResTitle');
+    else title = U(UI.tab === 'mix' ? 'tabMix' : 'tabProg');
   }
   $('#abTitle').textContent = title;
+  $('#tF').textContent = U('formulas');
   document.querySelectorAll('.tab').forEach((b) => b.classList.toggle('on', b.dataset.tab === UI.tab));
 }
 function show() {
@@ -71,6 +75,7 @@ function show() {
   else if (UI.view === 'topic' || UI.view === 'mixrun') app.innerHTML = viewTrain();
   else if (UI.view === 'mixres') app.innerHTML = viewMixRes();
   else app.innerHTML = UI.tab === 'mix' ? viewMix() : viewProg();
+  fitTitle(); // ещё раз: класс train, от которого зависит размер, уже стоит
   fitTask();
   if (UI.view === 'mixres') document.querySelectorAll('.mist .mx, .mist .ans span').forEach((e) => splitSegs(e));
 }
@@ -93,6 +98,12 @@ function shrinkTo(el, over, min) {
   let s = parseFloat(getComputedStyle(el).fontSize);
   while (over() && s > min) { s = Math.max(min, s - 1); el.style.fontSize = s + 'px'; }
   return !over();
+}
+// Заголовок целиком: длинное слово («Замаскированные») на узком телефоне — мельче, но не меньше 12 px
+function fitTitle() {
+  const el = $('#abTitle');
+  el.style.fontSize = '';
+  shrinkTo(el, () => el.scrollWidth > el.clientWidth || el.scrollHeight > el.clientHeight + 2, 12);
 }
 function fitTask() {
   const wrap = $('.qcard .mxwrap'), box = $('.ta .opts');
@@ -128,12 +139,13 @@ function go(patch) { Object.assign(UI, patch); show(); window.scrollTo(0, 0); en
 // ---------- первое открытие ----------
 function viewStart() {
   return '<div class="start">'
-    + '<div class="logo">Формулы<br>сокращённого умножения</div>'
+    + '<div class="logo" lang="ru">Формулы<br>сокращённого умножения</div>'
+    + (LANG.ui === 'ru' ? '' : '<p class="lead">' + U('lead') + '</p>') // название русское — на других языках под ним сказано, что это
     + '<div class="card fml" style="text-align:center"><div class="start-f">' + FORMULAS.map((F) => '<div class="mx" style="font-size:22px">' + formulaHtml(F) + '</div>').join('') + '</div></div>'
-    + '<div class="card"><h3>Как вас зовут?</h3><p>Имя увидит репетитор, когда вы отправите ему прогресс.</p>'
-    + '<div style="margin-top:12px"><input class="text" id="inName" type="text" autocomplete="given-name" maxlength="40" placeholder="Имя" enterkeyhint="go"></div>'
-    + '<div class="row" style="margin-top:12px"><button type="button" class="btn primary big wide" data-act="start">Начать</button></div></div>'
-    + '<button type="button" class="btn ghost" data-act="paste">У меня есть код прогресса</button>'
+    + '<div class="card"><h3>' + U('whoName') + '</h3><p>' + U('whoNote') + '</p>'
+    + '<div style="margin-top:12px"><input class="text" id="inName" type="text" autocomplete="given-name" maxlength="40" placeholder="' + U('name') + '" enterkeyhint="go"></div>'
+    + '<div class="row" style="margin-top:12px"><button type="button" class="btn primary big wide" data-act="start">' + U('start') + '</button></div></div>'
+    + '<button type="button" class="btn ghost" data-act="paste">' + U('haveCode') + '</button>'
     + '</div>';
 }
 
@@ -141,12 +153,12 @@ function viewStart() {
 function todayCard(p) {
   const d = p.days[dayKey()] || { n: 0, ok: 0, s: 0, m: [], tp: [] };
   const mins = Math.round(d.s / 60);
-  let h = '<section class="card today"><div class="row" style="justify-content:space-between"><h2>Сегодня</h2><span class="small">' + esc(p.name) + ' · ' + dayText(dayKey()) + '</span></div>';
-  h += '<div class="stats"><div class="stat"><b>' + d.n + '</b><span>' + plural(d.n, 'задание', 'задания', 'заданий') + '</span></div>'
-    + '<div class="stat"><b>' + (d.n ? pct(d.ok, d.n) + '%' : '—') + '</b><span>верно</span></div>'
-    + '<div class="stat"><b>' + mins + '</b><span>мин</span></div></div>';
-  if (d.m.length) h += '<div><span class="pill g">Освоено сегодня</span> ' + d.m.map((id) => esc(TOPIC[id].t)).join(', ') + '</div>';
-  h += '<button type="button" class="btn primary wide" data-act="share">Отправить прогресс репетитору</button></section>';
+  let h = '<section class="card today"><div class="row" style="justify-content:space-between"><h2>' + U('today') + '</h2><span class="small">' + esc(p.name) + ' · ' + dayText(dayKey()) + '</span></div>';
+  h += '<div class="stats"><div class="stat"><b>' + d.n + '</b><span>' + U('tasksW', { n: d.n }) + '</span></div>'
+    + '<div class="stat"><b>' + (d.n ? pctText(d.ok, d.n) : '—') + '</b><span>' + U('statRight') + '</span></div>'
+    + '<div class="stat"><b>' + mins + '</b><span>' + U('statMin') + '</span></div></div>';
+  if (d.m.length) h += '<div><span class="pill g">' + U('masteredToday') + '</span> ' + d.m.map((id) => esc(topicName(id))).join(', ') + '</div>';
+  h += '<button type="button" class="btn primary wide" data-act="share">' + U('shareBtn') + '</button></section>';
   return h;
 }
 function cfgCard(p) {
@@ -156,8 +168,8 @@ function cfgCard(p) {
     roots: A.mul(A.bin(prad(7), pconst(2), -1), A.bin(prad(7), pconst(2), 1)),
   };
   const row = (k, name) => '<button type="button" class="chk" data-cfg="' + k + '" aria-pressed="' + !!p.cfg[k] + '"><span class="bxc"></span><span class="nm"><b>' + name + '</b><span class="mxs">' + render(ex[k]) + '</span></span></button>';
-  return '<section class="card"><h3>Что включать в задания</h3><p>Действует и в темах, и в миксе.</p><div class="chks">'
-    + row('two', 'Две переменные') + row('frac', 'Дробные коэффициенты') + row('roots', 'Корни') + '</div></section>';
+  return '<section class="card"><h3>' + U('cfgTitle') + '</h3><p>' + U('cfgNote') + '</p><div class="chks">'
+    + row('two', U('cfgTwo')) + row('frac', U('cfgFrac')) + row('roots', U('cfgRoots')) + '</div></section>';
 }
 function viewProg() {
   const p = me(), o = optsFor(p);
@@ -165,20 +177,19 @@ function viewProg() {
   for (const L of LEVELS) {
     const ts = TOPICS.filter((t) => t.lv === L.lv);
     const done = ts.filter((t) => isMastered(p, t.id)).length;
-    h += '<div class="lvhead"><h2>' + L.name + ' <span class="pill ' + (done === ts.length ? 'g' : 'b') + '">' + done + ' из ' + ts.length + '</span></h2><p>' + L.sub + '</p></div><div class="topics">';
+    h += '<div class="lvhead"><h2>' + levelName(L.lv) + ' <span class="pill ' + (done === ts.length ? 'g' : 'b') + '">' + U('ofN', { a: done, b: ts.length }) + '</span></h2><p>' + U('ls' + L.lv) + '</p></div><div class="topics">';
     for (const t of ts) {
       const on = topicOn(t, o), r = p.topics[t.id] || { n: 0, ok: 0, st: 0, m: 0 };
-      const pr = !on ? '<span class="small">нужны корни</span>'
-        : r.m ? '<span class="pill g">освоено</span>' + (r.n ? '<span>' + r.ok + ' из ' + r.n + '</span>' : '')
-          : dots(r.st) + (r.n ? '<span>' + r.ok + ' из ' + r.n + '</span>' : '');
+      const cnt = r.n ? '<span>' + U('ofN', { a: r.ok, b: r.n }) + '</span>' : '';
+      const pr = !on ? '<span class="small">' + U('needRoots') + '</span>' : (r.m ? '<span class="pill g">' + U('mastered') + '</span>' : dots(r.st)) + cnt;
       const smp = sampleOf(t);
       h += '<button type="button" class="trow' + (on ? '' : ' off') + (r.m ? ' done' : '') + '" data-topic="' + t.id + '"' + (on ? '' : ' aria-disabled="true"') + '>'
-        + '<span class="nm"><b>' + esc(t.t) + '</b><span>' + esc(t.d) + '</span>' + (smp ? '<span class="mxs">' + smp + '</span>' : '') + '</span>'
+        + '<span class="nm"><b>' + esc(topicName(t.id)) + '</b><span>' + esc(topicSub(t.id)) + '</span>' + (smp ? '<span class="mxs" lang="' + taskLang() + '">' + smp + '</span>' : '') + '</span>'
         + '<span class="pr">' + pr + '</span></button>';
     }
     h += '</div>';
   }
-  h += '<p class="small" style="text-align:center;margin:6px 0 0">Тема освоена после ' + MASTER_N + ' верных ответов подряд.</p>';
+  h += '<p class="small" style="text-align:center;margin:6px 0 0">' + U('masterRule') + '</p>';
   return h;
 }
 
@@ -207,32 +218,32 @@ function viewTrain() {
     const run = p.run;
     const i = Math.min(run.i + (UI.answered ? 0 : 1), run.n);
     // «ОГЭ» уже есть в названии уровня — у темы 11 здесь его не повторяем
-    h += '<div class="tmeta mixm"><span>Задание ' + i + ' из ' + run.n + '</span><span>' + esc(levelName(topic.lv)) + ' · ' + esc(topic.t.replace(/ · ОГЭ$/, '')) + '</span></div><div class="bar"><i style="width:' + pct(run.i, run.n) + '%"></i></div>';
+    h += '<div class="tmeta mixm"><span>' + U('taskOf', { i, n: run.n }) + '</span><span>' + esc(levelName(topic.lv)) + ' · ' + esc(topicName(topic.id).replace(/ · ОГЭ$/, '')) + '</span></div><div class="bar"><i style="width:' + pct(run.i, run.n) + '%"></i></div>';
   } else {
     const r = p.topics[t.topic] || { st: 0, m: 0 };
-    h += '<div class="tmeta"><span>' + esc(levelName(topic.lv)) + '</span>' + (r.m ? '<span class="pill g">освоено · подряд ' + r.st + '</span>' : dots(Math.min(r.st, MASTER_N), true)) + '</div>';
+    h += '<div class="tmeta"><span>' + esc(levelName(topic.lv)) + '</span>' + (r.m ? '<span class="pill g">' + U('masteredRow', { n: r.st }) + '</span>' : dots(Math.min(r.st, MASTER_N), true)) + '</div>';
   }
-  h += '<section class="card qcard"><div class="qtext">' + esc(t.q) + '</div>'
-    + (t.x ? '<div class="mxwrap"><div class="mx">' + t.x + '</div></div>' : '')
-    + (t.x2 ? '<div class="qx2">' + t.x2 + '</div>' : '') + '</section></div>';
-  h += '<div class="ta"><div class="opts' + (t.wide ? ' wide' : '') + '">' + t.opts.map((x, i) => {
+  h += '<section class="card qcard" lang="' + taskLang() + '"><div class="qtext">' + esc(taskQ(t.q, t.x2)) + '</div>'
+    + (t.x ? '<div class="mxwrap"><div class="mx">' + taskX(t.x) + '</div></div>' : '')
+    + (t.x2 ? '<div class="qx2">' + taskX2(t.x2) + '</div>' : '') + '</section></div>';
+  h += '<div class="ta"><div class="opts' + (t.wide ? ' wide' : '') + '" lang="' + taskLang() + '">' + t.opts.map((x, i) => {
     let cls = 'opt';
     if (UI.answered) { if (x.ok) cls += ' right'; else if (UI.answered.i === i) cls += ' wrong'; }
-    return '<button type="button" class="' + cls + '" data-opt="' + i + '"' + (UI.answered ? ' disabled' : '') + '><span class="k">' + (i + 1) + '</span><span class="ov">' + x.h + '</span></button>';
+    return '<button type="button" class="' + cls + '" data-opt="' + i + '"' + (UI.answered ? ' disabled' : '') + '><span class="k">' + (i + 1) + '</span><span class="ov">' + taskX(x.h) + '</span></button>';
   }).join('') + '</div>';
   if (UI.answered) {
     const a = UI.answered;
-    if (a.mastered) h += '<div class="fb star"><b>Тема освоена!</b> ' + MASTER_N + ' верных ответов подряд.</div>';
-    else if (a.ok) h += '<div class="fb ok"><b>Верно!</b>' + (!mix && !a.wasMastered ? ' Подряд: ' + Math.min(a.st, MASTER_N) + ' из ' + MASTER_N + '.' : '') + '</div>';
-    else h += '<div class="fb no"><b>Неверно.</b> Правильный ответ отмечен зелёным.' + (!mix && !a.wasMastered && a.prevSt ? ' Серия начинается заново.' : '') + '</div>';
+    if (a.mastered) h += '<div class="fb star">' + U('fbStar') + '</div>';
+    else if (a.ok) h += '<div class="fb ok">' + sentences('<b>' + U('fbOk') + '</b>', !mix && !a.wasMastered && U('fbRow', { n: Math.min(a.st, MASTER_N) })) + '</div>';
+    else h += '<div class="fb no">' + sentences(U('fbNo'), !mix && !a.wasMastered && a.prevSt && U('fbAgain')) + '</div>';
     h += '<div class="next">';
-    if (mix) h += '<button type="button" class="btn primary big wide" data-act="next" id="bNext">' + (mixDone(p.run) ? 'Итог' : 'Дальше') + '</button>';
+    if (mix) h += '<button type="button" class="btn primary big wide" data-act="next" id="bNext">' + U(mixDone(p.run) ? 'result' : 'next') + '</button>';
     else if (a.mastered) {
       const nx = nextTopic(UI.topic);
-      if (nx) h += '<button type="button" class="btn primary big wide" data-act="goto" data-id="' + nx.id + '" id="bNext">Следующая тема: ' + esc(nx.t) + '</button>';
-      h += '<button type="button" class="btn big wide" data-act="next"' + (nx ? '' : ' id="bNext"') + '>Ещё задание</button>';
-      if (!nx) h += '<button type="button" class="btn ghost wide" data-act="back">К программе</button>';
-    } else h += '<button type="button" class="btn primary big wide" data-act="next" id="bNext">Дальше</button>';
+      if (nx) h += '<button type="button" class="btn primary big wide" data-act="goto" data-id="' + nx.id + '" id="bNext">' + U('nextTopic', { t: esc(topicName(nx.id)) }) + '</button>';
+      h += '<button type="button" class="btn big wide" data-act="next"' + (nx ? '' : ' id="bNext"') + '>' + U('more') + '</button>';
+      if (!nx) h += '<button type="button" class="btn ghost wide" data-act="back">' + U('toProg') + '</button>';
+    } else h += '<button type="button" class="btn primary big wide" data-act="next" id="bNext">' + U('next') + '</button>';
     h += '</div>';
   }
   return h + '</div>';
@@ -289,23 +300,23 @@ function viewMix() {
   const p = me(), m = p.mix;
   let h = '';
   if (p.run) {
-    h += '<section class="card"><h2>Незаконченный микс</h2><p>Решено ' + p.run.i + ' из ' + Math.max(p.run.n, p.run.i) + ', верно ' + p.run.ok + '.</p>'
-      + '<div class="next" style="margin-top:12px"><button type="button" class="btn primary big wide" data-act="mixgo">Продолжить</button>'
-      + '<button type="button" class="btn ghost wide danger" data-act="mixdrop">Закончить и посмотреть итог</button></div></section>';
+    h += '<section class="card"><h2>' + U('runTitle') + '</h2><p>' + U('runText', { a: p.run.i, b: Math.max(p.run.n, p.run.i), c: p.run.ok }) + '</p>'
+      + '<div class="next" style="margin-top:12px"><button type="button" class="btn primary big wide" data-act="mixgo">' + U('cont') + '</button>'
+      + '<button type="button" class="btn ghost wide danger" data-act="mixdrop">' + U('mixDrop') + '</button></div></section>';
   }
   const chk = (attr, val, on, title, sub) => '<button type="button" class="chk" data-' + attr + '="' + val + '" aria-pressed="' + on + '"><span class="bxc"></span><span class="nm"><b>' + title + '</b>' + sub + '</span></button>';
-  h += '<section class="card"><h3>Формулы</h3><div class="chks">'
-    + FORMULAS.map((F) => chk('mf', F.f, m.f.includes(F.f), F.name, '<span class="mxs">' + formulaHtml(F) + '</span>')).join('') + '</div></section>';
-  h += '<section class="card"><h3>Уровни</h3><div class="chks">'
-    + LEVELS.map((L) => chk('ml', L.lv, m.lv.includes(L.lv), L.name, '<span>' + L.sub + '</span>')).join('') + '</div></section>';
-  h += '<section class="card"><h3>Сколько заданий</h3><div class="stepper"><button type="button" class="btn" data-act="mixn" data-d="-5" aria-label="Меньше"' + (m.n <= 5 ? ' disabled' : '') + '>−</button><output>' + m.n + '</output><button type="button" class="btn" data-act="mixn" data-d="5" aria-label="Больше"' + (m.n >= 100 ? ' disabled' : '') + '>+</button></div></section>';
+  h += '<section class="card"><h3>' + U('formulas') + '</h3><div class="chks">'
+    + FORMULAS.map((F) => chk('mf', F.f, m.f.includes(F.f), formulaName(F.f), '<span class="mxs">' + formulaHtml(F) + '</span>')).join('') + '</div></section>';
+  h += '<section class="card"><h3>' + U('levels') + '</h3><div class="chks">'
+    + LEVELS.map((L) => chk('ml', L.lv, m.lv.includes(L.lv), levelName(L.lv), '<span>' + U('ls' + L.lv) + '</span>')).join('') + '</div></section>';
+  h += '<section class="card"><h3>' + U('howMany') + '</h3><div class="stepper"><button type="button" class="btn" data-act="mixn" data-d="-5" aria-label="' + U('less') + '"' + (m.n <= 5 ? ' disabled' : '') + '>−</button><output>' + m.n + '</output><button type="button" class="btn" data-act="mixn" data-d="5" aria-label="' + U('moreN') + '"' + (m.n >= 100 ? ' disabled' : '') + '>+</button></div></section>';
   const pool = mixPool(p, m);
-  if (!pool.length) h += '<div class="warn">' + (!m.f.length || !m.lv.length ? 'Выберите хотя бы одну формулу и один уровень.' : 'Для такого выбора нет заданий: включите ещё формулу или уровень (или корни в «Программе»).') + '</div>';
-  else h += '<p class="small" style="margin:0 4px">В миксе ' + pool.length + ' ' + plural(pool.length, 'тема', 'темы', 'тем') + ' — задания вперемешку.</p>';
+  if (!pool.length) h += '<div class="warn">' + U(!m.f.length || !m.lv.length ? 'pickBoth' : 'pickMore') + '</div>';
+  else h += '<p class="small" style="margin:0 4px">' + U('mixTopics', { n: pool.length }) + '</p>';
   // «Начать» закреплена над нижней панелью; есть незаконченный микс — на виду «Продолжить», а эта — на своём месте
-  h += '<div' + (p.run ? '' : ' class="dock"') + '><button type="button" class="btn primary big wide" data-act="mixstart"' + (pool.length ? '' : ' disabled') + '>' + (p.run ? 'Начать новый микс' : 'Начать') + '</button></div>';
+  h += '<div' + (p.run ? '' : ' class="dock"') + '><button type="button" class="btn primary big wide" data-act="mixstart"' + (pool.length ? '' : ' disabled') + '>' + U(p.run ? 'mixNew' : 'start') + '</button></div>';
   if (p.mixes.length) {
-    h += '<section class="card"><h3>Прошлые миксы</h3><div class="mixlist">' + p.mixes.slice().reverse().map((x) => '<div><span>' + dayText(dayFromNum(x.d)) + ' · ' + tasksWord(x.n) + '</span><b>' + x.ok + ' из ' + x.n + '</b></div>').join('') + '</div></section>';
+    h += '<section class="card"><h3>' + U('past') + '</h3><div class="mixlist">' + p.mixes.slice().reverse().map((x) => '<div><span>' + dayText(dayFromNum(x.d)) + ' · ' + tasksWord(x.n) + '</span><b>' + U('ofN', { a: x.ok, b: x.n }) + '</b></div>').join('') + '</div></section>';
   }
   return h;
 }
@@ -325,13 +336,13 @@ function finishMix() {
 }
 function viewMixRes() {
   const r = UI.mixRes;
-  let h = '<section class="card" style="text-align:center"><div class="score">' + r.ok + ' из ' + r.i + '</div><p style="text-align:center">' + (r.i ? pct(r.ok, r.i) + '% верно' : 'Нет ответов') + (r.i < r.n ? ' · решено ' + r.i + ' из ' + r.n : '') + '</p></section>';
+  let h = '<section class="card" style="text-align:center"><div class="score">' + U('ofN', { a: r.ok, b: r.i }) + '</div><p style="text-align:center">' + (r.i ? U('pctRight', { p: pctText(r.ok, r.i) }) : U('noAnswers')) + (r.i < r.n ? ' · ' + U('solvedOf', { a: r.i, b: r.n }) : '') + '</p></section>';
   if (r.wrong.length) {
-    h += '<h2 style="margin:6px 2px 0">Ошибки</h2><div class="mist">' + r.wrong.map((w) => '<section class="card"><div class="q">' + esc(TOPIC[w.topic].t) + ' · ' + esc(w.q) + '</div>'
-      + (w.x ? '<div class="mxwrap"><div class="mx">' + w.x + '</div></div>' : '') + (w.x2 ? '<div class="qx2" style="text-align:left">' + w.x2 + '</div>' : '')
-      + '<div class="ans"><small>Ваш ответ</small><span class="w">' + w.your + '</span></div><div class="ans"><small>Верно</small><span class="r">' + w.right + '</span></div></section>').join('') + '</div>';
-  } else if (r.i) h += '<div class="fb ok"><b>Без ошибок!</b></div>';
-  h += '<div class="next"><button type="button" class="btn primary big wide" data-act="mixstart">Ещё микс</button><button type="button" class="btn wide" data-act="back">К настройкам микса</button></div>';
+    h += '<h2 style="margin:6px 2px 0">' + U('mistakes') + '</h2><div class="mist">' + r.wrong.map((w) => '<section class="card"><div class="q">' + esc(topicName(w.topic)) + ' · <span lang="' + taskLang() + '">' + esc(taskQ(w.q, w.x2)) + '</span></div>'
+      + (w.x ? '<div class="mxwrap"><div class="mx" lang="' + taskLang() + '">' + taskX(w.x) + '</div></div>' : '') + (w.x2 ? '<div class="qx2" style="text-align:left" lang="' + taskLang() + '">' + taskX2(w.x2) + '</div>' : '')
+      + '<div class="ans"><small>' + U('yourAns') + '</small><span class="w">' + taskX(w.your) + '</span></div><div class="ans"><small>' + U('rightAns') + '</small><span class="r">' + taskX(w.right) + '</span></div></section>').join('') + '</div>';
+  } else if (r.i) h += '<div class="fb ok"><b>' + U('clean') + '</b></div>';
+  h += '<div class="next"><button type="button" class="btn primary big wide" data-act="mixstart">' + U('mixMore') + '</button><button type="button" class="btn wide" data-act="back">' + U('mixSet') + '</button></div>';
   return h;
 }
 
@@ -345,11 +356,11 @@ function openSheet(kind, data) {
   root.classList.add('lock');
   const el = $('#sheet');
   el.hidden = false;
-  el.innerHTML = sheetHtml();
+  drawSheet();
   el.scrollTop = 0;
   if (!opened) return;
   anim($('#veil'), [{ opacity: 0 }, { opacity: 1 }]);
-  if (kind !== 'paste') anim(el, [{ transform: 'translate(-50%,100%)' }, { transform: 'translate(-50%,0)' }], 200); // в «Вставить код» сразу поле ввода: под клавиатурой окно не двигаем
+  if (kind !== 'paste' && !setupFull(UI.sheet)) anim(el, [{ transform: 'translate(-50%,100%)' }, { transform: 'translate(-50%,0)' }], 200); // в «Вставить код» сразу поле ввода: под клавиатурой окно не двигаем
 }
 // Окно закрывается сразу, а уезжает его снимок: он без номеров и кнопок для программы, нажатия проходят сквозь него
 function sheetGhost() {
@@ -365,59 +376,67 @@ function sheetGhost() {
   }
 }
 function closeSheet() { UI.sheet = null; document.documentElement.classList.remove('lock'); sheetGhost(); $('#veil').hidden = true; $('#sheet').hidden = true; $('#sheet').innerHTML = ''; }
-function refreshSheet() { if (UI.sheet) $('#sheet').innerHTML = sheetHtml(); }
-const sheetHead = (title) => '<div class="sh-head"><h2>' + title + '</h2><button type="button" class="sh-x" data-act="close" aria-label="Закрыть">✕</button></div>';
+function drawSheet() {
+  const el = $('#sheet');
+  el.innerHTML = sheetHtml();
+  el.classList.toggle('full', setupFull(UI.sheet)); // первый запуск — на весь экран
+  const h = el.querySelector('h1, h2');
+  el.setAttribute('aria-label', h ? h.textContent : APP.name);
+}
+function refreshSheet() { if (UI.sheet) drawSheet(); }
+const sheetHead = (title) => '<div class="sh-head"><h2>' + title + '</h2><button type="button" class="sh-x" data-act="close" aria-label="' + U('closeX') + '">✕</button></div>';
 function sheetHtml() {
   const s = UI.sheet, p = me();
+  if (SETUP.includes(s.kind)) return setupHtml(s);
   if (s.kind === 'formulas') {
-    return sheetHead('Формулы') + '<div class="fmls">' + FORMULAS.map((F) => '<div class="fml"><span class="label">' + F.name + '</span><div class="mxwrap"><div class="mx">' + formulaHtml(F) + '</div></div></div>').join('') + '</div>';
+    return sheetHead(U('formulas')) + '<div class="fmls">' + FORMULAS.map((F) => '<div class="fml"><span class="label">' + formulaName(F.f) + '</span><div class="mxwrap"><div class="mx">' + formulaHtml(F) + '</div></div></div>').join('') + '</div>';
   }
   if (s.kind === 'me') {
     const t = totals(p);
     const theme = store.get('theme', 'auto');
     let h = sheetHead(esc(p.name));
-    h += '<div class="card"><div class="stats"><div class="stat"><b>' + t.n + '</b><span>всего заданий</span></div><div class="stat"><b>' + (t.n ? pct(t.ok, t.n) + '%' : '—') + '</b><span>верно</span></div><div class="stat"><b>' + t.m + '</b><span>из ' + TOPICS.length + ' тем освоено</span></div></div></div>';
-    const btns = '<div class="next" style="margin-top:12px"><button type="button" class="btn' + (p.cloud ? '' : ' primary') + ' wide" data-act="share">Отправить прогресс</button><button type="button" class="btn wide" data-act="paste">Вставить код</button></div></div>';
-    // с облаком код прогресса — запасной путь: он внизу окна
-    if (!p.cloud) h += '<div class="card"><h3>Прогресс</h3><p>Прогресс хранится только на этом устройстве. Отправляйте его репетитору — код можно вставить на другом устройстве и продолжить.</p>' + btns;
+    h += '<div class="card"><div class="stats"><div class="stat"><b>' + t.n + '</b><span>' + U('total') + '</span></div><div class="stat"><b>' + (t.n ? pctText(t.ok, t.n) : '—') + '</b><span>' + U('statRight') + '</span></div><div class="stat"><b>' + t.m + '</b><span>' + U('topicsDone', { n: TOPICS.length }) + '</span></div></div></div>';
+    // подключённым к облаку код нужен редко — он внизу окна, под заголовком «Запасной код»
+    const codeCard = (title, text, main) => '<div class="card"' + (main ? '' : ' id="spare"') + '><h3>' + title + '</h3><p>' + text + '</p>'
+      + '<div class="next" style="margin-top:12px"><button type="button" class="btn' + main + ' wide" data-act="share">' + U('share') + '</button><button type="button" class="btn wide" data-act="paste">' + U('paste') + '</button></div></div>';
+    if (!p.cloud) h += codeCard(U('progress'), U('codeNote'), ' primary');
     h += cloudCard(p, s.data);
     const list = profileList();
-    h += '<div class="card"><h3>Ученики на этом устройстве</h3><div class="plist" style="margin-top:10px">' + list.map((x) => '<button type="button" class="btn wide" data-act="switch" data-id="' + x.id + '"><span>' + esc(x.name) + '</span>' + (x.id === p.id ? '<span class="pill g">сейчас</span>' : '<span class="small">' + tasksWord(totals(x).n) + '</span>') + '</button>').join('') + '</div>'
-      + (s.data.add ? '<div class="row" style="margin-top:10px"><input class="text" id="inNew" type="text" maxlength="40" placeholder="Имя ученика" style="flex:1"><button type="button" class="btn primary" data-act="addok">Добавить</button></div>'
-        : s.data.rename ? '<div class="row" style="margin-top:10px"><input class="text" id="inRen" type="text" maxlength="40" value="' + esc(p.name) + '" style="flex:1"><button type="button" class="btn primary" data-act="renok">Сохранить</button></div>'
-          : '<div class="row" style="margin-top:8px"><button type="button" class="btn ghost" data-act="add">+ Добавить ученика</button><button type="button" class="btn ghost" data-act="rename">Изменить имя</button></div>') + '</div>';
-    h += '<div class="card"><h3>Тема оформления</h3><div class="seg" style="margin-top:10px" role="group">' + [['auto', 'Как в системе'], ['light', 'Светлая'], ['dark', 'Тёмная']].map(([k, n]) => '<button type="button" data-theme-set="' + k + '" aria-pressed="' + (theme === k) + '">' + n + '</button>').join('') + '</div></div>';
+    h += '<div class="card"><h3>' + U('students') + '</h3><div class="plist" style="margin-top:10px">' + list.map((x) => '<button type="button" class="btn wide" data-act="switch" data-id="' + x.id + '"><span>' + esc(x.name) + '</span>' + (x.id === p.id ? '<span class="pill g">' + U('now') + '</span>' : '<span class="small">' + tasksWord(totals(x).n) + '</span>') + '</button>').join('') + '</div>'
+      + (s.data.add ? '<div class="row" style="margin-top:10px"><input class="text" id="inNew" type="text" maxlength="40" placeholder="' + U('studentName') + '" style="flex:1"><button type="button" class="btn primary" data-act="addok">' + U('add') + '</button></div>'
+        : s.data.rename ? '<div class="row" style="margin-top:10px"><input class="text" id="inRen" type="text" maxlength="40" value="' + esc(p.name) + '" style="flex:1"><button type="button" class="btn primary" data-act="renok">' + U('save') + '</button></div>'
+          : '<div class="row" style="margin-top:8px"><button type="button" class="btn ghost" data-act="add">' + U('addStudent') + '</button><button type="button" class="btn ghost" data-act="rename">' + U('rename') + '</button></div>') + '</div>';
+    h += '<div class="card"><h3>' + U('theme') + '</h3><div class="seg" style="margin-top:10px" role="group">' + [['auto', U('themeAuto')], ['light', U('themeLight')], ['dark', U('themeDark')]].map(([k, n]) => '<button type="button" data-theme-set="' + k + '" aria-pressed="' + (theme === k) + '">' + n + '</button>').join('') + '</div></div>';
     const bak = store.get('bak', []);
-    h += '<div class="card"><h3>Копии на устройстве</h3><p>Приложение раз в день и перед загрузкой кода сохраняет копию всех учеников.</p>'
-      + (bak.length ? '<div class="plist" style="margin-top:10px">' + bak.slice().reverse().map((b, i) => '<button type="button" class="btn wide" data-act="restore" data-i="' + (bak.length - 1 - i) + '"><span>' + new Date(b.at).toLocaleString('ru-RU', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }) + '</span><span class="small">' + esc(b.why) + '</span></button>').join('') + '</div>' : '<p>Копий пока нет.</p>') + '</div>';
-    if (p.cloud) h += '<div class="card" id="spare"><h3>Запасной код</h3><p>Прогресс и так сохраняется в облаке. Код пригодится, если облако недоступно: отправьте его репетитору или вставьте на другом устройстве.</p>' + btns;
-    h += '<p class="small" style="text-align:center">Версия ' + esc(VERSION) + ' · <button type="button" class="btn ghost" data-act="upd" style="min-height:44px;font-size:14px">проверить обновление</button></p>';
+    h += '<div class="card"><h3>' + U('copies') + '</h3><p>' + U('copiesNote') + '</p>'
+      + (bak.length ? '<div class="plist" style="margin-top:10px">' + bak.slice().reverse().map((b, i) => '<button type="button" class="btn wide" data-act="restore" data-i="' + (bak.length - 1 - i) + '"><span>' + whenText(b.at) + '</span><span class="small">' + esc(WHY[b.why] ? U(WHY[b.why]) : b.why) + '</span></button>').join('') + '</div>' : '<p>' + U('noCopies') + '</p>') + '</div>';
+    if (p.cloud) h += codeCard(U('codeSpare'), U('codeNoteCloud'), '');
+    h += '<p class="small" style="text-align:center">' + U('version', { n: esc(VERSION) }) + ' · <button type="button" class="btn ghost" data-act="upd" style="min-height:44px;font-size:14px">' + U('checkUpd') + '</button></p>';
     return h;
   }
   if (s.kind === 'paste') {
-    let h = sheetHead('Вставить код') + '<p class="small" style="margin:0">Вставьте сообщение с кодом прогресса целиком — приложение само найдёт код (он начинается с FSU1.).</p>'
-      + '<textarea class="text" id="inCode" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="FSU1.…">' + esc(s.data.text || '') + '</textarea>'
-      + '<button type="button" class="btn primary wide" data-act="readcode">Прочитать код</button>';
+    let h = sheetHead(U('paste')) + '<p class="small" style="margin:0">' + U('pasteNote') + '</p>'
+      + '<textarea class="text" id="inCode" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="' + CODE_PREFIX + '…">' + esc(s.data.text || '') + '</textarea>'
+      + '<button type="button" class="btn primary wide" data-act="readcode">' + U('readCode') + '</button>';
     if (s.data.err) h += '<div class="fb no">' + esc(s.data.err) + '</div>';
     const c = s.data.prof;
     if (c) {
-      const ct = totals(c);
+      const ct = totals(c), stat = (x) => U('codeStat', { tasks: tasksWord(x.n), ok: x.ok, n: x.m });
       const same = Object.values(DB.profiles).find((x) => x.name.toLowerCase() === c.name.toLowerCase());
       const last = Object.keys(c.days).sort().pop();
-      h += '<div class="card"><h3>В коде: ' + esc(c.name) + '</h3><p>' + tasksWord(ct.n) + ', верно ' + ct.ok + ', освоено тем: ' + ct.m + (last ? '. Последнее занятие — ' + dayText(last) : '') + '.</p></div>';
+      h += '<div class="card"><h3>' + U('inCode', { name: esc(c.name) }) + '</h3><p>' + sentences(stat(ct), last && U('codeLast', { d: dayText(last) })) + '</p></div>';
       if (same) {
-        const st = totals(same);
-        h += '<div class="card"><h3>Сейчас на устройстве: ' + esc(same.name) + '</h3><p>' + tasksWord(st.n) + ', верно ' + st.ok + ', освоено тем: ' + st.m + '. Прогресс объединится: по каждой теме останется более новое состояние, ничего не пропадёт. Перед этим приложение сохранит копию.</p></div>'
-          + '<button type="button" class="btn primary big wide" data-act="merge" data-id="' + same.id + '">Объединить с «' + esc(same.name) + '»</button>';
+        h += '<div class="card"><h3>' + U('onDevice', { name: esc(same.name) }) + '</h3><p>' + sentences(stat(totals(same)), U('mergeNote')) + '</p></div>'
+          + '<button type="button" class="btn primary big wide" data-act="merge" data-id="' + same.id + '">' + U('mergeWith', { name: esc(same.name) }) + '</button>';
       } else {
-        h += '<button type="button" class="btn primary big wide" data-act="addcode">Добавить ученика «' + esc(c.name) + '»</button>';
-        if (p) h += '<button type="button" class="btn wide" data-act="merge" data-id="' + p.id + '">Объединить с текущим — «' + esc(p.name) + '»</button>';
+        h += '<button type="button" class="btn primary big wide" data-act="addcode">' + U('addFrom', { name: esc(c.name) }) + '</button>';
+        if (p) h += '<button type="button" class="btn wide" data-act="merge" data-id="' + p.id + '">' + U('mergeCur', { name: esc(p.name) }) + '</button>';
       }
     }
     return h;
   }
   if (s.kind === 'copy') {
-    return sheetHead('Отправить прогресс') + '<p class="small" style="margin:0">Скопируйте текст и отправьте репетитору (Telegram, WhatsApp).</p><textarea class="text" id="outCode" readonly>' + esc(s.data.text) + '</textarea><button type="button" class="btn primary wide" data-act="copy">Скопировать</button>';
+    return sheetHead(U('share')) + '<p class="small" style="margin:0">' + U('copyNote') + '</p><textarea class="text" id="outCode" readonly>' + esc(s.data.text) + '</textarea><button type="button" class="btn primary wide" data-act="copy">' + U('copy') + '</button>';
   }
   return '';
 }
@@ -425,23 +444,22 @@ function sheetHtml() {
 // ---------- облако ----------
 function cloudCard(p, data) {
   const c = p.cloud;
-  let h = '<div class="card" id="cloud"><h3>Облако' + (c ? ' <span class="pill ' + (c.err ? 'b' : 'g') + '">' + (c.err ? 'не сохранено' : 'подключено') + '</span>' : '') + '</h3>';
+  let h = '<div class="card" id="cloud"><h3>' + U('cloud') + (c ? ' <span class="pill ' + (c.err ? 'b' : 'g') + '">' + U(c.err ? 'cloudBad' : 'cloudOn') + '</span>' : '') + '</h3>';
   if (data.cloud) {
-    h += '<p>Введите личный код — его даёт репетитор. У каждого ученика свой код.</p>'
+    h += '<p>' + U('cloudAsk') + '</p>'
       + '<div class="row" style="margin-top:10px"><input class="text" id="inCloud" type="text" maxlength="40" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="go" placeholder="ABCD-2345" value="' + esc(data.text || '') + '"' + (UI.linking ? ' disabled' : '') + ' style="flex:1">'
-      + '<button type="button" class="btn primary" data-act="cloudok"' + (UI.linking ? ' disabled' : '') + '>' + (UI.linking ? 'Проверяю…' : 'Подключить') + '</button></div>'
+      + '<button type="button" class="btn primary" data-act="cloudok"' + (UI.linking ? ' disabled' : '') + '>' + U(UI.linking ? 'checking' : 'connect') + '</button></div>'
       + (data.err ? '<div class="fb no" style="margin-top:10px">' + esc(data.err) + '</div>' : '');
   } else if (c) {
-    h += '<p>' + (c.at ? 'Сохранено ' + new Date(c.at).toLocaleString('ru-RU', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }) + '.' : 'Ещё не сохранено.')
-      + (c.dirty && !c.err ? ' Новые ответы отправятся сами.' : '') + ' Чтобы продолжить на другом устройстве, введите там тот же код.</p>'
+    h += '<p>' + sentences(c.at ? U('savedAt', { d: whenText(c.at) }) : U('notSaved'), c.dirty && !c.err && U('autoSend'), U('sameCode')) + '</p>'
       + (c.err ? '<div class="warn" style="margin-top:10px">' + esc(cloudErr(c.err)) + '</div>' : '')
-      + (data.showCode ? '<p style="margin-top:10px">Личный код: <b id="myCode">' + showCloudCode(c.code) + '</b></p>' : '')
-      + '<div class="next" style="margin-top:12px"><button type="button" class="btn wide" data-act="cloudnow">Сохранить сейчас</button></div>'
-      + '<div class="row" style="margin-top:8px;gap:0 10px">' + (data.showCode ? '' : '<button type="button" class="btn ghost" data-act="cloudshow">Показать код</button>')
-      + '<button type="button" class="btn ghost" data-act="cloudin">Другой код</button><button type="button" class="btn ghost danger" data-act="cloudoff">Отключить</button></div>';
+      + (data.showCode ? '<p style="margin-top:10px">' + U('myCode') + ' <b id="myCode">' + showCloudCode(c.code) + '</b></p>' : '')
+      + '<div class="next" style="margin-top:12px"><button type="button" class="btn wide" data-act="cloudnow">' + U('saveNow') + '</button></div>'
+      + '<div class="row" style="margin-top:8px;gap:0 10px">' + (data.showCode ? '' : '<button type="button" class="btn ghost" data-act="cloudshow">' + U('showCode') + '</button>')
+      + '<button type="button" class="btn ghost" data-act="cloudin">' + U('otherCode') + '</button><button type="button" class="btn ghost danger" data-act="cloudoff">' + U('disconnect') + '</button></div>';
   } else {
-    h += '<p>По желанию. С личным кодом от репетитора прогресс сохраняется сам и складывается со всех ваших устройств. Имя в облако не отправляется.</p>'
-      + '<div class="next" style="margin-top:12px"><button type="button" class="btn wide" data-act="cloudin">Ввести личный код</button></div>';
+    h += '<p>' + U('cloudWhy') + '</p>'
+      + '<div class="next" style="margin-top:12px"><button type="button" class="btn wide" data-act="cloudin">' + U('enterCode') + '</button></div>';
   }
   return h + '</div>';
 }
@@ -463,20 +481,21 @@ async function cloudConnect() {
   if (err) { if (here) { data.err = err; refreshSheet(); } else toast(err, 5000); return; }
   if (here) { UI.sheet.data = {}; refreshSheet(); }
   if (me() === p) cloudShown(true);
-  toast('Подключено: прогресс сохраняется в облаке', 3500);
+  toast(U('cloudDone'), 3500);
 }
 
 // ---------- отправить прогресс ----------
+// Отчёт читает репетитор: он всегда по-русски, при любых языках ученика
 function reportText(p) {
   const k = dayKey(), d = p.days[k];
   const t = totals(p);
-  const lines = ['Формулы сокращённого умножения — ' + p.name];
+  const lines = [APP.name + ' — ' + p.name], tasks = (n) => RU('tasksN', { n });
   if (d && d.n) {
-    lines.push('Сегодня, ' + dayText(k) + ': ' + tasksWord(d.n) + ', верно ' + d.ok + ' (' + pct(d.ok, d.n) + '%), ' + Math.round(d.s / 60) + ' мин.');
-    if (d.tp.length) lines.push('Темы: ' + d.tp.map((id) => TOPIC[id].t + (d.m.includes(id) ? ' (освоена)' : '')).join('; ') + '.');
+    lines.push('Сегодня, ' + dayRu(k) + ': ' + tasks(d.n) + ', верно ' + d.ok + ' (' + pct(d.ok, d.n) + '%), ' + Math.round(d.s / 60) + ' мин.');
+    if (d.tp.length) lines.push('Темы: ' + d.tp.map((id) => topicRu(id) + (d.m.includes(id) ? ' (освоена)' : '')).join('; ') + '.');
   } else {
     const last = Object.keys(p.days).filter((x) => p.days[x].n).sort().pop();
-    lines.push('Сегодня заданий не было' + (last ? '; последнее занятие — ' + dayText(last) : '') + '.');
+    lines.push('Сегодня заданий не было' + (last ? '; последнее занятие — ' + dayRu(last) : '') + '.');
   }
   lines.push('Всего освоено тем: ' + t.m + ' из ' + TOPICS.length + '.');
   lines.push('', 'Код прогресса (вставить в приложении: кнопка «Ученик» → «Вставить код»):', packProfile(p));
@@ -492,7 +511,9 @@ async function shareProgress() {
 }
 async function copyText(text) {
   try { await navigator.clipboard.writeText(text); return true; } catch (e) {
-    const ta = $('#outCode'); if (ta) { ta.focus(); ta.select(); try { return document.execCommand('copy'); } catch (e2) { return false; } }
+    let ta = $('#outCode');
+    if (!ta) { ta = document.createElement('textarea'); ta.className = 'text'; ta.value = text; $('#sheet').appendChild(ta); setTimeout(() => ta.remove(), 0); } // ссылка на приложение
+    if (ta) { ta.focus(); ta.select(); try { return document.execCommand('copy'); } catch (e2) { return false; } }
     return false;
   }
 }
@@ -520,11 +541,13 @@ function onClick(e) {
     return;
   }
   if (b.id === 'tF') { openSheet('formulas'); return; }
+  if (b.id === 'tSet') { openSheet('settings'); return; }
+  if (b.dataset.lang) { pickLang(b.dataset.which, b.dataset.lang); return; }
   if (b.id === 'tMe') { openSheet('me'); return; }
   if (b.dataset.tab) { if (UI.tab !== b.dataset.tab) go({ tab: b.dataset.tab, view: null }); return; }
   if (b.dataset.opt !== undefined) { answer(+b.dataset.opt); return; }
   if (b.dataset.topic) {
-    if (b.classList.contains('off')) { toast('Эта тема — с корнями: включите «Корни» в настройках выше'); return; }
+    if (b.classList.contains('off')) { toast(U('rootsOff')); return; }
     UI.topic = +b.dataset.topic; UI.view = 'topic'; UI.recent = []; newTask(); go(); return;
   }
   if (b.dataset.cfg) { p.cfg[b.dataset.cfg] = !p.cfg[b.dataset.cfg]; saveDb(); const y = window.scrollY; show(); window.scrollTo(0, y); return; }
@@ -532,9 +555,10 @@ function onClick(e) {
   if (b.dataset.ml) { const l = +b.dataset.ml; p.mix.lv = p.mix.lv.includes(l) ? p.mix.lv.filter((x) => x !== l) : p.mix.lv.concat(l).sort(); saveDb(); const y = window.scrollY; show(); window.scrollTo(0, y); return; }
   if (b.dataset.themeSet) { store.set('theme', b.dataset.themeSet); applyTheme(b.dataset.themeSet); refreshSheet(); return; }
   switch (act) {
+    case 'langnext': case 'install': case 'settings': case 'doinstall': case 'copylink': setupAct(act, b); return;
     case 'start': {
       const name = ($('#inName').value || '').trim();
-      if (!name) { toast('Напишите имя'); $('#inName').focus(); return; }
+      if (!name) { toast(U('typeName')); $('#inName').focus(); return; }
       addProfile(name); go({ tab: 'prog', view: null }); return;
     }
     case 'next': nextStep(); return;
@@ -547,7 +571,7 @@ function onClick(e) {
     case 'share': shareProgress(); return;
     case 'paste': openSheet('paste'); setTimeout(() => { const t = $('#inCode'); if (t) t.focus(); }, 50); return;
     case 'close': closeSheet(); return;
-    case 'copy': copyText(UI.sheet.data.text).then((ok) => toast(ok ? 'Скопировано — вставьте в сообщение' : 'Выделите текст и скопируйте вручную')); return;
+    case 'copy': copyText(UI.sheet.data.text).then((ok) => toast(U(ok ? 'copied' : 'copyFail'))); return;
     case 'readcode': {
       const text = $('#inCode').value;
       try { UI.sheet.data = { text, prof: unpackCode(text) }; } catch (err) { UI.sheet.data = { text, err: err.message }; }
@@ -558,40 +582,40 @@ function onClick(e) {
       if (me()) backup('перед загрузкой кода');
       c.id = newProfile(c.name).id; c.imp = true;
       DB.profiles[c.id] = c; DB.cur = c.id; saveDb();
-      closeSheet(); go({ view: null, tab: 'prog' }); toast('Добавлен ученик ' + c.name); return;
+      closeSheet(); go({ view: null, tab: 'prog' }); toast(U('added', { name: c.name })); return;
     }
     case 'merge': {
       const c = UI.sheet.data.prof, dst = DB.profiles[b.dataset.id];
       backup('перед загрузкой кода');
       mergeProfile(dst, c); cloudPaste(dst, c); DB.cur = dst.id; saveDb();
       if (dst.cloud) cloudSync(dst);
-      closeSheet(); go({ view: null, tab: 'prog' }); toast('Прогресс объединён'); return;
+      closeSheet(); go({ view: null, tab: 'prog' }); toast(U('merged')); return;
     }
-    case 'switch': if (b.dataset.id !== DB.cur) { DB.cur = b.dataset.id; saveDb(); closeSheet(); go({ view: null, tab: 'prog' }); toast('Сейчас: ' + me().name); cloudSync(me()); } return;
+    case 'switch': if (b.dataset.id !== DB.cur) { DB.cur = b.dataset.id; saveDb(); closeSheet(); go({ view: null, tab: 'prog' }); toast(U('nowIs', { name: me().name })); cloudSync(me()); } return;
     case 'add': UI.sheet.data = { add: true }; refreshSheet(); setTimeout(() => $('#inNew') && $('#inNew').focus(), 30); return;
-    case 'addok': { const n = ($('#inNew').value || '').trim(); if (!n) return; addProfile(n); closeSheet(); go({ view: null, tab: 'prog' }); toast('Добавлен ученик ' + n); return; }
+    case 'addok': { const n = ($('#inNew').value || '').trim(); if (!n) return; addProfile(n); closeSheet(); go({ view: null, tab: 'prog' }); toast(U('added', { name: n })); return; }
     case 'rename': UI.sheet.data = { rename: true }; refreshSheet(); setTimeout(() => $('#inRen') && $('#inRen').focus(), 30); return;
     case 'renok': { const n = ($('#inRen').value || '').trim(); if (!n) return; p.name = n.slice(0, 40); saveDb(); UI.sheet.data = {}; refreshSheet(); show(); return; }
     case 'restore': {
       const bak = store.get('bak', [])[+b.dataset.i];
-      if (!bak || !confirm('Вернуть копию от ' + new Date(bak.at).toLocaleString('ru-RU') + '? Текущее состояние сохранится отдельной копией.' + (Object.values(DB.profiles).some((x) => x.cloud) ? ' То, что уже сохранено в облаке, добавится снова.' : ''))) return;
+      if (!bak || !confirm(sentences(U('confirmRestore', { d: dateText(bak.at) }), Object.values(DB.profiles).some((x) => x.cloud) && U('confirmRestoreCloud')))) return;
       backup('перед возвратом копии');
       const was = DB.profiles;
-      store.set('db', bak.db); loadDb(); cloudAfterRestore(was); saveDb(); cloudAll('force'); closeSheet(); go({ view: null, tab: 'prog' }); toast('Копия возвращена'); return;
+      store.set('db', bak.db); loadDb(); cloudAfterRestore(was); saveDb(); cloudAll('force'); closeSheet(); go({ view: null, tab: 'prog' }); toast(U('restored')); return;
     }
     case 'cloudin': UI.sheet.data = { cloud: true }; refreshSheet(); setTimeout(() => $('#inCloud') && $('#inCloud').focus(), 30); return;
     case 'cloudok': cloudConnect(); return;
     case 'cloudshow': UI.sheet.data = { showCode: true }; refreshSheet(); return;
-    case 'cloudnow': cloudSync(p, 'force').then(() => { if (p.cloud) toast(p.cloud.err ? cloudErr(p.cloud.err) : p.cloud.dirty ? 'Отправляю…' : 'Сохранено в облаке', p.cloud.err ? 5000 : 2600); }); return;
+    case 'cloudnow': cloudSync(p, 'force').then(() => { if (p.cloud) toast(p.cloud.err ? cloudErr(p.cloud.err) : U(p.cloud.dirty ? 'sending' : 'savedCloud'), p.cloud.err ? 5000 : 2600); }); return;
     case 'cloudoff':
-      if (!confirm('Отключить облако для «' + p.name + '»? Прогресс останется и на устройстве, и в облаке. Подключиться снова можно тем же кодом.')) return;
+      if (!confirm(U('confirmOff', { name: p.name }))) return;
       cloudDrop(p); saveDb(); refreshSheet(); return;
     case 'upd': updManual(); return;
   }
 }
 function onKey(e) {
   if (UI.sheet) {
-    if (e.key === 'Escape') closeSheet();
+    if (e.key === 'Escape') { if (!setupFull(UI.sheet)) closeSheet(); }
     else if (e.key === 'Enter' && e.target.id === 'inCloud') { e.preventDefault(); cloudConnect(); }
     return;
   }
