@@ -2,8 +2,8 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="app-build" content="2026-12-24·32140f9d">
-<meta name="app-version" content="7">
+<meta name="app-build" content="2026-12-24·095ac0b6">
+<meta name="app-version" content="8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#F5F3EE" media="(prefers-color-scheme: light)">
@@ -1412,7 +1412,7 @@ const TOPICS = [
   { id: 8, lv: 2, t: 'Многочлен: сложные случаи', d: 'Две переменные, дроби, минус впереди', vs: [VT(['s'], (o) => genExpand('s', 2, o)), VT(['d'], (o) => genExpand('d', 2, o)), VT(['q'], (o) => genExpand('q', 2, o))] },
   { id: 9, lv: 2, t: 'Разложение: сложные случаи', d: 'Квадрат двучлена и разность квадратов', vs: [VT(['s'], (o) => genFold('s', 2, o)), VT(['d'], (o) => genFold('d', 2, o)), VT(['q'], (o) => genFold('q', 2, o))] },
   { id: 10, lv: 2, t: 'Пропущенный одночлен', d: 'Дополнить до квадрата двучлена', vs: [VT(['s'], (o) => genMissing(2, o, 's')), VT(['d'], (o) => genMissing(2, o, 'd'))] },
-  { id: 11, lv: 2, t: 'Устный счёт', d: 'Большие числа — по формулам', vs: [VT(['s'], () => genCalc(2, 's')), VT(['d'], () => genCalc(2, 'd')), VT(['q'], () => genCalc(2, 'q'))] },
+  { id: 11, lv: 2, t: 'Устный счёт · ОГЭ', d: 'Большие числа — по формулам', vs: [VT(['s'], () => genCalc(2, 's')), VT(['d'], () => genCalc(2, 'd')), VT(['q'], () => genCalc(2, 'q'))] },
   { id: 12, lv: 2, t: 'Выражения с корнями', d: 'Значение выражения с корнями', vs: [VT(['s'], () => genRoots(2, 's'), 'roots'), VT(['d'], () => genRoots(2, 'd'), 'roots'), VT(['q'], () => genRoots(2, 'q'), 'roots')] },
   { id: 13, lv: 2, t: 'Значение выражения', d: 'Сначала упростить, потом подставить', vs: [VT(['s'], (o) => genValue('s', o)), VT(['d'], (o) => genValue('d', o)), VT(['q'], (o) => genValue('q', o)), VT(['s', 'd'], (o) => genValue('sd', o))] },
   { id: 14, lv: 2, t: 'Найди ошибку', d: 'В каком равенстве ошибка', vs: [VT(['*'], (o) => genStmt(2, o, false))] },
@@ -2146,7 +2146,8 @@ function viewTrain() {
   if (mix) {
     const run = p.run;
     const i = Math.min(run.i + (UI.answered ? 0 : 1), run.n);
-    h += '<div class="tmeta mixm"><span>Задание ' + i + ' из ' + run.n + '</span><span>' + esc(levelName(topic.lv)) + ' · ' + esc(topic.t) + '</span></div><div class="bar"><i style="width:' + pct(run.i, run.n) + '%"></i></div>';
+    // «ОГЭ» уже есть в названии уровня — у темы 11 здесь его не повторяем
+    h += '<div class="tmeta mixm"><span>Задание ' + i + ' из ' + run.n + '</span><span>' + esc(levelName(topic.lv)) + ' · ' + esc(topic.t.replace(/ · ОГЭ$/, '')) + '</span></div><div class="bar"><i style="width:' + pct(run.i, run.n) + '%"></i></div>';
   } else {
     const r = p.topics[t.topic] || { st: 0, m: 0 };
     h += '<div class="tmeta"><span>' + esc(levelName(topic.lv)) + '</span>' + (r.m ? '<span class="pill g">освоено · подряд ' + r.st + '</span>' : dots(Math.min(r.st, MASTER_N), true)) + '</div>';
