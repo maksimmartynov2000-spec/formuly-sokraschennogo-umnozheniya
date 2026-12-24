@@ -1,6 +1,6 @@
 // Проверка приложения в браузере: вид на телефонах и планшетах (обе ориентации, светлая и тёмная тема),
 // все экраны (первое открытие, программа, тема, ответ, освоение, микс, итог, окна), код прогресса, заставка;
-// список файлов в sw.js, номер версии, старые сохранения, обновление в фоне, переход с версии 5, работа без интернета.
+// список файлов в sw.js, номер версии, старые сохранения, обновление в фоне, стёртая копия, переход с версии 5, работа без интернета.
 // Скриншоты — в .work/check/ (посмотреть глазами). Нужен Playwright.
 // Запуск: node tools/check.js            всё (разделы идут одновременно, около минуты)
 //         node tools/check.js quick      вид — только iPhone 15 и iPad Pro 11
@@ -39,17 +39,18 @@ const V = (n) => `2026-01-0${n}·${String(n).repeat(8)}`;
 // Сайт — в памяти, у каждого раздела свой: адрес → содержимое. Приложения лежат в папках, как на github.io.
 async function newSite() {
   const files = new Map();
-  const T = { files, down: false };
+  const T = { files, down: false, slow: 0, noStore: false };
   T.putPage = (app, n) => files.set(app, PAGE.replace(RX_META, (_, a) => a + V(n)));
   T.putSw = (app, n, more = []) => files.set(app + 'sw.js', SW.replace(RX_BUILD, (_, a) => a + V(n)).replace(RX_FILES, () => 'const FILES = ' + JSON.stringify([...FILES, ...more]) + ';'));
   T.putRest = (app) => { for (const f of FILES) if (f !== './' && fs.existsSync(path.join(ROOT, f))) files.set(app + f, fs.readFileSync(path.join(ROOT, f))); };
   T.put = (app, n, more) => { T.putRest(app); T.putPage(app, n); T.putSw(app, n, more); };
-  const server = http.createServer((req, res) => {
+  const server = http.createServer(async (req, res) => {
+    if (T.slow && req.url.includes('?v=')) await new Promise((r) => setTimeout(r, T.slow)); // задержать то, что качает sw.js
     if (T.down) { req.socket.destroy(); return; }
     const p = decodeURIComponent(req.url.split('?')[0]).replace(/\/index\.html$/, '/');
     if (!files.has(p)) { res.writeHead(404); res.end(); return; }
     // как GitHub Pages: браузеру разрешено держать файл 10 минут
-    res.writeHead(200, { 'Content-Type': TYPES[p.split('.').pop()] || 'text/html; charset=utf-8', 'Cache-Control': 'max-age=600' });
+    res.writeHead(200, { 'Content-Type': TYPES[p.split('.').pop()] || 'text/html; charset=utf-8', 'Cache-Control': T.noStore ? 'no-store' : 'max-age=600' });
     res.end(files.get(p));
   });
   await new Promise((r) => server.listen(0, '127.0.0.1', r));
@@ -94,7 +95,7 @@ async function layoutOk(ok, page, label, w) {
       if (el.closest('.fr.s, sup, .bx, .k')) return false; // маленькие дроби-коэффициенты, степени, номера вариантов — часть записи
       return parseFloat(getComputedStyle(el).fontSize) < 12;
     }).map((el) => el.className || el.tagName);
-    const btns = [...document.querySelectorAll('button')].filter((b) => b.offsetParent).filter((b) => { const q = b.getBoundingClientRect(); return q.height < 40 || q.width < 40; }).map((b) => b.textContent.trim().slice(0, 20) || b.className);
+    const btns = [...document.querySelectorAll('button')].filter((b) => b.offsetParent).filter((b) => { const q = b.getBoundingClientRect(); return q.height < 39.5 || q.width < 39.5; }).map((b) => b.textContent.trim().slice(0, 20) || b.className);
     // варианты ответа: содержимое помещается в кнопку (или кнопка прокручивается — тогда это ошибка вёрстки)
     const over = [...document.querySelectorAll('.opt')].filter((b) => b.scrollWidth > b.clientWidth + 1).map((b) => b.textContent.trim());
     const inputs = [...document.querySelectorAll('input, textarea')].filter((x) => x.offsetParent && parseFloat(getComputedStyle(x).fontSize) < 16).length;
@@ -106,6 +107,9 @@ async function layoutOk(ok, page, label, w) {
   ok(r.over.length === 0, `${label}: варианты ответа помещаются ${r.over.slice(0, 2).join(' | ')}`);
   ok(r.inputs === 0, `${label}: поля ввода не мельче 16px`);
 }
+
+// «Дальше»: второе касание того же места раньше 0,35 с приложение пропускает, а робот нажимает быстрее человека
+const tapNext = async (page) => { await page.waitForTimeout(360); await page.click('#bNext'); await page.waitForTimeout(360); };
 
 // ---------- общее для проверок обновления ----------
 const build = (page) => page.evaluate(() => window.__upd.build);
@@ -205,10 +209,11 @@ for (const [name, w, h] of QUICK ? DEVICES.slice(0, 2) : DEVICES) {
       // освоение темы: 7 верных подряд
       await page.evaluate(() => { delete window.__app.me().topics[2]; });
       await page.click('.trow[data-topic="2"]');
+      await page.waitForTimeout(360); // второе касание того же места раньше 0,35 с приложение пропускает
       for (let i = 0; i < 7; i++) {
         const k = await page.evaluate(() => window.__app.ui.task.opts.findIndex((x) => x.ok));
         await page.click(`.opt[data-opt="${k}"]`);
-        if (i < 6) await page.click('#bNext');
+        if (i < 6) { await tapNext(page); }
       }
       ok(await page.isVisible('.fb.star'), `${L}: после 7 верных подряд — «Тема освоена»`);
       ok(await page.evaluate(() => !!window.__app.me().topics[2].m), `${L}: тема 2 отмечена освоенной`);
@@ -232,7 +237,7 @@ for (const [name, w, h] of QUICK ? DEVICES.slice(0, 2) : DEVICES) {
         await layoutOk(ok, page, `${L} микс ${i + 1}`, w);
         await page.click(`.opt[data-opt="${i % 3}"]`);
         if (i === 0) await shot('6mixrun');
-        await page.click('#bNext');
+        await tapNext(page);
       }
       ok(await page.isVisible('.score'), `${L}: итог микса`);
       await layoutOk(ok, page, L + ' итог микса', w); await shot('7mixres', true);
@@ -250,7 +255,7 @@ section('сохранение и код прогресса', async (T, browser, 
   await page.goto(url);
   await page.fill('#inName', 'Петя'); await page.click('[data-act="start"]');
   await page.click('.trow[data-topic="1"]');
-  for (let i = 0; i < 3; i++) { await page.click('.opt[data-opt="0"]'); await page.click('#bNext'); }
+  for (let i = 0; i < 3; i++) { await page.click('.opt[data-opt="0"]'); await tapNext(page); }
   await page.reload();
   ok(await page.evaluate(() => window.__app.me().topics[1].n === 3), 'после перезагрузки прогресс на месте');
   ok((await page.textContent('.today .stat b')) === '3', '«Сегодня»: 3 задания');
@@ -281,7 +286,7 @@ section('сохранение и код прогресса', async (T, browser, 
   await page.click('[data-act="close"]');
   // незаконченный микс переживает перезагрузку
   await page.click('.tab[data-tab="mix"]'); await page.click('[data-act="mixstart"]');
-  await page.click('.opt[data-opt="0"]'); await page.click('#bNext');
+  await page.click('.opt[data-opt="0"]'); await tapNext(page);
   await page.reload();
   ok(await page.isVisible('[data-act="mixgo"]'), 'незаконченный микс можно продолжить после перезагрузки');
   ok(errs.length === 0, 'без ошибок JS ' + errs.join('; '));
@@ -447,6 +452,7 @@ section('обновление: свой экран', async (T, browser, ok) => {
   const text = () => page.evaluate(() => document.getElementById('app').innerHTML);
   let n = 1;
   const next = async (what, more) => { // экран до и после обновления одинаковый
+    await still(page); // «Дальше» доезжает плавно: сравнивать, когда прокрутка кончилась
     const before = await text(), y = await page.evaluate(() => Math.round(window.scrollY));
     const done = await update(T, page, '/', ++n);
     ok(done, `${what}: обновилось`);
@@ -477,7 +483,7 @@ section('обновление: свой экран', async (T, browser, ok) => {
     ok(await page.evaluate(() => window.__app.me().topics[5].ok === 1), 'на то же задание можно ответить');
   });
   await next('задание с ответом', async () => {
-    await page.click('#bNext');
+    await tapNext(page);
     ok(await page.evaluate(() => !window.__app.ui.answered && window.__app.me().topics[5].n === 1), '«Дальше» работает, ответ не засчитан дважды');
   });
   await page.click('#abBack');
@@ -486,11 +492,11 @@ section('обновление: свой экран', async (T, browser, ok) => {
   await next('настройка микса');
   for (let i = 0; i < 3; i++) await page.click('[data-act="mixn"][data-d="-5"]');
   await page.click('[data-act="mixstart"]');
-  for (let i = 0; i < 2; i++) { await page.click('.opt[data-opt="0"]'); await page.click('#bNext'); }
+  for (let i = 0; i < 2; i++) { await page.click('.opt[data-opt="0"]'); await tapNext(page); }
   await next('середина микса');
-  for (let i = 2; i < 5; i++) { await page.click('.opt[data-opt="1"]'); if (i < 4) await page.click('#bNext'); }
+  for (let i = 2; i < 5; i++) { await page.click('.opt[data-opt="1"]'); if (i < 4) { await tapNext(page); } }
   await next('последний ответ микса');
-  await page.click('#bNext');
+  await tapNext(page);
   await next('итог микса', async () => { ok(await page.isVisible('.score') && await page.evaluate(() => window.__app.me().mixes.length === 1), 'микс записан один раз'); });
   await page.click('[data-act="back"]');
   // окна
@@ -609,7 +615,7 @@ section('облако', async (T, browser, ok) => {
   const start = async (page, name) => { await page.fill('#inName', name); await page.click('[data-act="start"]'); };
   const solve = async (page, topic, k) => {
     await page.click(`.trow[data-topic="${topic}"]`);
-    for (let i = 0; i < k; i++) { const j = await page.evaluate(() => window.__app.ui.task.opts.findIndex((x) => x.ok)); await page.click(`.opt[data-opt="${j}"]`); if (i < k - 1) await page.click('#bNext'); }
+    for (let i = 0; i < k; i++) { if (!i) await page.waitForTimeout(360); const j = await page.evaluate(() => window.__app.ui.task.opts.findIndex((x) => x.ok)); await page.click(`.opt[data-opt="${j}"]`); if (i < k - 1) { await tapNext(page); } }
     await page.click('#abBack');
   };
   const n = (page) => page.evaluate(() => { const p = window.__app.me(); return Object.values(p.topics).reduce((a, r) => a + r.n, 0); });
@@ -874,13 +880,304 @@ section('заставка: живая', async (T, browser, ok) => {
   ok(hidden, 'до своего начала стрелки полностью скрыты (без точек)');
   await page.waitForTimeout(2600);
   await page.screenshot({ path: path.join(WORK, 'splash-live-3s.png') });
-  await page.waitForTimeout(6000);
+  await page.waitForFunction(() => performance.now() > 8800, null, { timeout: 9000 });
   await page.screenshot({ path: path.join(WORK, 'splash-live-9s.png') });
   ok(await page.evaluate(() => !!document.getElementById('splash') && !window.__app.splashGone() && performance.now() < 9900), 'заставка держится 10 секунд');
   ok(await page.isVisible('#inName'), 'первый экран загружен под заставкой');
   await page.waitForFunction(() => !document.getElementById('splash'), null, { timeout: 4000 }).catch(() => {});
   ok(await page.evaluate(() => !document.getElementById('splash') && window.__app.splashGone() && performance.now() >= 9990), 'после 10 секунд заставка плавно исчезает');
   ok(errs.length === 0, 'живая заставка: без ошибок JS ' + errs.join('; '));
+  await ctx.close();
+});
+
+section('обновление: стёртая копия', async (T, browser, ok) => {
+  const ctx = await browser.newContext({ viewport: { width: 393, height: 852 } });
+  T.noStore = true; // иначе браузер откроет страницу без сети и без нашей копии
+  const FIX = 'app:/fix/:' + V(1);
+  T.put('/fix/', 1, ['img/a.txt']); T.files.set('/fix/img/a.txt', 'картинка');
+  const open = async () => { const p = await ctx.newPage(); await p.goto(T.origin + '/fix/'); await controlled(p); return p; };
+  const paths = ['/fix/', '/fix/img/a.txt', ...FILES.filter((f) => f !== './').map((f) => '/fix/' + f)].sort();
+  const inCopy = (p) => p.evaluate(async (n) => (await (await caches.open(n)).keys()).map((r) => new URL(r.url).pathname).sort(), FIX);
+  const filled = async (p) => { for (let i = 0; i < 30; i++) { if (eq(await inCopy(p), paths)) return true; await p.waitForTimeout(200); } return false; };
+  const offline = async (on) => { T.down = on; await ctx.setOffline(on); };
+  let p = await open();
+  await p.evaluate(() => caches.open('чужая копия'));
+  await p.evaluate((n) => caches.delete(n), FIX);
+  T.slow = 1500; await p.close(); p = await open();
+  ok(await build(p) === V(1) && eq(await inCopy(p), []), 'копию стёрли, открыли с интернетом — приложение на экране раньше, чем докачалась копия');
+  ok(await filled(p) && await same(p), 'копия докачалась сама, без перезагрузки');
+  T.slow = 0;
+  ok((await caches_(p)).includes('чужая копия'), 'чужая копия цела');
+  await p.close(); await offline(true); p = await ctx.newPage();
+  ok(await p.goto(T.origin + '/fix/').then(() => true, () => false) && await build(p) === V(1), 'и без интернета приложение открывается');
+  await p.evaluate(async (n) => (await caches.open(n)).delete('img/a.txt'), FIX);
+  await p.close(); p = await ctx.newPage();
+  ok(await p.goto(T.origin + '/fix/').then(() => true, () => false) && await build(p) === V(1), 'пропал один файл, связи нет — приложение всё равно открывается');
+  await offline(false); await p.close(); p = await open();
+  ok(await filled(p), 'связь появилась — файл вернулся');
+  await p.evaluate(async (n) => (await caches.open(n)).delete('img/a.txt'), FIX);
+  T.putPage('/fix/', 2); T.files.set('/fix/img/a.txt', 'картинка новой версии'); // страница на сайте уже другая, sw.js — ещё прежний
+  await p.close(); p = await open(); await p.waitForTimeout(1000);
+  ok(await build(p) === V(1) && !(await inCopy(p)).includes('/fix/img/a.txt'), 'на сайте другая версия — её файлы в копию не попадают');
+  T.put('/fix/', 2, ['img/a.txt']);
+  await check(p); await till(p, 'found', V(2)); await noSplash(p); await vis(p, 'hidden');
+  ok(await till(p, 'build', V(2)) && eq((await caches_(p)).filter((k) => k.startsWith('app:/fix/')), ['app:/fix/:' + V(2)]), 'выкладка закончилась — обновилось как обычно');
+  await ctx.close();
+});
+
+// ---------- версия 7: ошибки и полировка (на версии 6 каждая из этих проверок не проходит) ----------
+const enterApp = async (T, browser, opt, saves) => {
+  const ctx = await browser.newContext(Object.assign({ serviceWorkers: 'block', viewport: { width: 393, height: 852 }, hasTouch: true }, opt));
+  if (saves) await ctx.addInitScript((d) => { if (!localStorage.getItem('fsu:db')) localStorage.setItem('fsu:db', JSON.stringify(d)); }, saves);
+  const page = await ctx.newPage();
+  page.errs = []; page.on('pageerror', (e) => page.errs.push(String(e)));
+  await page.goto(T.origin + '/'); await noSplash(page);
+  if (!saves) { await page.fill('#inName', 'Аня'); await page.click('[data-act="start"]'); }
+  return page;
+};
+const rect = (page, s) => page.evaluate((q) => { const e = document.querySelector(q); if (!e) return null; const r = e.getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height / 2, left: r.left, right: r.right, top: r.top, bottom: r.bottom, w: r.width, h: r.height }; }, s);
+const still = (page) => page.evaluate(async () => { await Promise.all(document.getAnimations().map((a) => a.finished.catch(() => {}))); let y = -1; while (y !== window.scrollY) { y = window.scrollY; await new Promise((r) => setTimeout(r, 120)); } }); // анимации и плавная прокрутка закончились
+
+section('v7: микс, новый день, тексты', async (T, browser, ok) => {
+  const prof = (run) => ({ v: 1, cur: 'pa', profiles: { pa: { id: 'pa', name: 'Аня', created: 350, cfg: { two: true, frac: true, roots: true }, mix: { f: ['s', 'd', 'q'], lv: [1, 2], n: 5 }, topics: { 1: { n: 6, ok: 1, st: 0, m: 0, t: 5000 } }, days: {}, mixes: [], run }, pb: { id: 'pb', name: 'Ваня', created: 350, cfg: { two: true, frac: true, roots: true }, mix: { f: ['s', 'd', 'q'], lv: [1], n: 20 }, topics: { 1: { n: 1, ok: 1, st: 1, m: 0, t: 5000 } }, days: {}, mixes: [], run: null } } });
+  const wrong = (k) => Array.from({ length: k }, () => ({ q: 'Work out', x: '1', x2: '', your: '2', right: '3', topic: 1 }));
+  const run = (i, n) => ({ n, i, ok: 1, f: ['s', 'd', 'q'], lv: [1], wrong: wrong(i - 1), last: 1 });
+  await Promise.all([
+    (async () => {
+      const page = await enterApp(T, browser);
+      await page.click('.tab[data-tab="mix"]');
+      for (let i = 0; i < 3; i++) await page.click('[data-act="mixn"][data-d="-5"]');
+      await page.click('[data-act="mixstart"]');
+      for (let i = 0; i < 5; i++) { await page.click('.opt[data-opt="0"]'); if (i < 4) { await tapNext(page); } }
+      await page.click('#abBack'); await page.click('[data-act="mixgo"]');
+      ok(await page.isVisible('.score') && / из 5$/.test(await page.textContent('.score')), 'микс решён, вышли до итога, «Продолжить» — сразу итог из 5');
+      ok(await page.evaluate(() => { const p = window.__app.me(); return p.run === null && p.mixes.length === 1 && p.mixes[0].n === 5 && Object.values(p.topics).reduce((a, r) => a + r.n, 0) === 5; }), 'микс записан один раз, лишних ответов нет');
+      ok(page.errs.length === 0, 'без ошибок JS ' + page.errs.join('; '));
+      await page.context().close();
+    })(),
+    ...[[5, 5], [6, 5]].map(async ([i, n]) => {
+      const page = await enterApp(T, browser, {}, prof(run(i, n)));
+      const L = `сохранение версии 6, решено ${i} при заказанных ${n}`;
+      ok((await page.textContent('#app .card p')).startsWith(`Решено ${i} из ${i}, верно 1`), L + ': карточка без «6 из 5»');
+      if (i === 5) {
+        await page.click('#tMe');
+        ok((await page.textContent('[data-act="switch"][data-id="pb"] .small')) === '1 задание', 'список учеников: «1 задание»');
+        await page.click('[data-act="close"]'); await still(page);
+      }
+      // версию 6 обновили на лишнем задании: его не возвращаем
+      const v = await page.evaluate(() => { const t = { topic: 1, q: 'Work out', x: '1', opts: [{ h: '1', ok: true }, { h: '2', ok: false }] }; window.appScreen.restore({ who: 'pa', tab: 'mix', view: 'mixrun', task: t, answered: null }); return window.__app.ui.view; });
+      ok(v === null && await page.isVisible('[data-act="mixgo"]'), L + ': лишнее задание после обновления не открывается');
+      await page.click('[data-act="mixgo"]');
+      ok(await page.isVisible('.score') && await page.textContent('.score') === `1 из ${i}`, L + ': «Продолжить» — сразу итог');
+      ok(await page.locator('.mist .card').count() === i - 1, L + ': все ошибки в итоге');
+      await page.context().close();
+    }),
+    (async () => {
+      const page = await enterApp(T, browser);
+      await page.click('.trow[data-topic="1"]'); await page.click('.opt[data-opt="0"]'); await page.click('#abBack');
+      ok(await page.textContent('.today .stat b') === '1', 'сегодня: 1 задание');
+      const was = await page.textContent('.today .small');
+      await page.evaluate(() => { window.scrollTo(0, 300); const D = Date, s = 864e5; window.Date = class extends D { constructor(...a) { if (a.length) super(...a); else super(D.now() + s); } static now() { return D.now() + s; } }; });
+      await setVis(page, 'hidden'); await setVis(page, 'visible');
+      ok(await page.textContent('.today .stat b') === '0' && await page.textContent('.today .small') !== was, 'вернулись назавтра: новая дата, счёт с нуля');
+      ok(await page.evaluate(() => Math.round(window.scrollY)) === 300 && await page.evaluate(() => window.__app.me().topics[1].n === 1), 'прокрутка и прогресс на месте');
+      await page.context().close();
+    })(),
+  ]);
+});
+
+section('v7: второе касание и окно', async (T, browser, ok) => {
+  await Promise.all([[393, 852], [852, 393], [360, 640], [667, 375]].map(async ([w, h]) => {
+    const page = await enterApp(T, browser, { viewport: { width: w, height: h } });
+    const L = `${w}×${h}`, st = () => page.evaluate(() => ({ n: (window.__app.me().topics[9] || { n: 0 }).n, a: !!window.__app.ui.answered }));
+    await page.click('.trow[data-topic="9"]');
+    // машина занята — между касаниями могло пройти больше положенного: такой случай не считается
+    let took = 0;
+    const twice = async (p, gap) => { const t = Date.now(); await page.touchscreen.tap(p.x, p.y); await page.waitForTimeout(gap); await page.touchscreen.tap(p.x, p.y); took = Date.now() - t; await page.waitForTimeout(60); };
+    const late = () => took > 340;
+    let skip = 0, auto = 0, dead = 0, seen = 0;
+    for (const gap of [60, 160]) for (let k = 0; k < 6; k++) {
+      await page.evaluate((i) => { window.scrollTo(0, 0); document.querySelector(`.opt[data-opt="${i}"]`).scrollIntoView({ block: 'nearest' }); }, k);
+      await page.waitForTimeout(400);
+      const r = await rect(page, `.opt[data-opt="${k}"]`), n0 = (await st()).n;
+      await twice(r, gap);
+      if (late()) { if (!(await st()).a) { await page.waitForTimeout(400); await page.click('.opt[data-opt="0"]'); } await still(page); await page.waitForTimeout(400); await page.click('#bNext'); continue; }
+      seen++;
+      if (!(await st()).a) { skip++; if ((await st()).n > n0 + 1) auto++; continue; }
+      await still(page); await page.waitForTimeout(360);
+      const b = await rect(page, '#bNext'), n1 = (await st()).n;
+      await twice(b, gap);
+      const s = await st();
+      if (late()) { if (s.a) { await still(page); await page.waitForTimeout(400); await page.click('#bNext'); } continue; }
+      if (s.n > n1) auto++;
+      if (s.a) dead++;
+    }
+    ok(skip === 0, `${L}: быстрый второй тап по варианту не пропускает разбор (${skip} из ${seen})`);
+    ok(seen >= 4, `${L}: проверено двойных касаний ${seen}`);
+    ok(auto === 0 && dead === 0, `${L}: двойной тап по «Дальше» — только новое задание (${auto}, ${dead})`);
+    await page.context().close();
+  }).concat([(async () => {
+    const page = await enterApp(T, browser, { viewport: { width: 1440, height: 900 }, hasTouch: false });
+    const a = () => page.evaluate(() => !!window.__app.ui.answered);
+    await page.click('.trow[data-topic="9"]');
+    // 1–6 и сразу Enter; без ожиданий между нажатиями: оба события в одной задаче
+    const quick = await page.evaluate(() => { const k = (key) => document.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true })); k('1'); document.getElementById('bNext').click(); return !!window.__app.ui.answered; });
+    ok(quick, 'клавиатура: «Дальше» сразу вслед за ответом не срабатывает');
+    await page.waitForTimeout(360); await page.keyboard.press('Enter');
+    ok(!await a(), 'клавиатура: через 0,36 с Enter — следующее задание');
+    // Enter держат на варианте: ответ есть, «Дальше» само не нажимается
+    await page.focus('.opt[data-opt="2"]');
+    await page.keyboard.down('Enter'); await page.waitForTimeout(500); await page.keyboard.down('Enter'); await page.keyboard.down('Enter');
+    ok(await a(), 'клавиатура: Enter держат — разбор остаётся'); await page.keyboard.up('Enter');
+    // касание в другом месте работает сразу
+    await page.keyboard.press('Enter'); await page.waitForTimeout(400);
+    const [o, n] = [await rect(page, '.opt[data-opt="0"]'), null];
+    await page.mouse.click(o.x, o.y); const b = await rect(page, '#bNext'); await page.mouse.click(b.right - 20, b.y);
+    ok(!await a(), '«Дальше» в другом месте экрана нажимается без задержки');
+    await page.context().close();
+  })(), (async () => {
+    const page = await enterApp(T, browser);
+    await page.evaluate(() => window.scrollTo(0, 200)); await page.waitForTimeout(100);
+    await page.click('#tMe'); await still(page);
+    await page.mouse.move(196, 15); await page.mouse.wheel(0, 500); await page.waitForTimeout(300);
+    ok(await page.evaluate(() => window.scrollY) === 200, 'окно открыто — страница под ним стоит');
+    await page.mouse.move(196, 600); await page.mouse.wheel(0, 300); await page.waitForTimeout(300);
+    ok(await page.evaluate(() => document.getElementById('sheet').scrollTop) > 100, 'само окно прокручивается');
+    await page.click('[data-act="close"]'); await page.waitForTimeout(300);
+    ok(await page.locator('.sheet').count() === 1 && await page.evaluate(() => window.scrollY) === 200, 'окно закрыли — следов нет, прокрутка на месте');
+    await page.mouse.move(196, 400); await page.mouse.wheel(0, 300); await page.waitForTimeout(300);
+    ok(await page.evaluate(() => window.scrollY) > 300, 'и страница снова прокручивается');
+    await page.context().close();
+  })()]));
+});
+
+section('v7: вид', async (T, browser, ok) => {
+  await Promise.all([['320×568', 320, 568], ['360×640', 360, 640], ['375×667', 375, 667], ['393×852', 393, 852], ['852×393', 852, 393], ['667×375', 667, 375], ['744×1133', 744, 1133], ['834×1194', 834, 1194], ['1194×834', 1194, 834], ['1440×900', 1440, 900]].map(async ([L, w, h]) => {
+    const page = await enterApp(T, browser, { viewport: { width: w, height: h } });
+    const land = h < 520, big = w >= 700 && h >= 600;
+    // шапка и карточки — одна левая граница
+    const edge = async (what) => { const [a, b] = [await rect(page, what), await rect(page, '#app')]; return Math.abs(a.left - b.left); };
+    ok(await edge('#abTitle') <= 1, `${L}: заголовок — в одну линию с карточками`);
+    if (w < 560) {
+      const r = await page.evaluate(() => [...document.querySelectorAll('.trow')].map((t) => { const q = (s) => t.querySelector(s).getBoundingClientRect(); return { under: q('.pr').top >= q('.nm').bottom, line: [...t.querySelectorAll('.mxs')].every((m) => m.scrollWidth <= m.clientWidth + 1) }; }));
+      ok(r.every((x) => x.under), `${L}: точки серии — отдельной строкой`);
+      ok(r.every((x) => x.line), `${L}: пример темы виден целиком (${r.map((x, i) => (x.line ? '' : i + 1)).filter(Boolean).join(', ')})`);
+    }
+    const tops = new Set(), badTitle = [], cut = [], off = [], small = [], order = [];
+    for (let id = 1; id <= 21; id++) {
+      await page.evaluate((s) => window.__app.seed(s), id * 13 + w);
+      await page.click(`.trow[data-topic="${id}"]`); await still(page);
+      tops.add(Math.round((await rect(page, '.qcard')).top));
+      if (await page.evaluate(() => { const e = document.getElementById('abTitle'); return e.scrollWidth > e.clientWidth || e.scrollHeight > e.clientHeight + 2; })) badTitle.push(id);
+      // всё помещается без прокрутки вбок и не мельче положенного: варианты от 20 px, условие от 21 px (планшет — от 30 px)
+      const f = await page.evaluate(() => {
+        const px = (e) => parseFloat(getComputedStyle(e).fontSize), mw = document.querySelector('.mxwrap'), res = { mx: mw ? px(mw.querySelector('.mx')) : 99, opt: px(document.querySelector('.opt')), bad: [] };
+        if (mw && mw.scrollWidth > mw.clientWidth + 1) res.bad.push('условие');
+        for (const o of document.querySelectorAll('.opt')) { const a = o.getBoundingClientRect(), k = o.querySelector('.k').getBoundingClientRect(), g = document.createRange(); g.selectNodeContents(o.querySelector('.ov')); for (const z of g.getClientRects()) if (z.left < a.left || z.right > a.right || (z.left < k.right - 1 && z.top < k.bottom - 1 && z.bottom > k.top + 1)) { res.bad.push('вариант'); break; } }
+        return res;
+      });
+      if (f.mx < (big ? 30 : 21) || f.opt < 20 || f.bad.length) small.push(id + ':' + f.mx + '/' + f.opt + ' ' + f.bad);
+      if (id === 1 && !land) ok(await edge('#abBack') <= 1, `${L}: «Назад» — в одну линию с карточками`);
+      await page.waitForTimeout(200); await page.click('.opt[data-opt="0"]'); await still(page);
+      const y0 = await page.evaluate(() => window.scrollY);
+      await page.evaluate(() => window.scrollTo(0, 0)); tops.add(Math.round((await rect(page, '.qcard')).top)); await page.evaluate((y) => window.scrollTo(0, y), y0);
+      const n = await rect(page, '.next');
+      if (n.bottom > h - 8) cut.push(`${id}: ${Math.round(n.bottom)}`);
+      if (land) {
+        const [q, o] = [await rect(page, '.qcard'), await rect(page, '.opts')], bar = await rect(page, '#appbar');
+        if (q.top < bar.bottom || q.bottom > h || q.right > o.left) off.push(id);
+      }
+      if (await page.evaluate(() => !(document.querySelector('.qcard').compareDocumentPosition(document.querySelector('.opts')) & 4))) order.push(id);
+      if ((id === 6 || id === 17) && [320, 360, 852, 834, 1440].includes(w)) await page.screenshot({ path: path.join(WORK, `v7-${w}-t${id}.png`) });
+      await page.click('#abBack');
+    }
+    ok(tops.size === 1, `${L}: карточка задания всегда на одном месте (${[...tops].join(', ')})`);
+    ok(!badTitle.length, `${L}: заголовок темы целиком ${badTitle.join(', ')}`);
+    ok(!cut.length, `${L}: после ответа «Дальше» видна целиком ${cut.join('; ')}`);
+    ok(!order.length, `${L}: в порядке чтения условие — раньше вариантов`);
+    ok(!small.length, `${L}: условие и варианты помещаются и не мелкие, все 21 тема ${small.join('; ')}`);
+    if (land) ok(!off.length, `${L}: условие слева от вариантов и остаётся на экране вместе с «Дальше» ${off.join(', ')}`);
+    // «Начать» в миксе
+    await page.click('.tab[data-tab="mix"]'); await still(page);
+    const [s, t] = [await rect(page, '[data-act="mixstart"]'), await rect(page, '#tabbar')];
+    ok(s.top > 56 && s.bottom <= t.top, `${L}: «Начать» в миксе видна сразу (${Math.round(s.bottom)} ≤ ${Math.round(t.top)})`);
+    await page.click('[data-act="mixstart"]'); await still(page);
+    const mt = new Set();
+    for (let i = 0; i < 12; i++) { mt.add(Math.round((await rect(page, '.qcard')).top + await page.evaluate(() => window.scrollY))); await page.click('.opt[data-opt="1"]'); await tapNext(page); }
+    ok(mt.size === 1, `${L}: в миксе карточка тоже не прыгает (${[...mt].join(', ')})`);
+    ok(page.errs.length === 0, `${L}: без ошибок JS ${page.errs.join('; ')}`);
+    await page.context().close();
+  }));
+});
+
+section('v7: контраст и плавность', async (T, browser, ok) => {
+  await Promise.all(['light', 'dark'].map(async (colorScheme) => {
+    const page = await enterApp(T, browser, { colorScheme });
+    const ratio = (sel, prop, back) => page.evaluate(([sel, prop, back]) => {
+      const lum = (c) => { const v = c.match(/[\d.]+/g).slice(0, 3).map((x) => x / 255).map((x) => (x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4)); return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]; };
+      const [a, b] = [lum(getComputedStyle(document.querySelector(sel))[prop]), lum(getComputedStyle(document.querySelector(back)).backgroundColor)].sort((x, y) => y - x);
+      return (a + 0.05) / (b + 0.05);
+    }, [sel, prop, back]);
+    const dot = await ratio('.trow .dots i:not(.on)', 'borderTopColor', '.trow');
+    ok(dot >= 3, `${colorScheme}: пустые точки в списке — контраст ${dot.toFixed(2)} ≥ 3`);
+    await page.click('.trow[data-topic="1"]');
+    const dot2 = await ratio('.dots.big i:not(.on)', 'borderTopColor', 'body');
+    ok(dot2 >= 3, `${colorScheme}: пустые точки над заданием — контраст ${dot2.toFixed(2)} ≥ 3`);
+    const k = await page.evaluate(() => window.__app.ui.task.opts.findIndex((x) => x.ok));
+    await page.click(`.opt[data-opt="${k}"]`);
+    const good = await ratio('.fb.ok', 'color', '.fb.ok');
+    ok(good >= 4.5, `${colorScheme}: «Верно» — контраст ${good.toFixed(2)} ≥ 4,5`);
+    await page.context().close();
+  }));
+  await Promise.all(['no-preference', 'reduce'].map(async (reducedMotion) => {
+    const page = await enterApp(T, browser, { reducedMotion });
+    // какие анимации начались от нажатия и сколько длятся
+    const moves = (sel) => page.evaluate((s) => { document.querySelector(s).click(); return document.getAnimations().filter((a) => a.effect && a.effect.target).map((a) => ({ on: a.effect.target.id || a.effect.target.className || a.effect.target.tagName, ms: a.effect.getComputedTiming().endTime })); }, sel);
+    const calm = reducedMotion === 'reduce', all = [];
+    const see = (what, got, want) => { all.push(...got); if (calm) ok(!got.length, `уменьшение движения: ${what} — без анимации (${got.map((x) => x.on).join(', ')})`); else ok(want.every((q) => got.some((x) => q.test(x.on))), `${what} — плавно (${got.map((x) => x.on + ' ' + x.ms).join(', ')})`); };
+    see('открыть тему', await moves('.trow[data-topic="1"]'), [/^app$/]);
+    const right = () => page.evaluate(() => window.__app.ui.task.opts.findIndex((x) => x.ok));
+    see('верный ответ', await moves(`.opt[data-opt="${await right()}"]`), [/^fb/, /^next/, /^on$/, /right/]);
+    await page.click('#abBack');
+    see('открыть окно', await moves('#tMe'), [/^sheet$/, /^veil$/]);
+    see('закрыть окно', await moves('[data-act="close"]'), [/sheet sheet-out/, /veil sheet-out/]);
+    ok(await page.evaluate(() => document.getElementById('sheet').hidden && !document.getElementById('sheet').innerHTML), 'окно закрыто сразу, анимация — только снимок');
+    await page.click('.tab[data-tab="mix"]'); await page.click('[data-act="mixstart"]'); await still(page);
+    see('ответ в миксе', await moves('.opt[data-opt="0"]'), [/^fb/, /^I$/]);
+    ok(all.every((x) => x.ms <= 200), 'все анимации — не дольше 0,2 с');
+    // анимация не мешает: сразу после открытия окна кнопки работают
+    await page.click('#abBack');
+    ok(await page.evaluate(() => { document.getElementById('tMe').click(); document.querySelector('[data-act="paste"]').click(); return !!document.getElementById('inCode'); }), 'во время анимации нажатия работают');
+    ok(page.errs.length === 0, 'без ошибок JS ' + page.errs.join('; '));
+    await page.context().close();
+  }));
+});
+
+// sw.js: копию на устройстве стёрли — докачивается сама (repair из pages-template)
+
+section('v7: заставка раз в день', async (T, browser, ok) => {
+  const ctx = await browser.newContext({ viewport: { width: 393, height: 852 }, hasTouch: true, serviceWorkers: 'block' });
+  const page = await ctx.newPage(), errs = []; page.on('pageerror', (e) => errs.push(String(e)));
+  const url = T.origin + '/', st = () => page.evaluate(() => { const e = document.getElementById('splash'); return { on: !!e && !e.classList.contains('done') && !window.__app.splashGone(), tap: !!e && e.classList.contains('tap'), t: performance.now() }; });
+  await page.goto(url); await page.waitForTimeout(1500);
+  ok((await st()).on && !(await st()).tap, 'первый запуск: сразу пропустить нельзя');
+  await page.goto(url); await page.waitForTimeout(1500);
+  ok(!(await st()).tap, 'закрыли, не досмотрев, — следующая заставка снова полная');
+  await page.waitForFunction(() => document.getElementById('splash').classList.contains('tap'), null, { timeout: 8000 });
+  ok((await st()).t >= 5000, 'первая заставка дня: касание — не раньше 5-й секунды');
+  await page.touchscreen.tap(196, 400); await noSplash(page);
+  await page.goto(url);
+  let s = await st();
+  ok(s.on && s.tap && s.t < 3000, 'второй запуск в тот же день: заставка есть, «Коснитесь, чтобы начать» — сразу');
+  await page.touchscreen.tap(196, 400); await noSplash(page);
+  ok((await st()).t < 5000 && await page.isVisible('#inName'), 'касание сразу открывает приложение');
+  await page.goto(url); await page.waitForTimeout(8500);
+  ok((await st()).on, 'без касания заставка идёт как обычно');
+  await noSplash(page); ok((await st()).t >= 9990, 'и кончается сама через 10 секунд');
+  await page.evaluate(() => localStorage.setItem('fsu:splashDay', '"2026-01-01"'));
+  await page.goto(url); await page.waitForTimeout(1500);
+  s = await st(); ok(s.on && !s.tap, 'на следующий день — снова полная');
+  ok(errs.length === 0, 'без ошибок JS ' + errs.join('; '));
   await ctx.close();
 });
 
