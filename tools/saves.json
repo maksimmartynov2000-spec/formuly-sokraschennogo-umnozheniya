@@ -456,7 +456,7 @@
    ".sheet .stat:nth-child(2) b": "80%",
    ".sheet .stat:nth-child(3) b": "1",
    ".plist [data-act=switch]:nth-child(1)": "Анясейчас",
-   ".plist [data-act=switch]:nth-child(2)": "Ваня3 заданий"
+   ".plist [data-act=switch]:nth-child(2)": "Ваня3 задания"
   }
  },
  {

@@ -5,7 +5,7 @@
 const SPLASH_MS = 10000;
 // Сцены расписаны в секундах для 6-секундной заставки; при 10 секундах всё идёт медленнее в том же порядке.
 const SPLASH_TS = SPLASH_MS / 6000;
-const SPLASH_TAP_MS = 5000; // не раньше — пропуск касанием
+const SPLASH_TAP_MS = 5000; // не раньше — пропуск касанием; это первая заставка дня, при остальных запусках в тот же день — сразу
 
 // Сцена — три-четыре строки; знаки «=» стоят в одну колонку (строка без «=» начинается правее колонки).
 // Строка — знаки через пробел; приписка через «/»: c1 — янтарный, c2 — синий (цвет стрелки, откуда знак взялся),
@@ -201,6 +201,7 @@ function splashHide() {
   const finish = () => {
     if (splashGone) return;
     splashGone = true;
+    store.set('splashDay', dayKey()); // заставка дня показана: закрыли приложение раньше — не считается
     if (el) {
       el.classList.add('loaded');
       const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -209,17 +210,17 @@ function splashHide() {
     splashWaiters.splice(0).forEach((fn) => fn());
   };
   Promise.all([loaded, fonts, icon, minTime]).then(finish, finish);
-  // пропуск: когда всё загрузилось и прошло 5 секунд, внизу появляется «Коснитесь, чтобы начать»; до этого касание ничего не делает
+  // пропуск: когда всё загрузилось и прошло 5 секунд, внизу появляется «Коснитесь, чтобы начать»; до этого касание ничего не делает.
+  // Сегодня заставка уже была — надпись и касание сразу (приложение под ней готово: всё, что нужно, — в самой странице).
+  const again = store.get('splashDay', '') === dayKey();
   let canTap = false;
   const tap = () => { if (canTap) finish(); };
   if (el) {
     el.addEventListener('click', tap);
     document.addEventListener('keydown', (e) => { if (!splashGone && (e.key === 'Enter' || e.key === ' ')) tap(); });
-    Promise.all([loaded, fonts, icon, new Promise((r) => setTimeout(r, Math.max(0, SPLASH_TAP_MS - performance.now())))]).then(() => {
-      if (splashGone) return;
-      canTap = true;
-      el.classList.add('tap');
-    });
+    const allow = () => { if (splashGone) return; canTap = true; el.classList.add('tap'); };
+    if (again) allow();
+    else Promise.all([loaded, fonts, icon, new Promise((r) => setTimeout(r, Math.max(0, SPLASH_TAP_MS - performance.now())))]).then(allow);
   }
   setTimeout(finish, 15000); // что бы ни случилось, заставка не останется навсегда
 }

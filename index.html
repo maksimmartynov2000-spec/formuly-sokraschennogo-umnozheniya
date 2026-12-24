@@ -2,8 +2,8 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="app-build" content="2026-12-24·078f76b3">
-<meta name="app-version" content="6">
+<meta name="app-build" content="2026-12-24·32140f9d">
+<meta name="app-version" content="7">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#F5F3EE" media="(prefers-color-scheme: light)">
@@ -41,11 +41,11 @@ try{var t=JSON.parse(localStorage.getItem('fsu:theme')||'"auto"');if(t==='light'
   --paper:#F5F3EE; --card:#FFFFFF; --ink:#1C2330; --muted:#5A6272; --faint:#7B8290;
   --accent:#1F3558; --accent-ink:#27457A; --accent-soft:#E9EEF6;
   --line:#E4E0D8; --grid:#ECE8E0; --chip:#F2EFE9;
-  --ok:#2F7D57; --ok-soft:#E4F1EA; --bad:#B4443C; --bad-soft:#F9E7E4; --amber:#E3A94B; --amber-ink:#8A5A0B; --amber-soft:#FBF1DC;
+  --ok:#2C7551; --ok-soft:#E4F1EA; --bad:#B4443C; --bad-soft:#F9E7E4; --amber:#E3A94B; --amber-ink:#8A5A0B; --amber-soft:#FBF1DC;
   --on-accent:#FBFAF7; --veil:rgba(28,35,48,.42); --shadow-up:0 10px 30px rgba(28,35,48,.14);
   --f-display:"Lora B",Georgia,"Times New Roman",serif;
   --f-body:-apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,"Segoe UI",Roboto,sans-serif;
-  --tab-h:calc(58px + env(safe-area-inset-bottom));
+  --tab-h:calc(58px + env(safe-area-inset-bottom)); --page-w:760px;
   color-scheme:light;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
@@ -60,9 +60,12 @@ try{var t=JSON.parse(localStorage.getItem('fsu:theme')||'"auto"');if(t==='light'
   --line:#2A303A; --grid:#242A33; --chip:#222730;
   --ok:#6FCB9B; --ok-soft:#17302A; --bad:#F09A90; --bad-soft:#3A2220; --amber:#E3A94B; --amber-ink:#E9BC6C; --amber-soft:#352A14;
   --on-accent:#101722; --veil:rgba(0,0,0,.6); --shadow-up:0 10px 30px rgba(0,0,0,.5); color-scheme:dark}
-html.notab{--tab-h:0px}
+html.notab{--tab-h:env(safe-area-inset-bottom)}
 
 *{box-sizing:border-box}
+/* открыто окно — страница под ним стоит; --sbw — ширина пропавшей полосы прокрутки (на компьютере), чтобы ничего не сдвигалось */
+html.lock{overflow:hidden}
+html.lock body{padding-right:var(--sbw,0px)}
 html,body{margin:0;background:var(--paper);color:var(--ink)}
 body{font-family:var(--f-body);font-size:17px;line-height:1.5;-webkit-text-size-adjust:100%;text-size-adjust:100%;-webkit-tap-highlight-color:transparent;-webkit-font-smoothing:antialiased;min-height:100vh;min-height:100dvh}
 button,input,textarea{font:inherit;color:inherit}
@@ -72,14 +75,14 @@ b,strong{font-weight:600}
 .ico{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto;display:block}
 
 /* ---------- каркас ---------- */
-.page{max-width:760px;margin:0 auto;padding:6px max(16px,env(safe-area-inset-right)) calc(28px + var(--tab-h)) max(16px,env(safe-area-inset-left))}
+.page{max-width:var(--page-w);margin:0 auto;padding:6px max(16px,env(safe-area-inset-right)) calc(28px + var(--tab-h)) max(16px,env(safe-area-inset-left))}
 main{display:flex;flex-direction:column;gap:14px}
-.appbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:6px;min-height:56px;padding:calc(6px + env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) 6px max(16px,env(safe-area-inset-left));background:var(--paper);border-bottom:1px solid transparent;transition:border-color .2s}
+.appbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:6px;min-height:56px;padding:calc(6px + env(safe-area-inset-top)) max(16px,env(safe-area-inset-right),(100% - var(--page-w))/2 + 16px) 6px max(16px,env(safe-area-inset-left),(100% - var(--page-w))/2 + 16px);background:var(--paper);border-bottom:1px solid transparent;transition:border-color .2s}
 .appbar.sc{border-bottom-color:var(--line)}
-.ab-back{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;color:var(--accent-ink);margin-left:-4px;margin-right:6px;cursor:pointer;flex:0 0 auto}
+.ab-back{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;color:var(--accent-ink);margin-right:6px;cursor:pointer;flex:0 0 auto}
 .ab-back:active{background:var(--accent-soft)}
-.ab-title{flex:1;min-width:0;font-weight:600;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-html.isroot .ab-title{font-family:var(--f-display);font-size:25px;letter-spacing:-.005em}
+.ab-title{flex:1;min-width:0;font-weight:600;font-size:17px;line-height:1.2;max-height:2.4em;overflow:hidden;text-wrap:balance}
+html.isroot .ab-title{white-space:nowrap;text-overflow:ellipsis;font-family:var(--f-display);font-size:25px;letter-spacing:-.005em}
 .tools{display:flex;gap:6px;align-items:center;flex:0 0 auto}
 .tgl{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:6px 14px;font-size:15px;font-weight:600;cursor:pointer;min-height:44px;color:var(--accent-ink)}
 .tgl:active{background:var(--accent-soft)}
@@ -154,25 +157,41 @@ sup{font-size:.62em;line-height:0;vertical-align:.75em;margin-left:.03em}
 .trow .nm b{font-size:16.5px;line-height:1.3}
 .trow .nm span{font-size:14.5px;color:var(--muted)}
 .trow .pr{flex:0 0 auto;display:flex;flex-direction:column;align-items:flex-end;gap:4px;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+@media (max-width:559px){ /* телефон: точки — своей строкой, описание и пример во всю ширину */
+  .trow{flex-wrap:wrap;gap:8px}
+  .trow .nm{flex-basis:100%}
+  .trow .pr{flex-direction:row;align-items:center;gap:10px;min-height:24px}
+}
 .trow.off{opacity:.55;cursor:default}
 .trow.done{border-color:var(--ok-soft)}
 .dots{display:flex;gap:4px}
-.dots i{width:9px;height:9px;border-radius:50%;background:var(--grid);border:1px solid var(--line)}
+.dots i{width:10px;height:10px;border-radius:50%;border:1.5px solid var(--faint)}
 .dots i.on{background:var(--ok);border-color:var(--ok)}
 .dots.big i{width:13px;height:13px}
 
 /* ---------- задание ---------- */
-.tmeta{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14.5px;color:var(--muted)}
+.tq,.ta{display:flex;flex-direction:column;gap:14px;min-width:0}
+/* строка над заданием всегда одной высоты: точки, «освоено» и длинное название темы не сдвигают карточку */
+.tmeta{display:flex;align-items:center;justify-content:space-between;gap:0 10px;font-size:14.5px;line-height:21px;color:var(--muted)}
+.tmeta>*{min-height:24px}
+.tmeta>.dots{align-items:center}
+@media (max-width:699px),(orientation:landscape) and (max-height:520px){
+  .tmeta.mixm{flex-direction:column;align-items:flex-start}
+  .tmeta.mixm>:last-child{min-height:42px}
+}
 .qcard{display:flex;flex-direction:column;align-items:center;gap:10px;padding:20px 16px}
 .qtext{font-size:18px;font-weight:600;text-align:center;line-height:1.35}
 .qx2{font-size:21px;color:var(--ink);text-align:center}
 .mxwrap{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:2px 4px}
 .mxwrap .mx{white-space:nowrap}
-.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+/* не поместилось и мельче: перенос перед знаком вне скобок (splitSegs) */
+.pc{display:inline-block;white-space:nowrap}
+.mxwrap .mx.brk,.opts.brk .opt{white-space:normal;text-wrap:balance}
+.opts{font-size:21px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .opts.wide{grid-template-columns:minmax(0,1fr)}
 @media (min-width:700px){.opts{grid-template-columns:repeat(3,minmax(0,1fr))}.opts.wide{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.opt{position:relative;border:1.5px solid var(--line);background:var(--card);border-radius:12px;min-height:64px;padding:10px 12px 10px 34px;font-size:21px;line-height:1.35;cursor:pointer;touch-action:manipulation;display:flex;align-items:center;justify-content:center;text-align:center;white-space:nowrap;overflow-x:auto;color:var(--ink)}
-.opts.wide .opt{font-size:20px;white-space:normal}
+.opt{position:relative;border:1.5px solid var(--line);background:var(--card);border-radius:12px;min-height:64px;padding:6px 10px 6px 30px;font-size:1em;line-height:1.35;cursor:pointer;touch-action:manipulation;display:flex;align-items:center;justify-content:center;text-align:center;white-space:nowrap;overflow-x:auto;color:var(--ink)}
+@media (max-width:699px){.opts.wide .opt{min-height:56px}}
 .opt .k{position:absolute;left:10px;top:8px;font-size:12px;font-weight:600;color:var(--faint);font-family:var(--f-body)}
 .opt:active:not(:disabled){background:var(--accent-soft)}
 .opt.right{border-color:var(--ok);background:var(--ok-soft)}
@@ -184,14 +203,60 @@ sup{font-size:.62em;line-height:0;vertical-align:.75em;margin-left:.03em}
 .fb.no{background:var(--bad-soft);color:var(--bad)}
 .fb.star{background:var(--amber-soft);color:var(--amber-ink)}
 .fb b{font-weight:700}
-.next{display:flex;flex-direction:column;gap:8px}
+.next{display:flex;flex-direction:column;gap:8px;scroll-margin-bottom:calc(16px + env(safe-area-inset-bottom))}
 .bar{height:8px;background:var(--grid);border-radius:99px;overflow:hidden}
-.bar>i{display:block;height:100%;background:var(--accent-ink);border-radius:99px;transition:width .2s}
+.bar>i{display:block;height:100%;background:var(--accent-ink);border-radius:99px;transform-origin:0 50%}
+
+/* планшет и компьютер: задание крупнее */
+@media (min-width:700px) and (min-height:600px){
+  .tq,.ta{gap:18px}
+  .tmeta{font-size:16px}
+  .qcard{padding:32px 24px;gap:16px}
+  .qcard .qtext{font-size:23px}
+  .qcard .mx{font-size:42px}
+  .qcard .qx2{font-size:30px}
+  .opts{gap:14px}
+  .opts{font-size:27px}
+  .opt{min-height:104px;padding:10px 14px 10px 36px}
+  .opt .k{font-size:14px;left:12px;top:10px}
+  .ta .fb{font-size:19px;padding:16px 18px}
+  .ta .btn.big{min-height:62px;font-size:20px}
+}
+/* невысокий телефон: все шесть вариантов — на экране вместе с условием */
+@media (max-width:699px) and (max-height:700px) and (orientation:portrait){
+  .tq,.ta{gap:10px}
+  .qcard{padding:12px 10px;gap:6px}
+  .opts{gap:8px}
+  .opt,.opts.wide .opt{min-height:46px;padding-block:3px}
+}
+/* телефон боком: условие слева, ответы справа — всё на одном экране */
+@media (orientation:landscape) and (max-height:520px) and (min-width:560px){
+  html.train{--page-w:920px}
+  .appbar{min-height:48px;padding-top:calc(2px + env(safe-area-inset-top));padding-bottom:2px}
+  html.train .page{padding-top:2px;padding-bottom:calc(10px + var(--tab-h))}
+  html.train main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:16px;align-items:start}
+  .tq,.ta{gap:8px}
+  .tmeta{flex-direction:column;align-items:flex-start}
+  .tq{position:sticky;top:calc(50px + env(safe-area-inset-top))}
+  .qcard{padding:14px 12px;gap:8px}
+  html.train main.wopts{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)}
+  .opts{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .opts.wide{grid-template-columns:minmax(0,1fr);gap:6px}
+  .opt{min-height:54px;padding:1px 8px 1px 24px}
+  .opts.wide .opt{min-height:44px}
+  .opt .k{left:8px;top:5px}
+  .ta .fb{padding:7px 12px;font-size:15px;line-height:1.35}
+  .ta .next{flex-direction:row}
+  .ta .next .btn{min-height:46px;font-size:16px;padding:4px 12px;line-height:1.2}
+}
 
 /* ---------- микс ---------- */
 .stepper{display:flex;align-items:center;gap:10px;margin-top:10px}
 .stepper .btn{width:54px;height:54px;padding:0;font-size:26px;font-weight:500}
 .stepper output{min-width:3ch;text-align:center;font-size:30px;font-family:var(--f-display);font-weight:600;font-variant-numeric:tabular-nums}
+.dock{position:sticky;bottom:calc(10px + var(--tab-h));z-index:5}
+.dock::before{content:"";position:absolute;inset:-14px -4px -10px;z-index:-1;background:linear-gradient(transparent,var(--paper) 14px);pointer-events:none}
+.dock .btn:disabled{opacity:1;color:var(--faint);background:var(--chip);border-color:var(--line)}
 .warn{background:var(--amber-soft);color:var(--amber-ink);border-radius:10px;padding:10px 12px;font-size:15px}
 .mixlist{display:flex;flex-direction:column;gap:6px;margin-top:8px}
 .mixlist div{display:flex;justify-content:space-between;gap:10px;font-size:15px;border-bottom:1px solid var(--grid);padding:4px 0}
@@ -213,8 +278,9 @@ input.text:focus,textarea.text:focus{border-color:var(--accent-ink)}
 textarea.text{min-height:120px;font-size:16px;resize:vertical;font-family:ui-monospace,Menlo,monospace}
 
 /* ---------- окна снизу ---------- */
-.veil{position:fixed;inset:0;background:var(--veil);z-index:40}
+.veil{position:fixed;inset:0;touch-action:none;background:var(--veil);z-index:40}
 .sheet{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:min(640px,100%);max-height:calc(100% - 40px - env(safe-area-inset-top));overflow:auto;background:var(--paper);border-radius:18px 18px 0 0;z-index:50;padding:8px max(16px,env(safe-area-inset-right)) calc(20px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));box-shadow:var(--shadow-up);display:flex;flex-direction:column;gap:12px;overscroll-behavior:contain}
+.sheet-out{pointer-events:none}
 .sh-head{display:flex;align-items:center;justify-content:space-between;gap:10px;position:sticky;top:-8px;background:var(--paper);padding:8px 0 4px;z-index:1}
 .sh-x{width:44px;height:44px;border-radius:50%;border:0;background:var(--chip);font-size:20px;cursor:pointer;color:var(--muted)}
 .fmls{display:flex;flex-direction:column;gap:10px}
@@ -227,7 +293,14 @@ textarea.text{min-height:120px;font-size:16px;resize:vertical;font-family:ui-mon
 .plist{display:flex;flex-direction:column;gap:6px}
 .plist .btn{justify-content:space-between}
 .small{font-size:14px;color:var(--muted)}
-@media (max-width:370px){.mx{font-size:24px}.opt{font-size:19px}html.isroot .ab-title{font-size:22px}}
+@media (max-width:370px){.mx{font-size:24px}html.isroot .ab-title{font-size:22px}}
+/* название темы целиком на узком телефоне: мельче и до трёх строк, высота шапки одна для всех тем */
+@media (max-width:389px){
+  html.train .appbar{min-height:calc(62px + env(safe-area-inset-top))}
+  html.train .ab-title{font-size:14px;line-height:1.15;max-height:3.5em}
+  html.train .tools .tgl{padding-inline:9px}
+}
+@media (max-width:349px){html.train .ab-title{font-size:12.5px;letter-spacing:-.01em}html.train .tools .tgl{padding-inline:7px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 
 /* ---------- заставка ----------
@@ -1872,10 +1945,16 @@ const $ = (s, r) => (r || document).querySelector(s);
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const UI = { tab: 'prog', view: null, topic: null, task: null, answered: null, shownAt: 0, recent: [], sheet: null, mixRes: null, sharing: false, linking: false, sample: {} };
 
+const calm = () => !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+// Короткая анимация уже нарисованного: ничего не ждёт и нажатиям не мешает. При «уменьшении движения» — ничего.
+function anim(el, frames, ms) { if (el && el.animate && !calm()) el.animate(frames, { duration: ms || 160, easing: 'cubic-bezier(.2,.7,.3,1)' }); }
+const RISE = [{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }];
+const enter = () => anim($('#app'), [{ opacity: 0.35 }, { opacity: 1 }]); // новый экран
 let toastTm = 0;
 function toast(text, ms) {
   const el = $('#toast');
   el.textContent = text; el.hidden = false;
+  anim(el, [{ opacity: 0 }, { opacity: 1 }]);
   clearTimeout(toastTm);
   toastTm = setTimeout(() => { el.hidden = true; }, ms || 2600);
 }
@@ -1923,22 +2002,68 @@ function setBar() {
   document.querySelectorAll('.tab').forEach((b) => b.classList.toggle('on', b.dataset.tab === UI.tab));
 }
 function show() {
+  UI.day = dayKey();
   setBar();
   const p = me();
   const app = $('#app');
+  document.documentElement.classList.toggle('train', !!p && (UI.view === 'topic' || UI.view === 'mixrun'));
   if (!p) app.innerHTML = viewStart();
   else if (UI.view === 'topic' || UI.view === 'mixrun') app.innerHTML = viewTrain();
   else if (UI.view === 'mixres') app.innerHTML = viewMixRes();
   else app.innerHTML = UI.tab === 'mix' ? viewMix() : viewProg();
-  fitOptions();
+  fitTask();
+  if (UI.view === 'mixres') document.querySelectorAll('.mist .mx, .mist .ans span').forEach((e) => splitSegs(e));
 }
 // варианты ответа в две (три) колонки, но если хоть один не помещается — в одну (две)
-function fitOptions() {
-  const box = $('.opts');
-  if (!box || box.classList.contains('wide')) return;
-  if ([...box.querySelectorAll('.opt')].some((b) => b.scrollWidth > b.clientWidth + 1)) { box.classList.add('wide'); if (UI.task) UI.task.wide = true; }
+// Перенос длинного выражения — только перед знаком вне скобок (равенство в варианте — только перед «=»): каждый кусок сам не рвётся
+function splitSegs(el, eqOnly) {
+  if (!el || el.querySelector('.pc')) return;
+  let depth = 0, seg = null;
+  const out = [];
+  for (const n of [...el.childNodes]) {
+    if (!seg || (depth === 0 && n.nodeType === 1 && n.classList.contains('o') && (!eqOnly || n.textContent === '='))) { seg = document.createElement('span'); seg.className = 'pc'; out.push(seg); }
+    if (!(n.nodeType === 1 && n.classList.contains('fr'))) for (const c of n.textContent) depth += c === '(' ? 1 : c === ')' ? -1 : 0;
+    seg.appendChild(n);
+  }
+  el.append(...out);
 }
-function go(patch) { Object.assign(UI, patch); show(); window.scrollTo(0, 0); }
+// Размер подбирается под самое длинное выражение задания: сначала чуть мельче, потом перенос. Всё — до показа, без мигания.
+const FIT_X = 21, FIT_OPT = 20; // мельче не делать
+function shrinkTo(el, over, min) {
+  let s = parseFloat(getComputedStyle(el).fontSize);
+  while (over() && s > min) { s = Math.max(min, s - 1); el.style.fontSize = s + 'px'; }
+  return !over();
+}
+function fitTask() {
+  const wrap = $('.qcard .mxwrap'), box = $('.ta .opts');
+  if (!box || !UI.task) return;
+  const opts = [...box.querySelectorAll('.opt')], ovs = opts.map((b) => b.querySelector('.ov'));
+  const over = () => {
+    const c = getComputedStyle(opts[0]), room = opts[0].clientWidth - parseFloat(c.paddingLeft) - parseFloat(c.paddingRight);
+    return ovs.some((v) => Math.max(v.scrollWidth, v.getBoundingClientRect().width) > room + 1);
+  };
+  const base = () => parseFloat(getComputedStyle(box).fontSize);
+  const set = (wide, brk) => { box.classList.toggle('wide', wide); box.classList.toggle('brk', brk); $('#app').classList.toggle('wopts', wide); box.style.fontSize = ''; };
+  // телефон боком: сначала пробуем две колонки — так все шесть вариантов на экране
+  const wide = !!UI.task.wide && !matchMedia('(orientation:landscape) and (max-height:520px)').matches;
+  set(wide, false);
+  if (!wide && !shrinkTo(box, over, Math.max(FIT_OPT, base() * 0.85))) set(true, false);
+  if (!shrinkTo(box, over, FIT_OPT)) { box.style.fontSize = ''; ovs.forEach((v) => splitSegs(v, v.textContent.includes('='))); set(true, true); shrinkTo(box, over, FIT_OPT); }
+  // условие — после вариантов: от них зависит ширина его колонки (телефон боком)
+  if (wrap) {
+    const mx = wrap.firstElementChild, wide1 = () => wrap.scrollWidth > wrap.clientWidth + 1;
+    mx.style.fontSize = ''; mx.classList.remove('brk');
+    if (!shrinkTo(mx, wide1, Math.max(FIT_X, parseFloat(getComputedStyle(mx).fontSize) * 0.72))) {
+      mx.style.fontSize = ''; splitSegs(mx); mx.classList.add('brk'); shrinkTo(mx, wide1, FIT_X);
+    }
+  }
+}
+// приложение не закрывали, а день сменился: «Сегодня» — уже за новый день (вызывает boot)
+function dayTurn() {
+  if (document.visibilityState !== 'visible' || UI.day === dayKey() || !me() || UI.view || UI.tab !== 'prog') return;
+  const y = window.scrollY; show(); window.scrollTo(0, y);
+}
+function go(patch) { Object.assign(UI, patch); show(); window.scrollTo(0, 0); enter(); }
 
 // ---------- первое открытие ----------
 function viewStart() {
@@ -2016,19 +2141,20 @@ function newTask() {
 function viewTrain() {
   const p = me(), t = UI.task, mix = UI.view === 'mixrun';
   const topic = TOPIC[t.topic];
-  let h = '';
+  // два блока: условие (.tq) и ответы (.ta) — телефон боком показывает их рядом; порядок в разметке — порядок чтения
+  let h = '<div class="tq">';
   if (mix) {
     const run = p.run;
     const i = Math.min(run.i + (UI.answered ? 0 : 1), run.n);
-    h += '<div class="tmeta"><span>Задание ' + i + ' из ' + run.n + '</span><span>' + esc(levelName(topic.lv)) + ' · ' + esc(topic.t) + '</span></div><div class="bar"><i style="width:' + pct(run.i, run.n) + '%"></i></div>';
+    h += '<div class="tmeta mixm"><span>Задание ' + i + ' из ' + run.n + '</span><span>' + esc(levelName(topic.lv)) + ' · ' + esc(topic.t) + '</span></div><div class="bar"><i style="width:' + pct(run.i, run.n) + '%"></i></div>';
   } else {
     const r = p.topics[t.topic] || { st: 0, m: 0 };
     h += '<div class="tmeta"><span>' + esc(levelName(topic.lv)) + '</span>' + (r.m ? '<span class="pill g">освоено · подряд ' + r.st + '</span>' : dots(Math.min(r.st, MASTER_N), true)) + '</div>';
   }
   h += '<section class="card qcard"><div class="qtext">' + esc(t.q) + '</div>'
     + (t.x ? '<div class="mxwrap"><div class="mx">' + t.x + '</div></div>' : '')
-    + (t.x2 ? '<div class="qx2">' + t.x2 + '</div>' : '') + '</section>';
-  h += '<div class="opts' + (t.wide ? ' wide' : '') + '">' + t.opts.map((x, i) => {
+    + (t.x2 ? '<div class="qx2">' + t.x2 + '</div>' : '') + '</section></div>';
+  h += '<div class="ta"><div class="opts' + (t.wide ? ' wide' : '') + '">' + t.opts.map((x, i) => {
     let cls = 'opt';
     if (UI.answered) { if (x.ok) cls += ' right'; else if (UI.answered.i === i) cls += ' wrong'; }
     return '<button type="button" class="' + cls + '" data-opt="' + i + '"' + (UI.answered ? ' disabled' : '') + '><span class="k">' + (i + 1) + '</span><span class="ov">' + x.h + '</span></button>';
@@ -2039,7 +2165,7 @@ function viewTrain() {
     else if (a.ok) h += '<div class="fb ok"><b>Верно!</b>' + (!mix && !a.wasMastered ? ' Подряд: ' + Math.min(a.st, MASTER_N) + ' из ' + MASTER_N + '.' : '') + '</div>';
     else h += '<div class="fb no"><b>Неверно.</b> Правильный ответ отмечен зелёным.' + (!mix && !a.wasMastered && a.prevSt ? ' Серия начинается заново.' : '') + '</div>';
     h += '<div class="next">';
-    if (mix) h += '<button type="button" class="btn primary big wide" data-act="next" id="bNext">' + (p.run && p.run.i >= p.run.n ? 'Итог' : 'Дальше') + '</button>';
+    if (mix) h += '<button type="button" class="btn primary big wide" data-act="next" id="bNext">' + (mixDone(p.run) ? 'Итог' : 'Дальше') + '</button>';
     else if (a.mastered) {
       const nx = nextTopic(UI.topic);
       if (nx) h += '<button type="button" class="btn primary big wide" data-act="goto" data-id="' + nx.id + '" id="bNext">Следующая тема: ' + esc(nx.t) + '</button>';
@@ -2048,7 +2174,7 @@ function viewTrain() {
     } else h += '<button type="button" class="btn primary big wide" data-act="next" id="bNext">Дальше</button>';
     h += '</div>';
   }
-  return h;
+  return h + '</div>';
 }
 // следующая неосвоенная тема по порядку программы (сначала после текущей, потом с начала)
 function nextTopic(id) {
@@ -2070,22 +2196,30 @@ function answer(i) {
     else p.run.wrong.push({ q: t.q, x: t.x, x2: t.x2 || '', your: x.h, right: t.opts.find((y) => y.ok).h, topic: t.topic });
     saveDb();
   }
+  TAP.answer = performance.now();
   UI.answered = { i, ok: x.ok, mastered: res.mastered && UI.view === 'topic', st: p.topics[t.topic].st, prevSt, wasMastered };
   show();
   const nb = $('#bNext'); if (nb) nb.focus({ preventScroll: true });
-  // прокрутить к результату, чтобы кнопка «Дальше» была видна на телефоне
-  const fb = $('.fb'); if (fb && fb.getBoundingClientRect().bottom > window.innerHeight - 20) fb.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  // результат мягко появляется, новая точка серии заполняется, полоса микса доезжает
+  document.querySelectorAll('.ta .fb, .ta .next').forEach((el) => anim(el, RISE));
+  document.querySelectorAll('.opt.right, .opt.wrong').forEach((el) => anim(el, [{ opacity: 0.5 }, { opacity: 1 }]));
+  if (x.ok) anim([...document.querySelectorAll('.tmeta .dots i.on')].pop(), [{ transform: 'scale(.3)' }, { transform: 'scale(1.35)', offset: 0.6 }, { transform: 'none' }], 200);
+  const run = UI.view === 'mixrun' && p.run;
+  if (run) anim($('.bar>i'), [{ transform: 'scaleX(' + (run.i - 1) / run.i + ')' }, { transform: 'none' }], 200);
+  // «Дальше» — на экране целиком: прокрутить ровно настолько, сколько не хватает (отступ — scroll-margin у .next)
+  const nx = $('.next'); if (nx) nx.scrollIntoView({ block: 'nearest', behavior: calm() ? 'auto' : 'smooth' });
 }
 function nextStep() {
   const p = me();
   if (UI.view === 'mixrun') {
-    if (!p.run || p.run.i >= p.run.n) { finishMix(); return; }
+    if (!p.run || mixDone(p.run)) { finishMix(); return; }
   }
-  newTask();
-  show(); window.scrollTo(0, 0);
+  newTask(); go();
 }
 
 // ---------- «Микс» ----------
+// Все ответы даны, итог ещё не открыт. До версии 7 «Продолжить» здесь давало лишнее задание: решено 6 из 5 — такой микс тоже закончен.
+const mixDone = (run) => !!run && run.i >= run.n;
 function mixPool(p, cfg) {
   const o = optsFor(p, cfg.f);
   return TOPICS.filter((t) => cfg.lv.includes(t.lv) && topicOn(t, o));
@@ -2094,7 +2228,7 @@ function viewMix() {
   const p = me(), m = p.mix;
   let h = '';
   if (p.run) {
-    h += '<section class="card"><h2>Незаконченный микс</h2><p>Решено ' + p.run.i + ' из ' + p.run.n + ', верно ' + p.run.ok + '.</p>'
+    h += '<section class="card"><h2>Незаконченный микс</h2><p>Решено ' + p.run.i + ' из ' + Math.max(p.run.n, p.run.i) + ', верно ' + p.run.ok + '.</p>'
       + '<div class="next" style="margin-top:12px"><button type="button" class="btn primary big wide" data-act="mixgo">Продолжить</button>'
       + '<button type="button" class="btn ghost wide danger" data-act="mixdrop">Закончить и посмотреть итог</button></div></section>';
   }
@@ -2107,7 +2241,8 @@ function viewMix() {
   const pool = mixPool(p, m);
   if (!pool.length) h += '<div class="warn">' + (!m.f.length || !m.lv.length ? 'Выберите хотя бы одну формулу и один уровень.' : 'Для такого выбора нет заданий: включите ещё формулу или уровень (или корни в «Программе»).') + '</div>';
   else h += '<p class="small" style="margin:0 4px">В миксе ' + pool.length + ' ' + plural(pool.length, 'тема', 'темы', 'тем') + ' — задания вперемешку.</p>';
-  h += '<button type="button" class="btn primary big wide" data-act="mixstart"' + (pool.length ? '' : ' disabled') + '>' + (p.run ? 'Начать новый микс' : 'Начать') + '</button>';
+  // «Начать» закреплена над нижней панелью; есть незаконченный микс — на виду «Продолжить», а эта — на своём месте
+  h += '<div' + (p.run ? '' : ' class="dock"') + '><button type="button" class="btn primary big wide" data-act="mixstart"' + (pool.length ? '' : ' disabled') + '>' + (p.run ? 'Начать новый микс' : 'Начать') + '</button></div>';
   if (p.mixes.length) {
     h += '<section class="card"><h3>Прошлые миксы</h3><div class="mixlist">' + p.mixes.slice().reverse().map((x) => '<div><span>' + dayText(dayFromNum(x.d)) + ' · ' + tasksWord(x.n) + '</span><b>' + x.ok + ' из ' + x.n + '</b></div>').join('') + '</div></section>';
   }
@@ -2117,7 +2252,7 @@ function startMix() {
   const p = me();
   p.run = { n: p.mix.n, i: 0, ok: 0, f: p.mix.f.slice(), lv: p.mix.lv.slice(), wrong: [], last: 0 };
   saveDb();
-  UI.view = 'mixrun'; newTask(); show(); window.scrollTo(0, 0);
+  UI.view = 'mixrun'; newTask(); go();
 }
 function finishMix() {
   const p = me(), run = p.run;
@@ -2141,14 +2276,34 @@ function viewMixRes() {
 
 // ---------- окна ----------
 function openSheet(kind, data) {
+  const opened = !UI.sheet; // окно поверх окна только меняет содержимое
   UI.sheet = { kind, data: data || {} };
   $('#veil').hidden = false;
+  const root = document.documentElement;
+  if (!root.classList.contains('lock')) root.style.setProperty('--sbw', window.innerWidth - root.clientWidth + 'px');
+  root.classList.add('lock');
   const el = $('#sheet');
   el.hidden = false;
   el.innerHTML = sheetHtml();
   el.scrollTop = 0;
+  if (!opened) return;
+  anim($('#veil'), [{ opacity: 0 }, { opacity: 1 }]);
+  if (kind !== 'paste') anim(el, [{ transform: 'translate(-50%,100%)' }, { transform: 'translate(-50%,0)' }], 200); // в «Вставить код» сразу поле ввода: под клавиатурой окно не двигаем
 }
-function closeSheet() { UI.sheet = null; $('#veil').hidden = true; $('#sheet').hidden = true; $('#sheet').innerHTML = ''; }
+// Окно закрывается сразу, а уезжает его снимок: он без номеров и кнопок для программы, нажатия проходят сквозь него
+function sheetGhost() {
+  const el = $('#sheet'), veil = $('#veil');
+  if (el.hidden || calm() || !el.animate) return;
+  for (const [src, to] of [[veil, { opacity: 0 }], [el, { transform: 'translate(-50%,100%)' }]]) {
+    const g = src.cloneNode(true), y = src.scrollTop;
+    [g, ...g.querySelectorAll('[id]')].forEach((x) => x.removeAttribute('id'));
+    g.inert = true; g.setAttribute('aria-hidden', 'true'); g.classList.add('sheet-out');
+    document.body.appendChild(g); g.scrollTop = y;
+    g.animate([{}, to], { duration: 160, easing: 'ease-in', fill: 'forwards' });
+    setTimeout(() => g.remove(), 160);
+  }
+}
+function closeSheet() { UI.sheet = null; document.documentElement.classList.remove('lock'); sheetGhost(); $('#veil').hidden = true; $('#sheet').hidden = true; $('#sheet').innerHTML = ''; }
 function refreshSheet() { if (UI.sheet) $('#sheet').innerHTML = sheetHtml(); }
 const sheetHead = (title) => '<div class="sh-head"><h2>' + title + '</h2><button type="button" class="sh-x" data-act="close" aria-label="Закрыть">✕</button></div>';
 function sheetHtml() {
@@ -2166,7 +2321,7 @@ function sheetHtml() {
     if (!p.cloud) h += '<div class="card"><h3>Прогресс</h3><p>Прогресс хранится только на этом устройстве. Отправляйте его репетитору — код можно вставить на другом устройстве и продолжить.</p>' + btns;
     h += cloudCard(p, s.data);
     const list = profileList();
-    h += '<div class="card"><h3>Ученики на этом устройстве</h3><div class="plist" style="margin-top:10px">' + list.map((x) => '<button type="button" class="btn wide" data-act="switch" data-id="' + x.id + '"><span>' + esc(x.name) + '</span>' + (x.id === p.id ? '<span class="pill g">сейчас</span>' : '<span class="small">' + totals(x).n + ' заданий</span>') + '</button>').join('') + '</div>'
+    h += '<div class="card"><h3>Ученики на этом устройстве</h3><div class="plist" style="margin-top:10px">' + list.map((x) => '<button type="button" class="btn wide" data-act="switch" data-id="' + x.id + '"><span>' + esc(x.name) + '</span>' + (x.id === p.id ? '<span class="pill g">сейчас</span>' : '<span class="small">' + tasksWord(totals(x).n) + '</span>') + '</button>').join('') + '</div>'
       + (s.data.add ? '<div class="row" style="margin-top:10px"><input class="text" id="inNew" type="text" maxlength="40" placeholder="Имя ученика" style="flex:1"><button type="button" class="btn primary" data-act="addok">Добавить</button></div>'
         : s.data.rename ? '<div class="row" style="margin-top:10px"><input class="text" id="inRen" type="text" maxlength="40" value="' + esc(p.name) + '" style="flex:1"><button type="button" class="btn primary" data-act="renok">Сохранить</button></div>'
           : '<div class="row" style="margin-top:8px"><button type="button" class="btn ghost" data-act="add">+ Добавить ученика</button><button type="button" class="btn ghost" data-act="rename">Изменить имя</button></div>') + '</div>';
@@ -2282,9 +2437,20 @@ async function copyText(text) {
 }
 
 // ---------- события ----------
+// Второе касание того же места сразу после первого: экран уже сменился, и под пальцем другая кнопка (ответ → «Дальше», «Дальше» → вариант).
+// Такое касание пропускаем. Касание в другом месте работает сразу. С клавиатуры «Дальше» ждёт столько же после ответа.
+const ECHO_MS = 350, ECHO_PX = 48;
+const TAP = { t: -1e9, x: 0, y: 0, answer: -1e9 };
+function tapEcho(e, b) {
+  const next = UI.answered && !UI.sheet && !!b.closest('.next');
+  if (e.detail === 0) return next && e.timeStamp - TAP.answer < ECHO_MS;
+  if ((next || b.dataset.opt !== undefined) && e.timeStamp - TAP.t < ECHO_MS && Math.hypot(e.clientX - TAP.x, e.clientY - TAP.y) < ECHO_PX) return true;
+  TAP.t = e.timeStamp; TAP.x = e.clientX; TAP.y = e.clientY;
+  return false;
+}
 function onClick(e) {
   const b = e.target.closest('button, [data-act]');
-  if (!b || b.disabled) return;
+  if (!b || b.disabled || tapEcho(e, b)) return;
   const act = b.dataset.act;
   const p = me();
   if (b.id === 'abBack') {
@@ -2298,7 +2464,7 @@ function onClick(e) {
   if (b.dataset.opt !== undefined) { answer(+b.dataset.opt); return; }
   if (b.dataset.topic) {
     if (b.classList.contains('off')) { toast('Эта тема — с корнями: включите «Корни» в настройках выше'); return; }
-    UI.topic = +b.dataset.topic; UI.view = 'topic'; UI.recent = []; newTask(); show(); window.scrollTo(0, 0); return;
+    UI.topic = +b.dataset.topic; UI.view = 'topic'; UI.recent = []; newTask(); go(); return;
   }
   if (b.dataset.cfg) { p.cfg[b.dataset.cfg] = !p.cfg[b.dataset.cfg]; saveDb(); const y = window.scrollY; show(); window.scrollTo(0, y); return; }
   if (b.dataset.mf) { const f = b.dataset.mf; p.mix.f = p.mix.f.includes(f) ? p.mix.f.filter((x) => x !== f) : p.mix.f.concat(f); saveDb(); const y = window.scrollY; show(); window.scrollTo(0, y); return; }
@@ -2311,11 +2477,11 @@ function onClick(e) {
       addProfile(name); go({ tab: 'prog', view: null }); return;
     }
     case 'next': nextStep(); return;
-    case 'goto': UI.topic = +b.dataset.id; UI.recent = []; newTask(); show(); window.scrollTo(0, 0); return;
+    case 'goto': UI.topic = +b.dataset.id; UI.recent = []; newTask(); go(); return;
     case 'back': go({ view: null, task: null, answered: null, mixRes: null }); return;
     case 'mixn': p.mix.n = Math.min(100, Math.max(5, p.mix.n + +b.dataset.d)); saveDb(); { const y = window.scrollY; show(); window.scrollTo(0, y); } return;
     case 'mixstart': startMix(); return;
-    case 'mixgo': UI.view = 'mixrun'; newTask(); show(); window.scrollTo(0, 0); return;
+    case 'mixgo': if (mixDone(p.run)) { finishMix(); return; } UI.view = 'mixrun'; newTask(); go(); return;
     case 'mixdrop': finishMix(); return;
     case 'share': shareProgress(); return;
     case 'paste': openSheet('paste'); setTimeout(() => { const t = $('#inCode'); if (t) t.focus(); }, 50); return;
@@ -2371,6 +2537,7 @@ function onKey(e) {
   const a = document.activeElement;
   if (a && a.matches('input, textarea')) { if (e.key === 'Enter' && a.id === 'inName') { e.preventDefault(); $('[data-act="start"]').click(); } return; }
   if (UI.view === 'topic' || UI.view === 'mixrun') {
+    if (e.repeat && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); return; } // клавишу держат: ответ и «Дальше» — разные нажатия
     if (!UI.answered && /^[1-6]$/.test(e.key)) { answer(+e.key - 1); e.preventDefault(); }
     else if (UI.answered && e.key === 'Enter' && a === document.body) { const nb = $('#bNext'); if (nb) { nb.click(); e.preventDefault(); } }
   }
@@ -2384,7 +2551,7 @@ function onKey(e) {
 const SPLASH_MS = 10000;
 // Сцены расписаны в секундах для 6-секундной заставки; при 10 секундах всё идёт медленнее в том же порядке.
 const SPLASH_TS = SPLASH_MS / 6000;
-const SPLASH_TAP_MS = 5000; // не раньше — пропуск касанием
+const SPLASH_TAP_MS = 5000; // не раньше — пропуск касанием; это первая заставка дня, при остальных запусках в тот же день — сразу
 
 // Сцена — три-четыре строки; знаки «=» стоят в одну колонку (строка без «=» начинается правее колонки).
 // Строка — знаки через пробел; приписка через «/»: c1 — янтарный, c2 — синий (цвет стрелки, откуда знак взялся),
@@ -2580,6 +2747,7 @@ function splashHide() {
   const finish = () => {
     if (splashGone) return;
     splashGone = true;
+    store.set('splashDay', dayKey()); // заставка дня показана: закрыли приложение раньше — не считается
     if (el) {
       el.classList.add('loaded');
       const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -2588,17 +2756,17 @@ function splashHide() {
     splashWaiters.splice(0).forEach((fn) => fn());
   };
   Promise.all([loaded, fonts, icon, minTime]).then(finish, finish);
-  // пропуск: когда всё загрузилось и прошло 5 секунд, внизу появляется «Коснитесь, чтобы начать»; до этого касание ничего не делает
+  // пропуск: когда всё загрузилось и прошло 5 секунд, внизу появляется «Коснитесь, чтобы начать»; до этого касание ничего не делает.
+  // Сегодня заставка уже была — надпись и касание сразу (приложение под ней готово: всё, что нужно, — в самой странице).
+  const again = store.get('splashDay', '') === dayKey();
   let canTap = false;
   const tap = () => { if (canTap) finish(); };
   if (el) {
     el.addEventListener('click', tap);
     document.addEventListener('keydown', (e) => { if (!splashGone && (e.key === 'Enter' || e.key === ' ')) tap(); });
-    Promise.all([loaded, fonts, icon, new Promise((r) => setTimeout(r, Math.max(0, SPLASH_TAP_MS - performance.now())))]).then(() => {
-      if (splashGone) return;
-      canTap = true;
-      el.classList.add('tap');
-    });
+    const allow = () => { if (splashGone) return; canTap = true; el.classList.add('tap'); };
+    if (again) allow();
+    else Promise.all([loaded, fonts, icon, new Promise((r) => setTimeout(r, Math.max(0, SPLASH_TAP_MS - performance.now())))]).then(allow);
   }
   setTimeout(finish, 15000); // что бы ни случилось, заставка не останется навсегда
 }
@@ -2722,13 +2890,15 @@ window.appScreen = {
     if (!p || !s || s.who !== DB.cur) return;
     if (s.tab === 'prog' || s.tab === 'mix') UI.tab = s.tab;
     if (Array.isArray(s.recent)) UI.recent = s.recent.filter((x) => typeof x === 'string');
-    if ((s.view === 'topic' && TOPIC[s.topic]) || (s.view === 'mixrun' && p.run)) {
+    // версия 6 могла открыть лишнее задание законченного микса: его не возвращаем, итог — со вкладки «Микс»
+    if (s.view === 'mixrun' && mixDone(p.run) && !s.answered) { UI.view = null; UI.tab = 'mix'; }
+    else if ((s.view === 'topic' && TOPIC[s.topic]) || (s.view === 'mixrun' && p.run)) {
       UI.view = s.view; UI.topic = s.topic;
       if (taskOk(s.task) && (s.view === 'mixrun' || s.task.topic === s.topic)) {
         UI.task = s.task;
         UI.answered = s.answered && s.task.opts[s.answered.i] ? s.answered : null;
         UI.shownAt = Date.now() - Math.max(0, +s.ago || 0);
-      } else if (s.view === 'mixrun' && p.run.i >= p.run.n) UI.view = null; // ответы кончились — итог откроется со вкладки «Микс»
+      } else if (s.view === 'mixrun' && mixDone(p.run)) UI.view = null; // ответы кончились — итог откроется со вкладки «Микс»
       else newTask();
     } else if (s.view === 'mixres' && mixResOk(s.mixRes)) { UI.view = 'mixres'; UI.mixRes = s.mixRes; }
     show();
@@ -2759,10 +2929,14 @@ function boot() {
   document.addEventListener('keydown', onKey);
   $('#veil').addEventListener('click', closeSheet);
   window.addEventListener('scroll', () => $('#appbar').classList.toggle('sc', window.scrollY > 4), { passive: true });
+  window.addEventListener('resize', fitTask); // повернули телефон или планшет
   // незаконченный микс: открываем раздел «Микс», там кнопка «Продолжить»
   const p = me();
   if (p && p.run) UI.tab = 'mix';
   show();
+  document.addEventListener('visibilitychange', dayTurn);
+  window.addEventListener('pageshow', dayTurn);
+  setInterval(dayTurn, 30000); // полночь, пока приложение на экране
   cloudStart(); // раньше updStart: при сворачивании сначала отправить прогресс, потом обновляться
   updStart();
   if (saveFail) afterSplash(() => toast('Не получается сохранять прогресс: возможно, включён частный режим браузера', 6000));

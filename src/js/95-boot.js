@@ -18,10 +18,14 @@ function boot() {
   document.addEventListener('keydown', onKey);
   $('#veil').addEventListener('click', closeSheet);
   window.addEventListener('scroll', () => $('#appbar').classList.toggle('sc', window.scrollY > 4), { passive: true });
+  window.addEventListener('resize', fitTask); // повернули телефон или планшет
   // незаконченный микс: открываем раздел «Микс», там кнопка «Продолжить»
   const p = me();
   if (p && p.run) UI.tab = 'mix';
   show();
+  document.addEventListener('visibilitychange', dayTurn);
+  window.addEventListener('pageshow', dayTurn);
+  setInterval(dayTurn, 30000); // полночь, пока приложение на экране
   cloudStart(); // раньше updStart: при сворачивании сначала отправить прогресс, потом обновляться
   updStart();
   if (saveFail) afterSplash(() => toast('Не получается сохранять прогресс: возможно, включён частный режим браузера', 6000));
