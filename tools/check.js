@@ -1203,6 +1203,15 @@ section('v8: название темы 11', async (T, browser, ok) => {
     ok((await page.textContent('.today')).includes(NAME), `${L}: «Освоено сегодня» — новое название`);
     const rep = await page.evaluate(() => reportText(window.__app.me()));
     ok(rep.includes(NAME + ' (освоена)'), `${L}: отчёт репетитору — новое название`);
+    // микс: перед названием стоит уровень — «ОГЭ» не повторяется; в ошибках итога уровня нет — название полное
+    await page.click('.tab[data-tab="mix"]'); await page.click('[data-act="mixstart"]');
+    const line = async (id) => { for (let i = 0; i < 3000; i++) { if (await page.evaluate((id) => { for (let k = 0; k < 300; k++) { if (window.__app.ui.task.topic === id) return true; newTask(); } show(); return false; }, id)) break; } await page.evaluate(() => show()); return page.textContent('.tmeta.mixm>:last-child'); };
+    ok(await line(7) === 'База · Устный счёт', `${L}: микс, тема 7`);
+    ok(await line(11) === 'ОГЭ · первая часть · Устный счёт', `${L}: микс, тема 11 — «ОГЭ» один раз`);
+    await page.waitForTimeout(360);
+    await page.click(`.opt[data-opt="${await page.evaluate(() => window.__app.ui.task.opts.findIndex((x) => !x.ok))}"]`);
+    await page.click('#abBack'); await page.click('[data-act="mixdrop"]');
+    ok((await page.textContent('.mist .q')).startsWith(NAME + ' · '), `${L}: ошибки в итоге микса — полное название`);
     ok(page.errs.length === 0, `${L}: без ошибок JS ${page.errs.join('; ')}`);
     await page.context().close();
   }));

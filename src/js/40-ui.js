@@ -206,7 +206,8 @@ function viewTrain() {
   if (mix) {
     const run = p.run;
     const i = Math.min(run.i + (UI.answered ? 0 : 1), run.n);
-    h += '<div class="tmeta mixm"><span>Задание ' + i + ' из ' + run.n + '</span><span>' + esc(levelName(topic.lv)) + ' · ' + esc(topic.t) + '</span></div><div class="bar"><i style="width:' + pct(run.i, run.n) + '%"></i></div>';
+    // «ОГЭ» уже есть в названии уровня — у темы 11 здесь его не повторяем
+    h += '<div class="tmeta mixm"><span>Задание ' + i + ' из ' + run.n + '</span><span>' + esc(levelName(topic.lv)) + ' · ' + esc(topic.t.replace(/ · ОГЭ$/, '')) + '</span></div><div class="bar"><i style="width:' + pct(run.i, run.n) + '%"></i></div>';
   } else {
     const r = p.topics[t.topic] || { st: 0, m: 0 };
     h += '<div class="tmeta"><span>' + esc(levelName(topic.lv)) + '</span>' + (r.m ? '<span class="pill g">освоено · подряд ' + r.st + '</span>' : dots(Math.min(r.st, MASTER_N), true)) + '</div>';
