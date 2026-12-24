@@ -82,9 +82,10 @@ let n = 0;
 for (const t of G.TOPICS) for (let i = 0; i < N; i++) {
   G.seedRnd(1000 * t.id + i);
   const task = G.genTask(t.id, Object.assign({ f: ['s', 'd', 'q'] }, SETS[i % 3]), null);
-  const key = t.id; twins[key] = twins[key] || 0;
+  const key = t.id;
   // неверный вариант, равный верному по значению (темы 6, 14 — равенства, 10 — вставка, 20 — корни: там верность проверяет tests/gen.js)
   if (![6, 10, 14, 20].includes(t.id)) {
+    twins[key] = twins[key] || 0;
     const right = task.opts.find((o) => o.ok).h;
     let pts = POINTS;
     if (task.x2) pts = [Object.fromEntries(task.x2.slice(4).split(', ').map((s) => { const [a, b] = s.split('<i class="o">=</i>'); return [G.plain(a), value(b)({})]; }))];
@@ -110,7 +111,7 @@ for (const t of G.TOPICS) for (let i = 0; i < N; i++) {
   }
 }
 ok(!wrong.length, `задания на всех языках: ${n} показов читаются обратно без потерь` + list([...new Set(wrong)]));
-ok(Object.values(twins).every((v) => !v), 'неверных вариантов, равных верному, нет ни в одной теме: ' + JSON.stringify(twins));
+ok(Object.values(twins).every((v) => !v), 'неверных вариантов, равных верному, нет (темы 6, 10, 14, 20 проверяет tests/gen.js): ' + JSON.stringify(twins));
 console.log('    разложено по формуле, но не до конца (общий множитель в скобках), [всего, таких]: ' + JSON.stringify(whole));
 ok(IDS.every((id) => /square|binom|identité|suma por|平方差|множител/.test(L.dict[id].qFactor)), 'в «Разложите на множители» названа формула');
 const qs = new Set([...read('10-gen.js').matchAll(/\bq(?::| =) (?:lv === 3 \? |wantTrue \? )?'([^']+)'(?: : '([^']+)')?/g)].flatMap((m) => [m[1], m[2]]).filter(Boolean).concat([...read('10-gen.js').matchAll(/exprTask\('([^']+)'/g)].map((m) => m[1])));
