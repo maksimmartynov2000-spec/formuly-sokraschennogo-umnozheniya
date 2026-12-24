@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="app-build" content="2026-12-24·e883aca8">
+<meta name="app-build" content="2026-12-24·a6bb1e9d">
 <meta name="app-version" content="9">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
@@ -357,7 +357,8 @@ html.upd #splash{display:none}
 .sp-t2{display:block;font-size:21px;line-height:1.3;margin-top:2px;color:var(--ink)}
 .sp-sub{font-size:14px;font-weight:500;line-height:1.45;color:var(--muted);opacity:0;max-width:30em;margin-top:4px}
 .sp-title span.sp-t2{white-space:nowrap}
-@media (min-width:700px) and (min-height:700px){.sp-in{width:min(620px,80vw)}.sp-title{font-size:58px}.sp-t2{font-size:28px}.sp-sub{font-size:17px;white-space:nowrap}}
+.sp-title.one{font-size:34px;white-space:normal;text-wrap:balance} /* не по-русски: одно название без второй строки */
+@media (min-width:700px) and (min-height:700px){.sp-in{width:min(620px,80vw)}.sp-title{font-size:58px}.sp-title.one{font-size:46px}.sp-t2{font-size:28px}.sp-sub{font-size:17px;white-space:nowrap}}
 .sp-bar{width:58%;height:5px;border-radius:99px;background:var(--grid);overflow:hidden;margin-top:18px}
 .sp-bar>i{display:block;height:100%;width:0;border-radius:99px;background:var(--amber);animation:sp-load 10s cubic-bezier(.3,.6,.4,1) forwards}
 #splash.loaded .sp-bar>i{width:100%;animation:none;transition:width .2s}
@@ -1276,6 +1277,7 @@ window.L10N = (function () {
 (function (L) {
   'use strict';
   L.add('ru', {
+    appName: 'Формулы сокращённого умножения', appShort: 'Формулы',
     lead: 'Тренажёр: квадрат суммы, квадрат разности, разность квадратов',
     formulas: 'Формулы', fs: 'Квадрат суммы', fd: 'Квадрат разности', fq: 'Разность квадратов',
     lv1: 'База', ls1: 'Формулы в чистом виде',
@@ -1316,6 +1318,7 @@ window.L10N = (function () {
   });
 
   var gb = {
+    appName: 'Special Products', appShort: 'Special Products',
     lead: 'Practise (a + b)², (a − b)² and the difference of two squares',
     formulas: 'Formulas', fs: '(a + b)²', fd: '(a − b)²', fq: 'Difference of two squares',
     lv1: 'Basics', ls1: 'The formulas in their simplest form',
@@ -1357,6 +1360,7 @@ window.L10N = (function () {
   L.add('en-GB', gb);
   L.add('en-US', gb);
   L.add('en-US', {
+    appName: 'Special Products', appShort: 'Special Products',
     lead: 'Practice the square of a sum, the square of a difference and the difference of squares',
     fs: 'Square of a sum', fd: 'Square of a difference', fq: 'Difference of squares',
     ls2: 'Harder coefficients, two variables, radicals, formulas in disguise', ls3: 'Simplifying, rational expressions, equations',
@@ -1385,7 +1389,9 @@ window.L10N = (function () {
   });
 
   L.add('de', {
-    lead: 'Übe die drei binomischen Formeln',
+    appName: 'Binomische Formeln', appShort: 'Binomische Formeln',
+    splashLoading: '„{app}“ wird geladen', instTitle: '„{app}“ als App hinzufügen',
+    lead: 'Übe Ausmultiplizieren und Faktorisieren',
     formulas: 'Formeln', fs: '1. binomische Formel', fd: '2. binomische Formel', fq: '3. binomische Formel',
     lv1: 'Grundlagen', ls1: 'Die Formeln in einfacher Form',
     lv2: 'Mittel', ls2: 'Schwierigere Koeffizienten, zwei Variablen, Wurzeln, versteckte Formeln',
@@ -1420,12 +1426,14 @@ window.L10N = (function () {
     qPair: 'Ergänze die fehlenden Terme (der Reihe nach: 1, dann 2)', qRoots: 'Berechne den Wert des Terms', qValue: 'Berechne den Wert des Terms',
     qSame: 'Welcher Term ist gleichwertig?', qSimplify: 'Vereinfache den Term', qReduce: 'Kürze so weit wie möglich', qSolve: 'Löse die Gleichung',
     xAt: 'für {a}', xAt2: 'für {a} und {b}', xAnd: 'und', xNone: 'keine Lösung', xAny: '{v} beliebig',
-    splash: '1.,\u00a02.\u00a0und 3.\u00a0binomische\u00a0Formel',
+    splash: '(a\u00a0+\u00a0b)² · (a\u00a0−\u00a0b)² · (a\u00a0+\u00a0b)(a\u00a0−\u00a0b)',
     codeNoteCloud: 'Dein Fortschritt wird schon in der Cloud gespeichert. Den Code brauchst du nur, wenn die Cloud nicht erreichbar ist: Schick ihn deiner Lehrkraft oder füge ihn auf einem anderen Gerät ein.'
   });
 
   L.add('fr', {
-    lead: 'Entraîne-toi sur les identités remarquables',
+    appName: 'Identités remarquables', appShort: 'Identités remarquables',
+    splashLoading: '«\u00a0{app}\u00a0»\u00a0: chargement', instTitle: 'Ajoute «\u00a0{app}\u00a0» à ton écran',
+    lead: 'Entraîne-toi à développer et à factoriser',
     formulas: 'Formules', fs: 'Carré d’une somme', fd: 'Carré d’une différence', fq: 'Différence de deux carrés',
     lv1: 'Les bases', ls1: 'Les formules sous leur forme simple',
     lv2: 'Intermédiaire', ls2: 'Coefficients plus difficiles, deux lettres, racines carrées, formules cachées',
@@ -1465,7 +1473,9 @@ window.L10N = (function () {
   });
 
   L.add('es', {
-    lead: 'Practica los productos notables',
+    appName: 'Productos notables', appShort: 'Productos notables',
+    splashLoading: '«{app}»: cargando', instTitle: 'Añade «{app}» a tu pantalla',
+    lead: 'Practica cómo desarrollar y factorizar expresiones',
     formulas: 'Fórmulas', fs: 'Cuadrado de una suma', fd: 'Cuadrado de una diferencia', fq: 'Diferencia de cuadrados',
     lv1: 'Lo básico', ls1: 'Las fórmulas en su forma más sencilla',
     lv2: 'Intermedio', ls2: 'Coeficientes más difíciles, dos letras, raíces, fórmulas camufladas',
@@ -1506,7 +1516,9 @@ window.L10N = (function () {
   });
 
   L.add('zh', {
-    lead: '乘法公式练习：完全平方公式和平方差公式',
+    appName: '乘法公式', appShort: '乘法公式',
+    splashLoading: '“{app}”正在加载', instTitle: '把“{app}”添加到屏幕',
+    lead: '练习整式乘法和因式分解',
     formulas: '公式', fs: '两数和的完全平方公式', fd: '两数差的完全平方公式', fq: '平方差公式',
     lv1: '基础', ls1: '直接套用公式',
     lv2: '提高', ls2: '系数更复杂、两个字母、根式、变形的公式',
@@ -2650,8 +2662,10 @@ const LANG = (() => {
   return S;
 })();
 
-// На экран «Домой» приложение ставится под коротким названием — в приглашении установить стоит оно
-const sayIn = (ui, task, key, p) => window.L10N.say(ui, task, key, Object.assign({ app: key === 'instTitle' ? APP.short : APP.name, code: CODE_PREFIX, m: MASTER_N }, p));
+// Название приложения — на языке интерфейса (решение от 24.12.2026); в отчёте для репетитора — русское (APP.name).
+// На экран «Домой» приложение ставится под коротким названием — в приглашении установить стоит оно.
+const appName = (ui) => window.L10N.say(ui, ui, 'appName'), appShort = (ui) => window.L10N.say(ui, ui, 'appShort');
+const sayIn = (ui, task, key, p) => window.L10N.say(ui, task, key, Object.assign({ app: key === 'instTitle' ? appShort(ui) : appName(ui), code: CODE_PREFIX, m: MASTER_N }, p));
 const U = (key, p) => sayIn(LANG.ui, LANG.task, key, p);
 const T = (key, p) => sayIn(LANG.task, LANG.task, key, p);
 const RU = (key, p) => sayIn('ru', 'ru', key, p);
@@ -2705,6 +2719,21 @@ const dateText = (d, opt) => new Date(d).toLocaleString(LANG.ui === 'ru' ? 'ru-R
 const whenText = (ms) => dateText(ms, { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
 const pctText = (a, b) => U('pct', { n: pct(a, b) });
 const sentences = (...a) => a.filter(Boolean).join(LANG.ui === 'zh' ? '' : ' ');
+
+// Название там, где его не рисует show(): вкладка браузера, заставка, подпись под значком.
+// Подпись под значком: apple-mobile-web-app-title — для iPhone и iPad (берёт ли Safari её, когда есть манифест, проверить можно только на устройстве);
+// Android и компьютер берут её из манифеста, он один и русский.
+function drawName() {
+  const name = appName(LANG.ui), short = appShort(LANG.ui);
+  document.title = name;
+  document.querySelector('meta[name="apple-mobile-web-app-title"]').content = short;
+  document.querySelector('meta[name="application-name"]').content = short;
+  const sp = document.getElementById('spTitle');
+  if (!sp || sp.lang === window.L10N.html(LANG.ui)) return;
+  sp.lang = window.L10N.html(LANG.ui);
+  sp.classList.toggle('one', LANG.ui !== 'ru');
+  if (LANG.ui === 'ru') sp.innerHTML = 'Формулы<span class="sp-t2">сокращённого умножения</span>'; else sp.textContent = name;
+}
 
 /* ===== js/36-cloud.js ===== */
 // ===================== Прогресс в облаке =====================
@@ -2978,13 +3007,14 @@ const dots = (n, big) => '<span class="dots' + (big ? ' big' : '') + '" aria-lab
 
 // ---------- шапка и вкладки ----------
 function setBar() {
+  drawName();
   const root = !UI.view;
   document.documentElement.classList.toggle('isroot', root && !!me());
   document.documentElement.classList.toggle('notab', !root || !me());
   $('#abBack').hidden = root;
   $('#tMe').hidden = !root || !me();
   $('#tF').hidden = !me();
-  let title = APP.short;
+  let title = appShort(LANG.ui);
   if (me()) {
     if (UI.view === 'topic') title = topicName(UI.topic);
     else if (UI.view === 'mixrun') title = U('tabMix');
@@ -3069,8 +3099,8 @@ function go(patch) { Object.assign(UI, patch); show(); window.scrollTo(0, 0); en
 // ---------- первое открытие ----------
 function viewStart() {
   return '<div class="start">'
-    + '<div class="logo" lang="ru">Формулы<br>сокращённого умножения</div>'
-    + (LANG.ui === 'ru' ? '' : '<p class="lead">' + U('lead') + '</p>') // название русское — на других языках под ним сказано, что это
+    + '<div class="logo">' + (LANG.ui === 'ru' ? 'Формулы<br>сокращённого умножения' : appName(LANG.ui)) + '</div>'
+    + (LANG.ui === 'ru' ? '' : '<p class="lead">' + U('lead') + '</p>') // по-русски — как в версии 8, без пояснения
     + '<div class="card fml" style="text-align:center"><div class="start-f">' + FORMULAS.map((F) => '<div class="mx" style="font-size:22px">' + formulaHtml(F) + '</div>').join('') + '</div></div>'
     + '<div class="card"><h3>' + U('whoName') + '</h3><p>' + U('whoNote') + '</p>'
     + '<div style="margin-top:12px"><input class="text" id="inName" type="text" autocomplete="given-name" maxlength="40" placeholder="' + U('name') + '" enterkeyhint="go"></div>'
@@ -3311,7 +3341,7 @@ function drawSheet() {
   el.innerHTML = sheetHtml();
   el.classList.toggle('full', setupFull(UI.sheet)); // первый запуск — на весь экран
   const h = el.querySelector('h1, h2');
-  el.setAttribute('aria-label', h ? h.textContent : APP.name);
+  el.setAttribute('aria-label', h ? h.textContent : appName(LANG.ui));
 }
 function refreshSheet() { if (UI.sheet) drawSheet(); }
 const sheetHead = (title) => '<div class="sh-head"><h2>' + title + '</h2><button type="button" class="sh-x" data-act="close" aria-label="' + U('closeX') + '">✕</button></div>';
@@ -4046,7 +4076,7 @@ function applyTheme(t) {
 
 // ---------- запуск ----------
 function boot() {
-  drawLang();
+  drawLang(); drawName();
   if (window.appUpdated) { // человек возвращается туда, где был: заставку не показываем (в разметке её прячет класс upd)
     splashGone = true;
     const el = document.getElementById('splash');

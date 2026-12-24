@@ -48,13 +48,14 @@ const dots = (n, big) => '<span class="dots' + (big ? ' big' : '') + '" aria-lab
 
 // ---------- шапка и вкладки ----------
 function setBar() {
+  drawName();
   const root = !UI.view;
   document.documentElement.classList.toggle('isroot', root && !!me());
   document.documentElement.classList.toggle('notab', !root || !me());
   $('#abBack').hidden = root;
   $('#tMe').hidden = !root || !me();
   $('#tF').hidden = !me();
-  let title = APP.short;
+  let title = appShort(LANG.ui);
   if (me()) {
     if (UI.view === 'topic') title = topicName(UI.topic);
     else if (UI.view === 'mixrun') title = U('tabMix');
@@ -139,8 +140,8 @@ function go(patch) { Object.assign(UI, patch); show(); window.scrollTo(0, 0); en
 // ---------- первое открытие ----------
 function viewStart() {
   return '<div class="start">'
-    + '<div class="logo" lang="ru">Формулы<br>сокращённого умножения</div>'
-    + (LANG.ui === 'ru' ? '' : '<p class="lead">' + U('lead') + '</p>') // название русское — на других языках под ним сказано, что это
+    + '<div class="logo">' + (LANG.ui === 'ru' ? 'Формулы<br>сокращённого умножения' : appName(LANG.ui)) + '</div>'
+    + (LANG.ui === 'ru' ? '' : '<p class="lead">' + U('lead') + '</p>') // по-русски — как в версии 8, без пояснения
     + '<div class="card fml" style="text-align:center"><div class="start-f">' + FORMULAS.map((F) => '<div class="mx" style="font-size:22px">' + formulaHtml(F) + '</div>').join('') + '</div></div>'
     + '<div class="card"><h3>' + U('whoName') + '</h3><p>' + U('whoNote') + '</p>'
     + '<div style="margin-top:12px"><input class="text" id="inName" type="text" autocomplete="given-name" maxlength="40" placeholder="' + U('name') + '" enterkeyhint="go"></div>'
@@ -381,7 +382,7 @@ function drawSheet() {
   el.innerHTML = sheetHtml();
   el.classList.toggle('full', setupFull(UI.sheet)); // первый запуск — на весь экран
   const h = el.querySelector('h1, h2');
-  el.setAttribute('aria-label', h ? h.textContent : APP.name);
+  el.setAttribute('aria-label', h ? h.textContent : appName(LANG.ui));
 }
 function refreshSheet() { if (UI.sheet) drawSheet(); }
 const sheetHead = (title) => '<div class="sh-head"><h2>' + title + '</h2><button type="button" class="sh-x" data-act="close" aria-label="' + U('closeX') + '">✕</button></div>';

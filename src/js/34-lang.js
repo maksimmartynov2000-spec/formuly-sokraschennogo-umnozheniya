@@ -29,8 +29,10 @@ const LANG = (() => {
   return S;
 })();
 
-// На экран «Домой» приложение ставится под коротким названием — в приглашении установить стоит оно
-const sayIn = (ui, task, key, p) => window.L10N.say(ui, task, key, Object.assign({ app: key === 'instTitle' ? APP.short : APP.name, code: CODE_PREFIX, m: MASTER_N }, p));
+// Название приложения — на языке интерфейса (решение от 24.12.2026); в отчёте для репетитора — русское (APP.name).
+// На экран «Домой» приложение ставится под коротким названием — в приглашении установить стоит оно.
+const appName = (ui) => window.L10N.say(ui, ui, 'appName'), appShort = (ui) => window.L10N.say(ui, ui, 'appShort');
+const sayIn = (ui, task, key, p) => window.L10N.say(ui, task, key, Object.assign({ app: key === 'instTitle' ? appShort(ui) : appName(ui), code: CODE_PREFIX, m: MASTER_N }, p));
 const U = (key, p) => sayIn(LANG.ui, LANG.task, key, p);
 const T = (key, p) => sayIn(LANG.task, LANG.task, key, p);
 const RU = (key, p) => sayIn('ru', 'ru', key, p);
@@ -84,3 +86,18 @@ const dateText = (d, opt) => new Date(d).toLocaleString(LANG.ui === 'ru' ? 'ru-R
 const whenText = (ms) => dateText(ms, { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
 const pctText = (a, b) => U('pct', { n: pct(a, b) });
 const sentences = (...a) => a.filter(Boolean).join(LANG.ui === 'zh' ? '' : ' ');
+
+// Название там, где его не рисует show(): вкладка браузера, заставка, подпись под значком.
+// Подпись под значком: apple-mobile-web-app-title — для iPhone и iPad (берёт ли Safari её, когда есть манифест, проверить можно только на устройстве);
+// Android и компьютер берут её из манифеста, он один и русский.
+function drawName() {
+  const name = appName(LANG.ui), short = appShort(LANG.ui);
+  document.title = name;
+  document.querySelector('meta[name="apple-mobile-web-app-title"]').content = short;
+  document.querySelector('meta[name="application-name"]').content = short;
+  const sp = document.getElementById('spTitle');
+  if (!sp || sp.lang === window.L10N.html(LANG.ui)) return;
+  sp.lang = window.L10N.html(LANG.ui);
+  sp.classList.toggle('one', LANG.ui !== 'ru');
+  if (LANG.ui === 'ru') sp.innerHTML = 'Формулы<span class="sp-t2">сокращённого умножения</span>'; else sp.textContent = name;
+}

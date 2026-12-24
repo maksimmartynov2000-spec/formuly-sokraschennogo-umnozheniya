@@ -6,7 +6,7 @@ function applyTheme(t) {
 
 // ---------- запуск ----------
 function boot() {
-  drawLang();
+  drawLang(); drawName();
   if (window.appUpdated) { // человек возвращается туда, где был: заставку не показываем (в разметке её прячет класс upd)
     splashGone = true;
     const el = document.getElementById('splash');

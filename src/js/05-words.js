@@ -9,6 +9,7 @@
 (function (L) {
   'use strict';
   L.add('ru', {
+    appName: 'Формулы сокращённого умножения', appShort: 'Формулы',
     lead: 'Тренажёр: квадрат суммы, квадрат разности, разность квадратов',
     formulas: 'Формулы', fs: 'Квадрат суммы', fd: 'Квадрат разности', fq: 'Разность квадратов',
     lv1: 'База', ls1: 'Формулы в чистом виде',
@@ -49,6 +50,7 @@
   });
 
   var gb = {
+    appName: 'Special Products', appShort: 'Special Products',
     lead: 'Practise (a + b)², (a − b)² and the difference of two squares',
     formulas: 'Formulas', fs: '(a + b)²', fd: '(a − b)²', fq: 'Difference of two squares',
     lv1: 'Basics', ls1: 'The formulas in their simplest form',
@@ -90,6 +92,7 @@
   L.add('en-GB', gb);
   L.add('en-US', gb);
   L.add('en-US', {
+    appName: 'Special Products', appShort: 'Special Products',
     lead: 'Practice the square of a sum, the square of a difference and the difference of squares',
     fs: 'Square of a sum', fd: 'Square of a difference', fq: 'Difference of squares',
     ls2: 'Harder coefficients, two variables, radicals, formulas in disguise', ls3: 'Simplifying, rational expressions, equations',
@@ -118,7 +121,9 @@
   });
 
   L.add('de', {
-    lead: 'Übe die drei binomischen Formeln',
+    appName: 'Binomische Formeln', appShort: 'Binomische Formeln',
+    splashLoading: '„{app}“ wird geladen', instTitle: '„{app}“ als App hinzufügen',
+    lead: 'Übe Ausmultiplizieren und Faktorisieren',
     formulas: 'Formeln', fs: '1. binomische Formel', fd: '2. binomische Formel', fq: '3. binomische Formel',
     lv1: 'Grundlagen', ls1: 'Die Formeln in einfacher Form',
     lv2: 'Mittel', ls2: 'Schwierigere Koeffizienten, zwei Variablen, Wurzeln, versteckte Formeln',
@@ -153,12 +158,14 @@
     qPair: 'Ergänze die fehlenden Terme (der Reihe nach: 1, dann 2)', qRoots: 'Berechne den Wert des Terms', qValue: 'Berechne den Wert des Terms',
     qSame: 'Welcher Term ist gleichwertig?', qSimplify: 'Vereinfache den Term', qReduce: 'Kürze so weit wie möglich', qSolve: 'Löse die Gleichung',
     xAt: 'für {a}', xAt2: 'für {a} und {b}', xAnd: 'und', xNone: 'keine Lösung', xAny: '{v} beliebig',
-    splash: '1.,\u00a02.\u00a0und 3.\u00a0binomische\u00a0Formel',
+    splash: '(a\u00a0+\u00a0b)² · (a\u00a0−\u00a0b)² · (a\u00a0+\u00a0b)(a\u00a0−\u00a0b)',
     codeNoteCloud: 'Dein Fortschritt wird schon in der Cloud gespeichert. Den Code brauchst du nur, wenn die Cloud nicht erreichbar ist: Schick ihn deiner Lehrkraft oder füge ihn auf einem anderen Gerät ein.'
   });
 
   L.add('fr', {
-    lead: 'Entraîne-toi sur les identités remarquables',
+    appName: 'Identités remarquables', appShort: 'Identités remarquables',
+    splashLoading: '«\u00a0{app}\u00a0»\u00a0: chargement', instTitle: 'Ajoute «\u00a0{app}\u00a0» à ton écran',
+    lead: 'Entraîne-toi à développer et à factoriser',
     formulas: 'Formules', fs: 'Carré d’une somme', fd: 'Carré d’une différence', fq: 'Différence de deux carrés',
     lv1: 'Les bases', ls1: 'Les formules sous leur forme simple',
     lv2: 'Intermédiaire', ls2: 'Coefficients plus difficiles, deux lettres, racines carrées, formules cachées',
@@ -198,7 +205,9 @@
   });
 
   L.add('es', {
-    lead: 'Practica los productos notables',
+    appName: 'Productos notables', appShort: 'Productos notables',
+    splashLoading: '«{app}»: cargando', instTitle: 'Añade «{app}» a tu pantalla',
+    lead: 'Practica cómo desarrollar y factorizar expresiones',
     formulas: 'Fórmulas', fs: 'Cuadrado de una suma', fd: 'Cuadrado de una diferencia', fq: 'Diferencia de cuadrados',
     lv1: 'Lo básico', ls1: 'Las fórmulas en su forma más sencilla',
     lv2: 'Intermedio', ls2: 'Coeficientes más difíciles, dos letras, raíces, fórmulas camufladas',
@@ -239,7 +248,9 @@
   });
 
   L.add('zh', {
-    lead: '乘法公式练习：完全平方公式和平方差公式',
+    appName: '乘法公式', appShort: '乘法公式',
+    splashLoading: '“{app}”正在加载', instTitle: '把“{app}”添加到屏幕',
+    lead: '练习整式乘法和因式分解',
     formulas: '公式', fs: '两数和的完全平方公式', fd: '两数差的完全平方公式', fq: '平方差公式',
     lv1: '基础', ls1: '直接套用公式',
     lv2: '提高', ls2: '系数更复杂、两个字母、根式、变形的公式',

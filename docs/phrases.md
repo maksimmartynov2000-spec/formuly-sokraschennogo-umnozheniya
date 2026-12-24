@@ -30,7 +30,7 @@
 | `xAnd` | и | and | and | und | et | ; | 和 |
 | `xNone` | корней нет | no solutions | no solution | keine Lösung | aucune solution | sin solución | 无解 |
 | `xAny` | {v} — любое число | {v} is any number | {v} is any number | {v} beliebig | {v} quelconque | {v} es cualquier número | {v} 为任意数 |
-| `splash` | Квадрат суммы · Квадрат разности · Разность квадратов | (a + b)² · (a − b)² · Difference of two squares | Square of a sum · Square of a difference · Difference of squares | 1., 2. und 3. binomische Formel | Carré d’une somme · Carré d’une différence · Différence de deux carrés | Cuadrado de una suma · Cuadrado de una diferencia · Diferencia de cuadrados | 完全平方公式 · 平方差公式 |
+| `splash` | Квадрат суммы · Квадрат разности · Разность квадратов | (a + b)² · (a − b)² · Difference of two squares | Square of a sum · Square of a difference · Difference of squares | (a + b)² · (a − b)² · (a + b)(a − b) | Carré d’une somme · Carré d’une différence · Différence de deux carrés | Cuadrado de una suma · Cuadrado de una diferencia · Diferencia de cuadrados | 完全平方公式 · 平方差公式 |
 
 ## Формулы, темы и уровни
 
@@ -38,8 +38,12 @@
 
 | Ключ | Русский | English (UK) | English (US) | Deutsch | Français | Español | 中文 |
 |---|---|---|---|---|---|---|---|
+| `splashLoading` | {app} — загрузка | {app} — loading | {app} — loading | „{app}“ wird geladen | « {app} » : chargement | «{app}»: cargando | “{app}”正在加载 |
 | `codeNoteCloud` | Прогресс и так сохраняется в облаке. Код пригодится, если облако недоступно: отправьте его репетитору или вставьте на другом устройстве. | Your progress is already saved in the cloud. The code is useful if the cloud isn’t available: send it to your tutor or paste it on another device. | Your progress is already saved in the cloud. The code is useful if the cloud isn’t available: send it to your tutor or paste it on another device. | Dein Fortschritt wird schon in der Cloud gespeichert. Den Code brauchst du nur, wenn die Cloud nicht erreichbar ist: Schick ihn deiner Lehrkraft oder füge ihn auf einem anderen Gerät ein. | Ta progression est déjà enregistrée dans le cloud. Le code sert si le cloud n’est pas disponible : envoie-le à ton prof ou colle-le sur un autre appareil. | Tu progreso ya se guarda en la nube. El código sirve si la nube no está disponible: envíalo a tu profe o pégalo en otro dispositivo. | 进度已经保存在云端。云端无法使用时可以用这个代码：发给老师，或者粘贴到另一台设备上。 |
-| `lead` | Тренажёр: квадрат суммы, квадрат разности, разность квадратов | Practise (a + b)², (a − b)² and the difference of two squares | Practice the square of a sum, the square of a difference and the difference of squares | Übe die drei binomischen Formeln | Entraîne-toi sur les identités remarquables | Practica los productos notables | 乘法公式练习：完全平方公式和平方差公式 |
+| `instTitle` | Добавьте {app} на экран | Add {app} to your screen | Add {app} to your screen | „{app}“ als App hinzufügen | Ajoute « {app} » à ton écran | Añade «{app}» a tu pantalla | 把“{app}”添加到屏幕 |
+| `appName` | Формулы сокращённого умножения | Special Products | Special Products | Binomische Formeln | Identités remarquables | Productos notables | 乘法公式 |
+| `appShort` | Формулы | Special Products | Special Products | Binomische Formeln | Identités remarquables | Productos notables | 乘法公式 |
+| `lead` | Тренажёр: квадрат суммы, квадрат разности, разность квадратов | Practise (a + b)², (a − b)² and the difference of two squares | Practice the square of a sum, the square of a difference and the difference of squares | Übe Ausmultiplizieren und Faktorisieren | Entraîne-toi à développer et à factoriser | Practica cómo desarrollar y factorizar expresiones | 练习整式乘法和因式分解 |
 | `formulas` | Формулы | Formulas | Formulas | Formeln | Formules | Fórmulas | 公式 |
 | `fs` | Квадрат суммы | (a + b)² | Square of a sum | 1. binomische Formel | Carré d’une somme | Cuadrado de una suma | 两数和的完全平方公式 |
 | `fd` | Квадрат разности | (a − b)² | Square of a difference | 2. binomische Formel | Carré d’une différence | Cuadrado de una diferencia | 两数差的完全平方公式 |
@@ -113,7 +117,6 @@
 | `navLabel` | Разделы | Sections | Sections | Bereiche | Sections | Secciones | 栏目 |
 | `meBtn` | Ученик и прогресс | Student and progress | Student and progress | Profil und Fortschritt | Élève et progression | Estudiante y progreso | 学生和进度 |
 | `closeX` | Закрыть | Close | Close | Schließen | Fermer | Cerrar | 关闭 |
-| `splashLoading` | {app} — загрузка | {app} — loading | {app} — loading | {app} wird geladen | {app} : chargement | {app}: cargando | {app} 正在加载 |
 | `tasksN` | one: {n} задание<br>few: {n} задания<br>many: {n} заданий | one: {n} question<br>other: {n} questions | one: {n} question<br>other: {n} questions | one: {n} Aufgabe<br>other: {n} Aufgaben | one: {n} exercice<br>other: {n} exercices | one: {n} ejercicio<br>other: {n} ejercicios | other: {n} 道题 |
 | `tasksW` | one: задание<br>few: задания<br>many: заданий | one: question<br>other: questions | one: question<br>other: questions | one: Aufgabe<br>other: Aufgaben | one: exercice<br>other: exercices | one: ejercicio<br>other: ejercicios | other: 道题 |
 | `ofN` | {a} из {b} | {a} of {b} | {a} of {b} | {a} von {b} | {a} sur {b} | {a} de {b} | {a}/{b} |
@@ -270,7 +273,6 @@
 | `install` | Установить | Install | Install | Installieren | Installer | Instalar | 安装 |
 | `installRow` | Установить на экран | Add to your screen | Add to your screen | Als App hinzufügen | Ajouter à l’écran | Añadir a la pantalla | 添加到屏幕 |
 | `installed` | Уже установлено | Already installed | Already installed | Schon installiert | Déjà installée | Ya está instalada | 已安装 |
-| `instTitle` | Добавьте {app} на экран | Add {app} to your screen | Add {app} to your screen | {app} als App hinzufügen | Ajoute {app} à ton écran | Añade {app} a tu pantalla | 把 {app} 添加到屏幕 |
 | `instWhy` | Приложение будет открываться одним касанием, даже без интернета. | It will open with one tap, even without the internet. | It will open with one tap, even without the internet. | Dann öffnest du die App mit einem Tippen, auch ohne Internet. | L’appli s’ouvrira d’un seul geste, même sans Internet. | Se abrirá con un toque, incluso sin internet. | 以后点一下就能打开，没有网络也能用。 |
 | `instInApp` | Страница открыта внутри другого приложения, отсюда установить нельзя. | This page is open inside another app, so you can’t install it from here. | This page is open inside another app, so you can’t install it from here. | Diese Seite ist in einer anderen App geöffnet. Von hier aus kannst du sie nicht installieren. | Cette page est ouverte dans une autre application. On ne peut pas l’installer d’ici. | Esta página está abierta dentro de otra aplicación y desde aquí no se puede instalar. | 这个页面是在另一个应用里打开的，在这里无法安装。 |
 | `inApp1` | Откройте меню [dots] и выберите пункт «Открыть в браузере» или «Открыть в Safari». Название зависит от приложения. | Open the [dots] menu and choose “Open in browser” or “Open in Safari”. The wording depends on the app. | Open the [dots] menu and choose “Open in browser” or “Open in Safari”. The wording depends on the app. | Öffne das Menü [dots] und wähle „Im Browser öffnen“ oder „In Safari öffnen“. Der Name hängt von der App ab. | Ouvre le menu [dots] et choisis « Ouvrir dans le navigateur » ou « Ouvrir dans Safari ». Le nom dépend de l’application. | Abre el menú [dots] y elige «Abrir en el navegador» o «Abrir en Safari». El nombre depende de la aplicación. | 打开 [dots] 菜单，选择“在浏览器中打开”或“在 Safari 中打开”。不同应用的名称可能不一样。 |

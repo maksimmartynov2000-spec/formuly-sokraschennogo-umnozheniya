@@ -1082,7 +1082,7 @@ section('v7: вид', async (T, browser, ok) => {
       if (id === 1 && !land) ok(await edge('#abBack') <= 1, `${L}: «Назад» — в одну линию с карточками`);
       await page.waitForTimeout(200); await page.click('.opt[data-opt="0"]'); await still(page);
       const y0 = await page.evaluate(() => window.scrollY);
-      await page.evaluate(() => window.scrollTo(0, 0)); tops.add(Math.round((await rect(page, '.qcard')).top)); await page.evaluate((y) => window.scrollTo(0, y), y0);
+      tops.add(await page.evaluate(() => { window.scrollTo({ top: 0, behavior: 'instant' }); return Math.round(document.querySelector('.qcard').getBoundingClientRect().top + window.scrollY); })); /* одним вызовом: плавная прокрутка к «Дальше» могла ещё идти */ await page.evaluate((y) => window.scrollTo(0, y), y0);
       const n = await rect(page, '.next');
       if (n.bottom > h - 8) cut.push(`${id}: ${Math.round(n.bottom)}`);
       if (land) {
@@ -1304,9 +1304,11 @@ section('языки: 49 пар языков', async (T, browser, ok) => {
     const r = await page.evaluate(([ui, task]) => {
       LANG.ui = ui; LANG.task = task; drawLang();
       const o = window.__walk(ui === 'ru' || ui === 'de'), out = [];
+      const nm = L10N.dict[ui], meta = (n) => document.querySelector('meta[name="' + n + '"]').content;
+      if (document.title !== nm.appName || meta('apple-mobile-web-app-title') !== nm.appShort || meta('application-name') !== nm.appShort) out.push('название: ' + document.title);
       for (const k in o) {
         if (k === 'отчёт') continue;
-        const t = o[k].replace(/Русский/g, '').replace(/Формулы(сокращённого умножения)?/g, ''); // название приложения не переводится
+        const t = o[k].replace(/Русский/g, '');
         if (/\[[\w. ]+\]|\{\w+\}|undefined|NaN/.test(t)) out.push(k + ': дыра ' + t.match(/.{0,30}(\[[\w. ]+\]|\{\w+\}|undefined|NaN).{0,20}/)[0]);
         if (ui !== 'ru' && task !== 'ru' && /[а-яё]/i.test(t)) out.push(k + ': кириллица «' + t.match(/.{0,20}[а-яё]+.{0,20}/i)[0] + '»');
         if (ui !== 'zh' && task !== 'zh' && /[\u3400-\u9fff]/.test(t.replace(/中文/g, ''))) out.push(k + ': иероглифы');
@@ -1335,6 +1337,8 @@ section('языки: первый запуск', async (T, browser, ok) => {
     const page = await ctx.newPage(), errs = []; page.on('pageerror', (e) => errs.push(String(e)));
     await page.goto(T.origin + '/');
     const sp = await page.evaluate(() => [document.getElementById('spSub').textContent, document.querySelector('.sp-tap').textContent, T('splash'), U('splashTap'), LANG.ui, LANG.task, LANG.first]);
+    const nm = await page.evaluate(() => [document.getElementById('spTitle').textContent.replace('Формулысокр', 'Формулы сокр'), document.getElementById('spTitle').lang, document.title, document.getElementById('splash').getAttribute('aria-label'), L10N.dict[LANG.ui].appName, L10N.html(LANG.ui)]);
+    ok(nm[0] === nm[4] && nm[1] === nm[5] && nm[2] === nm[4] && nm[3].includes(nm[4]), `${locale}: название на заставке и во вкладке — ${nm.join(' | ')}`);
     ok(sp[0] === sp[2] && sp[1] === sp[3] && sp[4] === id && sp[5] === id && sp[6], `${locale}: заставка и первый запуск — ${id}`);
     ok(await page.evaluate(() => window.appBusy()), `${locale}: на первом запуске обновление ждёт`);
     await noSplash(page);
