@@ -112,7 +112,7 @@ for (const t of G.TOPICS) for (let i = 0; i < N; i++) {
 }
 ok(!wrong.length, `задания на всех языках: ${n} показов читаются обратно без потерь` + list([...new Set(wrong)]));
 ok(Object.values(twins).every((v) => !v), 'неверных вариантов, равных верному, нет (темы 6, 10, 14, 20 проверяет tests/gen.js): ' + JSON.stringify(twins));
-console.log('    разложено по формуле, но не до конца (общий множитель в скобках), [всего, таких]: ' + JSON.stringify(whole));
+ok(Object.values(whole).every((v) => !v[1]), 'в «Разложите на множители» в скобках не остаётся общего множителя, [всего, таких]: ' + JSON.stringify(whole));
 ok(IDS.every((id) => /square|binom|identité|suma por|平方差|множител/.test(L.dict[id].qFactor)), 'в «Разложите на множители» названа формула');
 const qs = new Set([...read('10-gen.js').matchAll(/\bq(?::| =) (?:lv === 3 \? |wantTrue \? )?'([^']+)'(?: : '([^']+)')?/g)].flatMap((m) => [m[1], m[2]]).filter(Boolean).concat([...read('10-gen.js').matchAll(/exprTask\('([^']+)'/g)].map((m) => m[1])));
 G.LANG.task = 'de';

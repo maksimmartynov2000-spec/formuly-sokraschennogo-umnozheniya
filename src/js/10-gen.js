@@ -43,7 +43,8 @@ function shiftCoef(p, d) { const t = pterms(p)[0]; const c = qadd(t.c, Q(d)); re
 const pabs = (p) => { const t = pterms(p)[0]; return t && t.c.n < 0 ? pneg(p) : p; };
 
 // двучлен для формулы: U — с переменной, V — число или второй одночлен (оба «положительные»)
-function pickUV(lv, o) {
+// wide — числа чуть больше: для разложения, где часть пар отбрасывается (pickFold)
+function pickUV(lv, o, wide) {
   const v = pick(VAR1);
   const forms = lv === 1 ? ['x+n', 'x+n', 'kx+n'] : ['kx+n', 'kx+n', 'x+n', 'x2+n'];
   if (o.two) forms.push(lv === 1 ? 'a+kb' : 'ka+mb', lv === 1 ? 'a+kb' : 'ka+mb');
@@ -52,12 +53,13 @@ function pickUV(lv, o) {
   let U, V;
   switch (f) {
     case 'x+n': U = M(1, v); V = C(ri(1, 15)); break;
-    case 'kx+n': U = M(ri(2, lv === 1 ? 7 : 9), v); V = C(ri(1, lv === 1 ? 10 : 12)); break;
-    case 'x2+n': U = M(1, v, 2); V = C(ri(1, 9)); break;
+    case 'kx+n': U = M(ri(2, wide ? (lv === 1 ? 9 : 12) : lv === 1 ? 7 : 9), v); V = C(ri(1, wide ? (lv === 1 ? 12 : 15) : lv === 1 ? 10 : 12)); break;
+    case 'x2+n': U = M(1, v, 2); V = C(ri(1, wide ? 12 : 9)); break;
     case 'a+kb': { const [a, b] = pick(VAR2); U = M(1, a); V = M(ri(2, 5), b); break; }
     case 'ka+mb': {
       const [a, b] = pick(VAR2);
-      const k = ri(1, 7); let m = ri(1, 7); if (m === k) m = k === 7 ? 5 : k + 1;
+      const top = wide ? 9 : 7;
+      const k = ri(1, top); let m = ri(1, top); if (m === k) m = k === top ? 5 : k + 1;
       U = M(k, a); V = M(m, b); break;
     }
     case 'x+f': U = M(1, v); V = pick([C(1, 2), C(1, 3), C(1, 4), C(3, 2), C(1, 5)]); break;
@@ -77,6 +79,18 @@ function pickUV(lv, o) {
   return { U, V };
 }
 const isNum = (p) => !!pnum(p);
+// Двучлен для разложения («Версия 10»): ответ (U − V)(U + V) или (U ± V)² разложен до конца. Не годятся:
+//   общий множитель у слагаемых: 16c² − 4 = (4c − 2)(4c + 2); у дробей — общий множитель числителей: (2/3)x и 6;
+//   ещё одна разность квадратов: x⁴ − 81 = (x² − 9)(x² + 9), (x² − 4)².
+const commonNum = (U, V) => gcd(Math.abs(pterms(U)[0].c.n), Math.abs(pterms(V)[0].c.n)) > 1;
+function pickFold(kind, lv, o) {
+  for (;;) {
+    const r = pickUV(lv, o, true);
+    if (commonNum(r.U, r.V)) continue;
+    if (kind !== 's' && sqrtMono(pterms(r.U)[0]) && sqrtMono(pterms(r.V)[0])) continue;
+    return r;
+  }
+}
 
 // ---------- выбор шести вариантов ----------
 // same(a, b) — одинаковы ли варианты по смыслу; cands — типичные ошибки (берутся первыми), fill() — запасные варианты
@@ -252,7 +266,7 @@ function genExpand(kind, lv, o) {
 
 // ---------- 5, 9: свернуть в квадрат двучлена / разложить разность квадратов ----------
 function genFold(kind, lv, o) {
-  const { U, V } = pickUV(lv, o);
+  const { U, V } = pickFold(kind, lv, o);
   if (kind === 'q') {
     const src = P(psub(sqP(U), sqP(V)));
     const correct = A.mul(A.bin(U, V, -1), A.bin(U, V, 1));
