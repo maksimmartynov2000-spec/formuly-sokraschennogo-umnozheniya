@@ -751,42 +751,43 @@ function genEquation(f, o) {
 }
 
 // ---------- темы ----------
+// Названия и пояснения уровней, тем и формул — в словаре (05-words.js: lv, ls, t, d, f).
 // id — постоянный номер (по нему в коде прогресса узнаётся тема): только дописывать, не менять.
 // lv: 1 — база, 2 — ОГЭ, первая часть, 3 — ОГЭ, вторая часть.
 const LEVELS = [
-  { lv: 1, name: 'База', sub: 'Формулы в чистом виде' },
-  { lv: 2, name: 'ОГЭ · первая часть', sub: 'Сложнее коэффициенты, две переменные, корни, «замаскированные» формулы' },
-  { lv: 3, name: 'ОГЭ · вторая часть', sub: 'Упрощение, дроби, уравнения' },
+  { lv: 1 }, // База
+  { lv: 2 }, // ОГЭ · первая часть
+  { lv: 3 }, // ОГЭ · вторая часть
 ];
 const VT = (f, g, need) => ({ f, g, need });
 const TOPICS = [
-  { id: 1, lv: 1, t: 'Квадрат суммы', d: 'Раскрыть скобки', vs: [VT(['s'], (o) => genExpand('s', 1, o))] },
-  { id: 2, lv: 1, t: 'Квадрат разности', d: 'Раскрыть скобки', vs: [VT(['d'], (o) => genExpand('d', 1, o))] },
-  { id: 3, lv: 1, t: 'Разность квадратов: умножение', d: 'Перемножить скобки', vs: [VT(['q'], (o) => genExpand('q', 1, o))] },
-  { id: 4, lv: 1, t: 'Разность квадратов: разложение', d: 'Разложить на множители', vs: [VT(['q'], (o) => genFold('q', 1, o))] },
-  { id: 5, lv: 1, t: 'Свернуть в квадрат', d: 'Трёхчлен → квадрат двучлена', vs: [VT(['s'], (o) => genFold('s', 1, o)), VT(['d'], (o) => genFold('d', 1, o))] },
-  { id: 6, lv: 1, t: 'Какое равенство верное', d: 'Найти верную формулу среди ошибок', vs: [VT(['*'], (o) => genStmt(1, o, true))] },
-  { id: 7, lv: 1, t: 'Устный счёт', d: 'Считать в уме по формулам', vs: [VT(['s'], () => genCalc(1, 's')), VT(['d'], () => genCalc(1, 'd')), VT(['q'], () => genCalc(1, 'q'))] },
-  { id: 8, lv: 2, t: 'Многочлен: сложные случаи', d: 'Две переменные, дроби, минус впереди', vs: [VT(['s'], (o) => genExpand('s', 2, o)), VT(['d'], (o) => genExpand('d', 2, o)), VT(['q'], (o) => genExpand('q', 2, o))] },
-  { id: 9, lv: 2, t: 'Разложение: сложные случаи', d: 'Квадрат двучлена и разность квадратов', vs: [VT(['s'], (o) => genFold('s', 2, o)), VT(['d'], (o) => genFold('d', 2, o)), VT(['q'], (o) => genFold('q', 2, o))] },
-  { id: 10, lv: 2, t: 'Пропущенный одночлен', d: 'Дополнить до квадрата двучлена', vs: [VT(['s'], (o) => genMissing(2, o, 's')), VT(['d'], (o) => genMissing(2, o, 'd'))] },
-  { id: 11, lv: 2, t: 'Устный счёт · ОГЭ', d: 'Большие числа — по формулам', vs: [VT(['s'], () => genCalc(2, 's')), VT(['d'], () => genCalc(2, 'd')), VT(['q'], () => genCalc(2, 'q'))] },
-  { id: 12, lv: 2, t: 'Выражения с корнями', d: 'Значение выражения с корнями', vs: [VT(['s'], () => genRoots(2, 's'), 'roots'), VT(['d'], () => genRoots(2, 'd'), 'roots'), VT(['q'], () => genRoots(2, 'q'), 'roots')] },
-  { id: 13, lv: 2, t: 'Значение выражения', d: 'Сначала упростить, потом подставить', vs: [VT(['s'], (o) => genValue('s', o)), VT(['d'], (o) => genValue('d', o)), VT(['q'], (o) => genValue('q', o)), VT(['s', 'd'], (o) => genValue('sd', o))] },
-  { id: 14, lv: 2, t: 'Найди ошибку', d: 'В каком равенстве ошибка', vs: [VT(['*'], (o) => genStmt(2, o, false))] },
-  { id: 15, lv: 2, t: '«Замаскированные» формулы', d: 'Формулы в непривычной записи', vs: [VT(['s'], (o) => genMasked('s', o)), VT(['d'], (o) => genMasked('d', o)), VT(['q'], (o) => genMasked('q', o))] },
-  { id: 16, lv: 3, t: 'Упростите выражение', d: 'Раскрыть скобки и привести подобные', vs: ['s', 'd', 'q', 'sd', 'sq', 'dq'].map((f) => VT(f.split(''), (o) => genSimplify(f, o))) },
-  { id: 17, lv: 3, t: 'Упростите выражение с корнями', d: 'Корни и формулы вместе', vs: [VT(['s'], () => genRoots(3, 's'), 'roots'), VT(['d'], () => genRoots(3, 'd'), 'roots'), VT(['q'], () => genRoots(3, 'q'), 'roots')] },
-  { id: 18, lv: 3, t: 'Сократите дробь', d: 'Разложить и сократить', vs: ['q', 'sq', 'dq'].map((f) => VT(f.split(''), (o) => genFrac(f, o))) },
-  { id: 19, lv: 3, t: 'Значение дроби', d: 'Сократить, потом подставить', vs: ['q', 'sq', 'dq'].map((f) => VT(f.split(''), (o) => genFracValue(f, o))) },
-  { id: 20, lv: 3, t: 'Уравнения', d: 'После формул — линейное уравнение', vs: ['s', 'd', 'q', 'sd', 'sq', 'dq'].map((f) => VT(f.split(''), (o) => genEquation(f, o))) },
-  { id: 21, lv: 3, t: 'Вычислите удобным способом', d: 'Дроби из больших чисел', vs: [VT(['s'], () => genCalc(3, 's')), VT(['d'], () => genCalc(3, 'd')), VT(['q'], () => genCalc(3, 'q'))] },
+  { id: 1, lv: 1, vs: [VT(['s'], (o) => genExpand('s', 1, o))] }, // Квадрат суммы
+  { id: 2, lv: 1, vs: [VT(['d'], (o) => genExpand('d', 1, o))] }, // Квадрат разности
+  { id: 3, lv: 1, vs: [VT(['q'], (o) => genExpand('q', 1, o))] }, // Разность квадратов: умножение
+  { id: 4, lv: 1, vs: [VT(['q'], (o) => genFold('q', 1, o))] }, // Разность квадратов: разложение
+  { id: 5, lv: 1, vs: [VT(['s'], (o) => genFold('s', 1, o)), VT(['d'], (o) => genFold('d', 1, o))] }, // Свернуть в квадрат
+  { id: 6, lv: 1, vs: [VT(['*'], (o) => genStmt(1, o, true))] }, // Какое равенство верное
+  { id: 7, lv: 1, vs: [VT(['s'], () => genCalc(1, 's')), VT(['d'], () => genCalc(1, 'd')), VT(['q'], () => genCalc(1, 'q'))] }, // Устный счёт
+  { id: 8, lv: 2, vs: [VT(['s'], (o) => genExpand('s', 2, o)), VT(['d'], (o) => genExpand('d', 2, o)), VT(['q'], (o) => genExpand('q', 2, o))] }, // Многочлен: сложные случаи
+  { id: 9, lv: 2, vs: [VT(['s'], (o) => genFold('s', 2, o)), VT(['d'], (o) => genFold('d', 2, o)), VT(['q'], (o) => genFold('q', 2, o))] }, // Разложение: сложные случаи
+  { id: 10, lv: 2, vs: [VT(['s'], (o) => genMissing(2, o, 's')), VT(['d'], (o) => genMissing(2, o, 'd'))] }, // Пропущенный одночлен
+  { id: 11, lv: 2, vs: [VT(['s'], () => genCalc(2, 's')), VT(['d'], () => genCalc(2, 'd')), VT(['q'], () => genCalc(2, 'q'))] }, // Устный счёт · ОГЭ
+  { id: 12, lv: 2, vs: [VT(['s'], () => genRoots(2, 's'), 'roots'), VT(['d'], () => genRoots(2, 'd'), 'roots'), VT(['q'], () => genRoots(2, 'q'), 'roots')] }, // Выражения с корнями
+  { id: 13, lv: 2, vs: [VT(['s'], (o) => genValue('s', o)), VT(['d'], (o) => genValue('d', o)), VT(['q'], (o) => genValue('q', o)), VT(['s', 'd'], (o) => genValue('sd', o))] }, // Значение выражения
+  { id: 14, lv: 2, vs: [VT(['*'], (o) => genStmt(2, o, false))] }, // Найди ошибку
+  { id: 15, lv: 2, vs: [VT(['s'], (o) => genMasked('s', o)), VT(['d'], (o) => genMasked('d', o)), VT(['q'], (o) => genMasked('q', o))] }, // «Замаскированные» формулы
+  { id: 16, lv: 3, vs: ['s', 'd', 'q', 'sd', 'sq', 'dq'].map((f) => VT(f.split(''), (o) => genSimplify(f, o))) }, // Упростите выражение
+  { id: 17, lv: 3, vs: [VT(['s'], () => genRoots(3, 's'), 'roots'), VT(['d'], () => genRoots(3, 'd'), 'roots'), VT(['q'], () => genRoots(3, 'q'), 'roots')] }, // Упростите выражение с корнями
+  { id: 18, lv: 3, vs: ['q', 'sq', 'dq'].map((f) => VT(f.split(''), (o) => genFrac(f, o))) }, // Сократите дробь
+  { id: 19, lv: 3, vs: ['q', 'sq', 'dq'].map((f) => VT(f.split(''), (o) => genFracValue(f, o))) }, // Значение дроби
+  { id: 20, lv: 3, vs: ['s', 'd', 'q', 'sd', 'sq', 'dq'].map((f) => VT(f.split(''), (o) => genEquation(f, o))) }, // Уравнения
+  { id: 21, lv: 3, vs: [VT(['s'], () => genCalc(3, 's')), VT(['d'], () => genCalc(3, 'd')), VT(['q'], () => genCalc(3, 'q'))] }, // Вычислите удобным способом
 ];
 const TOPIC = {}; TOPICS.forEach((t) => { TOPIC[t.id] = t; });
 const FORMULAS = [
-  { f: 's', name: 'Квадрат суммы', l: A.sq(A.bin(pvar('a'), pvar('b'), 1)), r: P(evp(A.sq(A.bin(pvar('a'), pvar('b'), 1)))) },
-  { f: 'd', name: 'Квадрат разности', l: A.sq(A.bin(pvar('a'), pvar('b'), -1)), r: P(evp(A.sq(A.bin(pvar('a'), pvar('b'), -1)))) },
-  { f: 'q', name: 'Разность квадратов', l: P(psub(sqP(pvar('a')), sqP(pvar('b')))), r: A.mul(A.bin(pvar('a'), pvar('b'), -1), A.bin(pvar('a'), pvar('b'), 1)) },
+  { f: 's', l: A.sq(A.bin(pvar('a'), pvar('b'), 1)), r: P(evp(A.sq(A.bin(pvar('a'), pvar('b'), 1)))) }, // Квадрат суммы
+  { f: 'd', l: A.sq(A.bin(pvar('a'), pvar('b'), -1)), r: P(evp(A.sq(A.bin(pvar('a'), pvar('b'), -1)))) }, // Квадрат разности
+  { f: 'q', l: P(psub(sqP(pvar('a')), sqP(pvar('b')))), r: A.mul(A.bin(pvar('a'), pvar('b'), -1), A.bin(pvar('a'), pvar('b'), 1)) }, // Разность квадратов
 ];
 
 // какие варианты темы доступны при настройках o = {two, frac, roots, f: ['s','d','q']}

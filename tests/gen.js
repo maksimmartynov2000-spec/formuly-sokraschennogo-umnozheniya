@@ -101,7 +101,7 @@ for (const t of G.TOPICS) {
       if (i < 3 && f.length === 3 && st.two && st.frac && st.roots) examples.push(`${t.id}. ${task.q}: ${G.plain(task.x)} ${G.plain(task.x2 || '')} → ${task.opts.map((x) => (x.ok ? '[' : '') + G.plain(x.h) + (x.ok ? ']' : '')).join(' ; ')}`);
     }
   }
-  console.log(`  тема ${String(t.id).padStart(2)} ${t.t}: ${total - n0} заданий${off ? ', выключена при ' + off + ' настройках' : ''}`);
+  console.log(`  тема ${String(t.id).padStart(2)} ${G.L10N.dict.ru['t' + t.id]}: ${total - n0} заданий${off ? ', выключена при ' + off + ' настройках' : ''}`);
 }
 // разнообразие: в каждой теме мало повторов
 for (const t of G.TOPICS) {

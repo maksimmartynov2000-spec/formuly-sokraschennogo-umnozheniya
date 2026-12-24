@@ -76,7 +76,7 @@ function splashRun() {
   const g = document.createElementNS(NS, 'g'); svg.appendChild(g);
   const mk = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); (parent || g).appendChild(e); return e; };
   // степень — обычная цифра, поднятая и уменьшенная (знак ² в шрифте слишком мелкий)
-  const kind = (t) => (/^[a-z]$/.test(t) ? 'v' : /^[+−=]$/.test(t) ? 'op' : t === '·' ? 'op mul' : /^[()]$/.test(t) ? 'par' : /^[²³]$/.test(t) ? 'sq' : '');
+  const kind = (t) => (/^[a-z]$/.test(t) ? 'v' : /^[+−=]$/.test(t) ? 'op' : t === '·' ? 'op mul' : t === '×' ? 'op mul x' : /^[()]$/.test(t) ? 'par' : /^[²³]$/.test(t) ? 'sq' : '');
   const gap = (a, b) => {
     if (/mul/.test(a.k) || /mul/.test(b.k)) return 5;
     if (/op/.test(a.k) || /op/.test(b.k)) return 12;
@@ -85,7 +85,9 @@ function splashRun() {
     return 2;
   };
   const YS = sc.rows.map((r, i) => 100 + 96 * i);
-  const rows = sc.rows.map((src, ri) => {
+  // умножение и числа — как в языке заданий
+  const mul = window.L10N.rules[LANG.task].mul;
+  const rows = sc.rows.map((r) => taskNum(r.replace(/·/g, mul))).map((src, ri) => {
     const toks = src.split(' ').map((s) => { const [t, c] = s.split('/'); return { t, k: kind(t), c: c || '' }; });
     toks.forEach((o) => {
       o.el = mk('text', { class: (o.k + ' ' + o.c).trim() });
