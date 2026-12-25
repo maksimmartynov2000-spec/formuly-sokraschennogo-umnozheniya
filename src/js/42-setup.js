@@ -1,6 +1,6 @@
-// ===================== Первый запуск, настройки, установка на экран =====================
-// Перенесено из Averages (репозиторий numbers, версия 8). Окна: 'lang' — первый запуск (на весь экран, закрывается только
-// кнопкой), 'install' — установка, 'settings' — настройки. Рисует их sheetHtml (40-ui.js) через setupHtml.
+// ===================== Языки и установка на экран =====================
+// Перенесено из Averages (репозиторий numbers, версия 8). Экраны первого запуска — entryLang и entryInstall (порядок — в 41-entry.js),
+// в «Настройках» (46-settings.js) — карточки языков langCards и строка installRow. Без правок для всех тренажёров.
 function icon(name) {
   const I = {
     dots: '<circle cx="6" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="18" cy="12" r="1.9"/>',
@@ -39,7 +39,7 @@ const myDevice = () => deviceOf({
   standalone: !!(INST.done || navigator.standalone || (window.matchMedia && matchMedia('(display-mode: standalone)').matches)),
 });
 const STEPS = { iphone: ['ios1', 'ios2', 'ios3'], ipad: ['ipad1', 'ipad2', 'ios3'], android: ['and1', 'and2', 'and3'], chrome: ['chr1', 'chr2', 'and3'], edge: ['edg1', 'edg2', 'and3'], mac: ['mac1', 'mac2'], inapp: ['inApp1', 'inApp2'] };
-const stepText = (key) => U(key).replace(/\[(\w+)\]/g, (m, n) => icon(n));
+const stepText = (key) => U(key).replace(/\[(\w+)\]([.,。，]?)/g, (m, n, end) => (end ? '<span class="nb">' + icon(n) + end + '</span>' : icon(n))); // точка не уходит от значка на новую строку
 const installedLine = () => '<p class="inst-ok">' + icon('ok') + ' ' + U('installed') + '</p>';
 function installHtml(d) {
   if (d.steps === 'installed') return installedLine();
@@ -54,19 +54,14 @@ const langGroup = (which, title, note) => '<div class="card lg" role="group" ari
   const on = LANG[which] === l.id;
   return '<button type="button" class="btn lang" lang="' + l.html + '" data-lang="' + l.id + '" data-which="' + which + '" aria-pressed="' + on + '">' + l.name + '</button>';
 }).join('') + '</div></div>';
-function setupHtml(s) {
-  const langs = () => langGroup('task', 'taskLang', 'taskNote') + langGroup('ui', 'uiLang', 'uiNote');
-  const foot = (act, text, cls) => '<div class="sheet-foot"><button type="button" class="btn big wide ' + cls + '" data-act="' + act + '">' + text + '</button></div>';
-  if (s.kind === 'lang') return '<h1>' + U('pickLang') + '</h1>' + langs() + foot('langnext', U('goOn'), 'primary');
-  if (s.kind === 'install') {
-    if (s.data.first) return '<h1>' + U('instTitle') + '</h1>' + installHtml(myDevice()) + foot('close', U('later'), '');
-    return sheetHead(U('instTitle')) + installHtml(myDevice()) + foot('settings', U('back'), '');
-  }
-  return sheetHead(U('settings')) + langs()
-    + (myDevice().steps === 'installed' ? installedLine() : '<button type="button" class="btn big wide" data-act="install">' + icon('phone') + ' ' + U('installRow') + '</button>');
+const langCards = () => langGroup('task', 'taskLang', 'taskNote') + langGroup('ui', 'uiLang', 'uiNote');
+const installRow = () => (myDevice().steps === 'installed' ? installedLine() : '<button type="button" class="btn big wide" data-act="install">' + icon('phone') + ' ' + U('installRow') + '</button>');
+const stepFoot = (act, text, cls) => '<div class="step-foot"><button type="button" class="btn big wide ' + cls + '" data-act="' + act + '">' + text + '</button></div>';
+function entryLang() { return '<h1>' + U('pickLang') + '</h1>' + langCards() + stepFoot('langnext', U('goOn'), 'primary'); }
+function entryInstall() {
+  const d = myDevice(), ok = d.steps === 'installed'; // поставили прямо здесь — остаётся идти дальше
+  return '<h1>' + U('instTitle') + '</h1>' + installHtml(d) + stepFoot('installnext', U(ok ? 'goOn' : 'later'), ok ? 'primary' : '');
 }
-const SETUP = ['lang', 'install', 'settings'];
-const setupFull = (s) => s.kind === 'lang' || (s.kind === 'install' && !!s.data.first);
 
 // Подписи, которые стоят в самой странице, а не рисуются show(): вызывается при запуске и при смене языка
 function drawLang() {
@@ -86,25 +81,28 @@ function drawLang() {
 // Сменили язык: экран перерисовывается на месте — то же задание, тот же ответ, та же прокрутка
 function pickLang(which, id) {
   if (LANG[which] === id) return;
-  const y = window.scrollY, sheet = $('#sheet'), sy = sheet.scrollTop, inp = $('#inName'), name = inp ? inp.value : '';
+  const y = window.scrollY, sheet = $('#sheet'), sy = sheet.scrollTop;
   LANG.choose(which, id);
   drawLang(); show(); refreshSheet();
-  if ($('#inName')) $('#inName').value = name;
   window.scrollTo(0, y); sheet.scrollTop = sy;
   const b = $('.lang[data-which="' + which + '"][aria-pressed="true"]');
   if (b) b.focus({ preventScroll: true });
 }
-function setupAct(act, b) {
-  if (act === 'langnext') { LANG.done(); if (myDevice().steps === 'installed') closeSheet(); else openSheet('install', { first: true }); } // дальше сам не показывается, даже если закрыть приложение на установке
-  if (act === 'install') openSheet('install');
-  if (act === 'settings') openSheet('settings');
-  if (act === 'doinstall' && INST.prompt) {
+Object.assign(ACTS, {
+  langnext: () => { LANG.done(); entryGo(1); },
+  installnext: () => entryGo(1),
+  install: () => setPage('install'),
+  doinstall: () => {
     const p = INST.prompt;
+    if (!p) return;
     INST.prompt = null; p.prompt();
     p.userChoice.then((c) => { if (c && c.outcome === 'accepted') INST.done = true; canInstall(); });
-  }
-  if (act === 'copylink') copyText(location.origin + location.pathname).then((ok) => { if (ok) b.textContent = U('linkCopied'); });
+  },
+  copylink: (b) => { copyText(location.origin + location.pathname).then((ok) => { if (ok) b.textContent = U('linkCopied'); }); },
+});
+function canInstall() {
+  if (UI.sheet && UI.sheet.kind === 'settings' && sheetIdle()) refreshSheet();
+  if (!me() && ENTRY && ENTRY.step === 'install') show();
 }
-function canInstall() { if (UI.sheet && (UI.sheet.kind === 'install' || UI.sheet.kind === 'settings')) refreshSheet(); }
 window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); INST.prompt = e; canInstall(); });
 window.addEventListener('appinstalled', () => { INST.prompt = null; INST.done = true; canInstall(); });

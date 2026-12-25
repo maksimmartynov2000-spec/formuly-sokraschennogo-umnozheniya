@@ -45,8 +45,7 @@
     qPair: 'Вставьте пропущенные одночлены (по порядку: 1 и 2)', qRoots: 'Найдите значение выражения', qValue: 'Найдите значение выражения',
     qSame: 'Какое выражение тождественно равно данному?', qSimplify: 'Упростите выражение', qReduce: 'Сократите дробь', qSolve: 'Решите уравнение',
     xAt: 'при {a}', xAt2: 'при {a}, {b}', xAnd: 'и', xNone: 'корней нет', xAny: '{v} — любое число',
-    splash: 'Квадрат\u00a0суммы · Квадрат\u00a0разности · Разность\u00a0квадратов',
-    codeNoteCloud: 'Прогресс и так сохраняется в облаке. Код пригодится, если облако недоступно: отправьте его репетитору или вставьте на другом устройстве.'
+    splash: 'Квадрат\u00a0суммы · Квадрат\u00a0разности · Разность\u00a0квадратов'
   });
 
   var gb = {
@@ -86,8 +85,7 @@
     qPair: 'Find the missing terms (in order: 1, then 2)', qRoots: 'Work out the value of the expression', qValue: 'Work out the value of the expression',
     qSame: 'Which expression is equivalent to this one?', qSimplify: 'Expand and simplify', qReduce: 'Simplify fully', qSolve: 'Solve the equation',
     xAt: 'when {a}', xAt2: 'when {a} and {b}', xAnd: 'and', xNone: 'no solutions', xAny: '{v} is any number',
-    splash: '(a\u00a0+\u00a0b)² · (a\u00a0−\u00a0b)² · Difference\u00a0of\u00a0two\u00a0squares',
-    codeNoteCloud: 'Your progress is already saved in the cloud. The code is useful if the cloud isn’t available: send it to your tutor or paste it on another device.'
+    splash: '(a\u00a0+\u00a0b)² · (a\u00a0−\u00a0b)² · Difference\u00a0of\u00a0two\u00a0squares'
   };
   L.add('en-GB', gb);
   L.add('en-US', gb);
@@ -158,8 +156,7 @@
     qPair: 'Ergänze die fehlenden Terme (der Reihe nach: 1, dann 2)', qRoots: 'Berechne den Wert des Terms', qValue: 'Berechne den Wert des Terms',
     qSame: 'Welcher Term ist gleichwertig?', qSimplify: 'Vereinfache den Term', qReduce: 'Kürze so weit wie möglich', qSolve: 'Löse die Gleichung',
     xAt: 'für {a}', xAt2: 'für {a} und {b}', xAnd: 'und', xNone: 'keine Lösung', xAny: '{v} beliebig',
-    splash: '(a\u00a0+\u00a0b)² · (a\u00a0−\u00a0b)² · (a\u00a0+\u00a0b)(a\u00a0−\u00a0b)',
-    codeNoteCloud: 'Dein Fortschritt wird schon in der Cloud gespeichert. Den Code brauchst du nur, wenn die Cloud nicht erreichbar ist: Schick ihn deiner Lehrkraft oder füge ihn auf einem anderen Gerät ein.'
+    splash: '(a\u00a0+\u00a0b)² · (a\u00a0−\u00a0b)² · (a\u00a0+\u00a0b)(a\u00a0−\u00a0b)'
   });
 
   L.add('fr', {
@@ -200,8 +197,7 @@
     qPair: 'Trouve les termes manquants (dans l’ordre : 1, puis 2)', qRoots: 'Calcule la valeur de l’expression', qValue: 'Calcule la valeur de l’expression',
     qSame: 'Quelle expression est toujours égale à celle-ci ?', qSimplify: 'Développe et réduis', qReduce: 'Simplifie la fraction', qSolve: 'Résous l’équation',
     xAt: 'pour {a}', xAt2: 'pour {a} et {b}', xAnd: 'et', xNone: 'aucune solution', xAny: '{v} quelconque',
-    splash: 'Carré\u00a0d’une\u00a0somme · Carré\u00a0d’une\u00a0différence · Différence\u00a0de\u00a0deux\u00a0carrés',
-    codeNoteCloud: 'Ta progression est déjà enregistrée dans le cloud. Le code sert si le cloud n’est pas disponible : envoie-le à ton prof ou colle-le sur un autre appareil.'
+    splash: 'Carré\u00a0d’une\u00a0somme · Carré\u00a0d’une\u00a0différence · Différence\u00a0de\u00a0deux\u00a0carrés'
   });
 
   L.add('es', {
@@ -243,8 +239,7 @@
     qSame: '¿Qué expresión es equivalente a esta?', qSimplify: 'Simplifica la expresión', qReduce: 'Simplifica la fracción algebraica', qSolve: 'Resuelve la ecuación',
     // «y» между выражениями читалась бы как переменная y
     xAt: 'para {a}', xAt2: 'para {a}, {b}', xAnd: ';', xNone: 'sin solución', xAny: '{v} es cualquier número',
-    splash: 'Cuadrado\u00a0de\u00a0una\u00a0suma · Cuadrado\u00a0de\u00a0una\u00a0diferencia · Diferencia\u00a0de\u00a0cuadrados',
-    codeNoteCloud: 'Tu progreso ya se guarda en la nube. El código sirve si la nube no está disponible: envíalo a tu profe o pégalo en otro dispositivo.'
+    splash: 'Cuadrado\u00a0de\u00a0una\u00a0suma · Cuadrado\u00a0de\u00a0una\u00a0diferencia · Diferencia\u00a0de\u00a0cuadrados'
   });
 
   L.add('zh', {
@@ -285,7 +280,6 @@
     qPair: '填写缺少的单项式（依次为 1 和 2）', qRoots: '求式子的值', qValue: '求代数式的值',
     qSame: '哪个式子与这个式子恒等？', qSimplify: '化简', qReduce: '约分', qSolve: '解方程',
     xAt: '其中 {a}', xAt2: '其中 {a}，{b}', xAnd: '和', xNone: '无解', xAny: '{v} 为任意数',
-    splash: '完全平方公式 · 平方差公式',
-    codeNoteCloud: '进度已经保存在云端。云端无法使用时可以用这个代码：发给老师，或者粘贴到另一台设备上。'
+    splash: '完全平方公式 · 平方差公式'
   });
 })(window.L10N);

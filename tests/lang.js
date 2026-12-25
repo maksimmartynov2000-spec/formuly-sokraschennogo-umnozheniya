@@ -37,15 +37,20 @@ ok(IDS.every((id) => id === 'ru' || !Object.values(L.dict[id]).some((v) => /OGE|
 
 // каждый ключ из кода есть в словаре, каждая фраза где-то нужна
 const code = fs.readdirSync(SRC).filter((f) => !/^0[2-5]/.test(f)).map(read).join('\n');
-const used = [...code.matchAll(/\b(?:U|T|RU)\('(\w+)'/g)].map((m) => m[1]).filter((k) => !/^(ls|lv|t|d|f)$/.test(k));
+const used = [...code.matchAll(/\b(?:U|T|RU|accSay)\('(\w+)'/g)].map((m) => m[1]).filter((k) => !/^(ls|lv|t|d|f|acc)$/.test(k));
 ok(!used.filter((k) => ru[k] === undefined).length, 'все ключи из кода есть в словаре' + list(used.filter((k) => ru[k] === undefined)));
-const SPARE = ['pickLevel', 'levelLine']; // общие фразы: у нас вместо них pickBoth и pickMore, а уровни — без номера
-const dead = keys.filter((k) => !SPARE.includes(k) && !/^((ls|lv|t|d)\d+|f[sdq])$/.test(k) && !code.includes("'" + k + "'"));
+// общий файл 04-words-shared.js не меняем: его фразы нужны и тренажёрам, где окна ещё прежние
+const keysOf = (f) => { const x = { ids: IDS, dict: {}, add: (id, d) => { x.dict[id] = Object.assign(x.dict[id] || {}, d); } }; new Function('window', read(f))({ L10N: x }); return Object.keys(x.dict.ru).concat(...IDS.map((id) => Object.keys(x.dict[id] || {}))).filter((k, i, a) => a.indexOf(k) === i); };
+const K = { shared: keysOf('04-words-shared.js'), acc: keysOf('04-words-accounts.js'), own: keysOf('05-words.js') };
+const dead = K.acc.concat(K.own).filter((k) => !/^((ls|lv|t|d|acc)\d+|f[sdq])$/.test(k) && !code.includes("'" + k + "'"));
 ok(!dead.length, 'лишних фраз в словаре нет' + list(dead));
+const OWN = ['splashLoading', 'instTitle']; // свои вместо общих: многословное название приложения — в кавычках
+const twice = K.acc.filter((k) => K.shared.includes(k) || K.own.includes(k)).concat(K.own.filter((k) => K.shared.includes(k) && !OWN.includes(k)));
+ok(!twice.length && K.acc.every((k) => /^(acc|en|me|set|whyMove)/.test(k)), 'ни один ключ не записан в двух файлах, у фраз аккаунтов и окон свои приставки' + list(twice));
 
-// общий файл тренажёров
-const shared = read('04-words-shared.js').split('(function (L) {')[1] + read('02-l10n.js').split('window.L10N =')[1];
-ok(!/algebra|exponent|формул|квадрат|binom|formula|公式|FSU1|ALG1|EXP1|FRC1|averages/i.test(shared), 'в общем файле нет ни слова про формулы и нет названия приложения');
+// общие файлы тренажёров
+const shared = read('04-words-accounts.js').split('(function (L) {')[1] + read('04-words-shared.js').split('(function (L) {')[1] + read('02-l10n.js').split('window.L10N =')[1];
+ok(!/algebra|exponent|формул|квадрат|binom|formula|公式|FSU1|ALG1|EXP1|FRC1|averages/i.test(shared), 'в общих файлах нет ни слова про формулы и нет названия приложения');
 
 // ---------- язык устройства ----------
 const det = [[['ru-RU'], 'ru'], [['en-AU'], 'en-GB'], [['en-US'], 'en-US'], [['de-CH'], 'de'], [['fr-CA'], 'fr'], [['es-419'], 'es'], [['zh-TW'], 'zh'], [['id-ID', 'en-US'], 'en-US'], [['id-ID'], 'en-GB'], [[], 'en-GB']];
