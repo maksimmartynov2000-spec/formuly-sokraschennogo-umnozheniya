@@ -10,7 +10,7 @@
 | Ключ | Русский | English (UK) | English (US) | Deutsch | Français | Español | 中文 |
 |---|---|---|---|---|---|---|---|
 | `qPoly` | Представьте в виде многочлена | Expand and simplify | Multiply and simplify | Multipliziere aus und fasse zusammen | Développe et réduis | Desarrolla y reduce | 运用乘法公式计算 |
-| `qFactor` | Разложите на множители | Factorise using the difference of two squares | Factor using the difference of squares formula | Faktorisiere mit der 3. binomischen Formel | Factorise à l’aide de l’identité a² − b² | Factoriza como suma por diferencia | 用平方差公式分解因式 |
+| `qFactor` | Разложите на множители | Factorise | Factor | Faktorisiere | Factorise | Factoriza | 分解因式 |
 | `qSquare` | Представьте в виде квадрата двучлена | Write as a perfect square | Write as the square of a binomial | Schreibe als Quadrat eines Binoms | Écris sous la forme du carré d’une somme ou d’une différence | Escribe como el cuadrado de un binomio | 写成二项式的平方 |
 | `qTrue` | Какое равенство верное? | Which equation is always true? | Which equation is always true? | Welche Gleichung stimmt immer? | Quelle égalité est toujours vraie ? | ¿Qué igualdad es siempre cierta? | 哪个等式一定成立？ |
 | `qWrong` | В каком равенстве ошибка? | Which equation has a mistake? | Which equation has a mistake? | In welcher Gleichung steckt ein Fehler? | Quelle égalité contient une erreur ? | ¿En qué igualdad hay un error? | 哪个等式有错误？ |

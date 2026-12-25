@@ -112,8 +112,9 @@ for (const t of G.TOPICS) for (let i = 0; i < N; i++) {
 }
 ok(!wrong.length, `задания на всех языках: ${n} показов читаются обратно без потерь` + list([...new Set(wrong)]));
 ok(Object.values(twins).every((v) => !v), 'неверных вариантов, равных верному, нет (темы 6, 10, 14, 20 проверяет tests/gen.js): ' + JSON.stringify(twins));
-console.log('    разложено по формуле, но не до конца (общий множитель в скобках), [всего, таких]: ' + JSON.stringify(whole));
-ok(IDS.every((id) => /square|binom|identité|suma por|平方差|множител/.test(L.dict[id].qFactor)), 'в «Разложите на множители» названа формула');
+ok(Object.values(whole).every((v) => !v[1]), 'в «Разложите на множители» в скобках не остаётся общего множителя, [всего, таких]: ' + JSON.stringify(whole));
+ok(['Разложите на множители', 'Factorise', 'Factor', 'Faktorisiere', 'Factorise', 'Factoriza', '分解因式'].every((q, i) => L.dict[['ru', 'en-GB', 'en-US', 'de', 'fr', 'es', 'zh'][i]].qFactor === q), '«Разложите на множители» — обычная формулировка на каждом языке');
+ok(IDS.every((id) => ['d4', 't9'].every((k) => /множител|разложение|factori|factor|faktorisier|分解/i.test(L.dict[id][k]))), 'названия и пояснения тем 4 и 9 говорят о том же');
 const qs = new Set([...read('10-gen.js').matchAll(/\bq(?::| =) (?:lv === 3 \? |wantTrue \? )?'([^']+)'(?: : '([^']+)')?/g)].flatMap((m) => [m[1], m[2]]).filter(Boolean).concat([...read('10-gen.js').matchAll(/exprTask\('([^']+)'/g)].map((m) => m[1])));
 G.LANG.task = 'de';
 const lost = [...qs].filter((q) => G.taskQ(q) === q);

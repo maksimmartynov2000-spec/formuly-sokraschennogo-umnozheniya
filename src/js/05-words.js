@@ -5,7 +5,7 @@
 // Русский текст — буква в букву как в версии 8 (проверка «языки: тексты как в версии 8»).
 // Названия формул — принятые в стране. В Великобритании у (a ± b)² своего названия нет — там сама запись.
 // «ОГЭ» — только в русском интерфейсе: этот экзамен есть только в России.
-// qFactor — с названием формулы: ответ бывает вида (3y − 9)(3y + 9), то есть по формуле, а не до конца; голое Factorise значило бы «до конца».
+// qFactor — обычная формулировка, без названия формулы: с версии 10 ответ всегда разложен до конца, и ученик узнаёт формулу сам.
 (function (L) {
   'use strict';
   L.add('ru', {
@@ -80,7 +80,7 @@
     t19: 'The value of a fraction', d19: 'Simplify first, then substitute',
     t20: 'Equations', d20: 'Expand to get a linear equation',
     t21: 'Quick calculations', d21: 'Fractions with large numbers',
-    qPoly: 'Expand and simplify', qFactor: 'Factorise using the difference of two squares', qSquare: 'Write as a perfect square',
+    qPoly: 'Expand and simplify', qFactor: 'Factorise', qSquare: 'Write as a perfect square',
     qTrue: 'Which equation is always true?', qWrong: 'Which equation has a mistake?', qCalc: 'Work out using one of the formulas', qQuick: 'Work out using a quick method',
     qMono: 'Which term should replace * to make a perfect square?', qTerm: 'Which term should replace * to make a perfect square?',
     qPair: 'Find the missing terms (in order: 1, then 2)', qRoots: 'Work out the value of the expression', qValue: 'Work out the value of the expression',
@@ -111,7 +111,7 @@
     t17: 'Simplifying with radicals', d17: 'Radicals and formulas together',
     t18: 'Simplifying rational expressions', d18: 'Factor and cancel',
     d20: 'Multiply out to get a linear equation',
-    qPoly: 'Multiply and simplify', qFactor: 'Factor using the difference of squares formula', qSquare: 'Write as the square of a binomial',
+    qPoly: 'Multiply and simplify', qFactor: 'Factor', qSquare: 'Write as the square of a binomial',
     qCalc: 'Evaluate using one of the formulas', qQuick: 'Evaluate using a shortcut',
     qMono: 'Which term should replace * to make a perfect square trinomial?', qTerm: 'Which term should replace * to make a perfect square trinomial?',
     qRoots: 'Evaluate the expression', qValue: 'Evaluate the expression',
@@ -152,7 +152,7 @@
     t19: 'Wert eines Bruchterms', d19: 'Erst kürzen, dann einsetzen',
     t20: 'Gleichungen', d20: 'Mit den Formeln zur linearen Gleichung',
     t21: 'Geschickt rechnen', d21: 'Brüche mit großen Zahlen',
-    qPoly: 'Multipliziere aus und fasse zusammen', qFactor: 'Faktorisiere mit der 3. binomischen Formel', qSquare: 'Schreibe als Quadrat eines Binoms',
+    qPoly: 'Multipliziere aus und fasse zusammen', qFactor: 'Faktorisiere', qSquare: 'Schreibe als Quadrat eines Binoms',
     qTrue: 'Welche Gleichung stimmt immer?', qWrong: 'In welcher Gleichung steckt ein Fehler?', qCalc: 'Berechne mit einer binomischen Formel', qQuick: 'Berechne geschickt',
     qMono: 'Welcher Term muss für * stehen, damit das Quadrat eines Binoms entsteht?', qTerm: 'Welcher Term muss für * stehen, damit das Quadrat eines Binoms entsteht?',
     qPair: 'Ergänze die fehlenden Terme (der Reihe nach: 1, dann 2)', qRoots: 'Berechne den Wert des Terms', qValue: 'Berechne den Wert des Terms',
@@ -194,7 +194,7 @@
     t19: 'Valeur d’une fraction', d19: 'Simplifier d’abord, remplacer ensuite',
     t20: 'Équations', d20: 'Développer pour obtenir une équation du premier degré',
     t21: 'Calcul astucieux', d21: 'Fractions avec de grands nombres',
-    qPoly: 'Développe et réduis', qFactor: 'Factorise à l’aide de l’identité a² − b²', qSquare: 'Écris sous la forme du carré d’une somme ou d’une différence',
+    qPoly: 'Développe et réduis', qFactor: 'Factorise', qSquare: 'Écris sous la forme du carré d’une somme ou d’une différence',
     qTrue: 'Quelle égalité est toujours vraie ?', qWrong: 'Quelle égalité contient une erreur ?', qCalc: 'Calcule à l’aide d’une identité remarquable', qQuick: 'Calcule astucieusement',
     qMono: 'Par quel terme remplacer * pour obtenir le carré d’une somme ou d’une différence ?', qTerm: 'Par quel terme remplacer * pour obtenir le carré d’une somme ou d’une différence ?',
     qPair: 'Trouve les termes manquants (dans l’ordre : 1, puis 2)', qRoots: 'Calcule la valeur de l’expression', qValue: 'Calcule la valeur de l’expression',
@@ -236,7 +236,7 @@
     t19: 'Valor de una fracción', d19: 'Primero simplificar, luego sustituir',
     t20: 'Ecuaciones', d20: 'Desarrollar para llegar a una ecuación de primer grado',
     t21: 'Calcular con ingenio', d21: 'Fracciones con números grandes',
-    qPoly: 'Desarrolla y reduce', qFactor: 'Factoriza como suma por diferencia', qSquare: 'Escribe como el cuadrado de un binomio',
+    qPoly: 'Desarrolla y reduce', qFactor: 'Factoriza', qSquare: 'Escribe como el cuadrado de un binomio',
     qTrue: '¿Qué igualdad es siempre cierta?', qWrong: '¿En qué igualdad hay un error?', qCalc: 'Calcula usando un producto notable', qQuick: 'Calcula de la forma más sencilla',
     qMono: '¿Qué término hay que poner en lugar de * para obtener el cuadrado de un binomio?', qTerm: '¿Qué término hay que poner en lugar de * para obtener el cuadrado de un binomio?',
     qPair: 'Escribe los términos que faltan (en orden: 1 y luego 2)', qRoots: 'Calcula el valor de la expresión', qValue: 'Calcula el valor de la expresión',
@@ -279,7 +279,7 @@
     t19: '求分式的值', d19: '先约分，再求值',
     t20: '方程', d20: '用公式化为一元一次方程',
     t21: '简便计算', d21: '含较大数的分数',
-    qPoly: '运用乘法公式计算', qFactor: '用平方差公式分解因式', qSquare: '写成二项式的平方',
+    qPoly: '运用乘法公式计算', qFactor: '分解因式', qSquare: '写成二项式的平方',
     qTrue: '哪个等式一定成立？', qWrong: '哪个等式有错误？', qCalc: '运用乘法公式计算', qQuick: '用简便方法计算',
     qMono: '把 * 换成哪个单项式，才能得到完全平方式？', qTerm: '把 * 换成哪一项，才能得到完全平方式？',
     qPair: '填写缺少的单项式（依次为 1 和 2）', qRoots: '求式子的值', qValue: '求代数式的值',

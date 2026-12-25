@@ -1,6 +1,6 @@
 // Проверка приложения в браузере: вид на телефонах и планшетах (обе ориентации, светлая и тёмная тема),
 // все экраны (первое открытие, программа, тема, ответ, освоение, микс, итог, окна), код прогресса, заставка;
-// список файлов в sw.js, номер версии, старые сохранения, обновление в фоне, стёртая копия, переход с версий 5 и 8, работа без интернета;
+// список файлов в sw.js, номер версии, старые сохранения, обновление в фоне, стёртая копия, переход с версий 5, 8 и 9, работа без интернета;
 // языки: тексты нынешних учеников те же, 49 пар, первый запуск, смена языка, установка, вид.
 // Скриншоты — в .work/check/ (посмотреть глазами). Нужен Playwright.
 // Запуск: node tools/check.js            всё (разделы идут одновременно, около минуты)
@@ -25,6 +25,7 @@ fs.mkdirSync(WORK, { recursive: true });
 
 // Что лежит в репозитории, но самому приложению не нужно. Всё остальное должно быть в списке FILES в sw.js.
 const NOT_SITE = [/^sw\.js$/, /^tools\//, /^tests\//, /^src\//, /(^|\/)\./, /\.md$/i, /^LICENSE/i, /^CNAME$/];
+const V9 = '14825d4'; // коммит с версией 9: разложение ещё бывало не до конца
 const V8 = 'a46e887'; // коммит с версией 8: последняя до выбора языков
 const V5 = '6d61047'; // последний коммит до номеров версий (пятый PR) — у учеников на устройствах стоит он
 
@@ -1287,7 +1288,10 @@ section('языки: тексты как в версии 8', async (T, browser, 
   T.files.set('/v8/', old); // тот же адрес — то же хранилище
   const now = await openApp(T, browser), was = await now.context().newPage(); was.errs = []; was.on('pageerror', (e) => was.errs.push(String(e)));
   await was.goto(T.origin + '/v8/?app-v=x'); await was.evaluate(WALK);
-  const a = await was.evaluate(() => window.__walk()), b = await now.evaluate(() => window.__walk());
+  // в версии 10 числа в темах 4, 5 и 9 другие: те же задания показывает и версия 8, остальные темы каждая версия составляет сама
+  const [b, given] = await now.evaluate(() => { const g = genTask, list = []; window.genTask = (id, ...r) => { const t = g(id, ...r); if ([4, 5, 9].includes(id)) list.push([id, JSON.parse(JSON.stringify(t, (k, v) => (k === 'n' || k === 'chk' ? undefined : v)))]); return t; }; try { return [window.__walk(), list]; } finally { window.genTask = g; } });
+  const [a, left] = await was.evaluate((list) => { const g = genTask; window.genTask = (id, ...r) => { if (![4, 5, 9].includes(id)) return g(id, ...r); const [k, t] = list.shift(); if (k !== id) throw new Error('порядок заданий другой'); return t; }; try { return [window.__walk(), list.length]; } finally { window.genTask = g; } }, given);
+  ok(given.length > 5 && !left, `заданий тем 4, 5 и 9 для сравнения: ${given.length}`);
   const norm = (s) => s.replace(/FSU1\.[\w-]{20,}/g, 'КОД').replace(/Версия \d+/g, 'Версия N');
   const diff = Object.keys(a).filter((k) => norm(a[k]) !== norm(b[k] || ''));
   ok(Object.keys(a).length > 110, `экранов и окон для сравнения: ${Object.keys(a).length}`);
@@ -1406,6 +1410,38 @@ section('языки: смена языка посреди задания', async
   ok(await two.inputValue('#inName') === 'Carl', 'на стартовом экране набранное имя остаётся');
   ok(!page.errs.length && !two.errs.length, 'без ошибок JS ' + page.errs.concat(two.errs).join('; '));
   await page.context().close(); await two.context().close();
+});
+
+section('обновление с версии 9', async (T, browser, ok) => {
+  const oldPage = git('show', V9 + ':index.html'), oldSw = git('show', V9 + ':sw.js');
+  if (!oldPage || !oldSw) { ok(false, 'в истории нет коммита с версией 9 (' + V9 + '): нужна полная история, git fetch --unshallow'); return; }
+  // на экране — задание, каких версия 10 уже не составляет (разложено не до конца), в миксе — такая же ошибка; задания — на немецком
+  for (const [mode, lang] of [['тема', 'de'], ['микс', 'de'], ['тема', 'ru']]) {
+    const ctx = await browser.newContext({ viewport: { width: 393, height: 852 }, hasTouch: true });
+    T.files.set('/', oldPage); T.files.set('/sw.js', oldSw);
+    const page = await ctx.newPage(), errs = []; page.on('pageerror', (e) => errs.push(String(e)));
+    await page.goto(T.origin + '/'); await controlled(page); await noSplash(page);
+    ok(/"9"/.test((oldPage.match(RX_VER) || [''])[0]), mode + ': начали с версии 9');
+    await page.fill('#inName', 'Аня'); await page.click('[data-act="start"]');
+    const shown = await page.evaluate(([mode, lang]) => {
+      __app.setLang('ru', lang);
+      const p = me(), U = M(4, 'c'), V = C(2); let t;
+      for (let i = 1; i < 5000; i++) { seedRnd(i); t = genTask(4, { f: ['q'], two: false, frac: false, roots: false }, null); if (plain(t.x) === plain(render(P(psub(sqP(U), sqP(V)))))) break; }
+      const w = t.opts.find((o) => !o.ok), r = t.opts.find((o) => o.ok), wrong = { q: t.q, x: t.x, x2: '', your: w.h, right: r.h, topic: 4 };
+      if (mode === 'тема') go({ view: 'topic', topic: 4, task: t, answered: null, shownAt: Date.now() });
+      else { const run = { n: 5, i: 5, ok: 4, f: ['q'], lv: [1], wrong: [wrong], last: 4 }; p.run = null; go({ view: 'mixres', mixRes: run, tab: 'mix' }); }
+      saveDb(); return plain(t.x) + ' → ' + plain(r.h);
+    }, [mode, lang]);
+    ok(shown === '16c^2−4 → (4c−2)(4c+2)', mode + ': прежнее задание ' + shown);
+    const text = () => page.evaluate(() => document.getElementById('app').textContent), db = () => page.evaluate(() => localStorage.getItem('fsu:db')), was = await text(), wasDb = await db();
+    ok(await update(T, page, '/', 2), mode + ': обновилось в фоне');
+    // по-немецки в версии 10 изменилась одна фраза — формулировка; остальное — буква в букву
+    const want = lang === 'de' ? was.replace('Faktorisiere mit der 3. binomischen Formel', 'Faktorisiere') : was;
+    ok((want !== was) === (lang === 'de') && await text() === want && await db() === wasDb, `${mode}, ${lang}: экран и прогресс те же, буква в букву`);
+    if (mode === 'тема') { await page.click('.opt[data-opt="' + await page.evaluate(() => UI.task.opts.findIndex((o) => o.ok)) + '"]'); ok(await page.evaluate(() => UI.answered.ok && me().topics[4].ok === 1), 'на прежнее задание можно ответить'); }
+    ok(!errs.length, mode + ': без ошибок JS ' + errs.join('; '));
+    await ctx.close();
+  }
 });
 
 section('обновление с версии 8', async (T, browser, ok) => {

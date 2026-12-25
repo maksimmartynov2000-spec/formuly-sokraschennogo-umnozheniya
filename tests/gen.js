@@ -11,6 +11,25 @@ const bad = (msg) => { fails++; if (fails <= 40) console.log('  ✗ ' + msg); };
 
 const truth = (l, r) => G.req(G.ev(l), G.ev(r));
 const deg1 = (p) => G.pterms(p).every((t) => G.pdeg(t) <= 1);
+// Раскладывается ли множитель дальше (без корней). Своя проверка, не из генератора:
+//   общее число у числителей всех слагаемых (дробные коэффициенты — как есть: ½x − 4 до конца), общая буква, ещё одна разность квадратов
+function further(node) {
+  const ts = G.pterms(G.rpoly(G.ev(node)));
+  if (ts.length < 2) return null;
+  for (let d = 2; d <= Math.abs(ts[0].c.n); d++) if (ts.every((t) => t.c.n % d === 0)) return 'общий множитель ' + d;
+  for (const v of Object.keys(ts[0].e)) if (ts.every((t) => t.e[v] > 0)) return 'общий множитель ' + v;
+  const root = (n) => Number.isInteger(Math.sqrt(Math.abs(n)));
+  if (ts.length === 2 && ts[0].c.n * ts[1].c.n < 0 && ts.every((t) => root(t.c.n) && root(t.c.d) && Object.values(t.e).every((e) => e % 2 === 0))) return 'разность квадратов';
+  return null;
+}
+// общий множитель числителя и знаменателя: число или линейный двучлен
+function common(num, den) {
+  const all = [...G.pterms(num), ...G.pterms(den)];
+  for (let d = 2; d <= Math.abs(all[0].c.n); d++) if (all.every((t) => t.c.d === 1 && t.c.n % d === 0)) return true;
+  return G.pdeg(G.pterms(num)[0]) > 0 && G.pdeg(G.pterms(den)[0]) > 0 && G.pterms(num).length === G.pterms(den).length
+    && G.pterms(num).every((t) => G.pterms(den).some((u) => JSON.stringify(t.e) === JSON.stringify(u.e) && t.c.n * G.pterms(den)[0].c.n === u.c.n * G.pterms(num)[0].c.n));
+}
+let whole = 0;
 function checkText(h, where) {
   const t = G.plain(h);
   if (/undefined|NaN|null|object|Infinity/.test(t)) return where + ': мусор в записи «' + t + '»';
@@ -42,8 +61,15 @@ function verify(task, label) {
     if (c.form === 'expanded' && ok.n.k !== 'p') return bad(label + ': ответ не многочлен: ' + show());
     if (c.form === 'square' && !(ok.n.k === 'pow' && ok.n.e === 2)) return bad(label + ': ответ не квадрат: ' + show());
     if (c.form === 'product' && !(ok.n.k === 'mul' && ok.n.it.length === 2)) return bad(label + ': ответ не произведение: ' + show());
+    // разложено до конца: «Разложите на множители» и «Представьте в виде квадрата двучлена»
+    if (c.form === 'product' || c.form === 'square') {
+      const w = (c.form === 'product' ? ok.n.it : [ok.n.b]).map(further).find(Boolean);
+      if (w) return bad(label + ': разложено не до конца (' + w + '): ' + show());
+      whole++;
+    }
     if (c.form === 'reduced') {
       const r = G.ev(ok.n);
+      if (ok.n.k === 'frac' && common(G.rpoly(G.ev(ok.n.n)), G.rpoly(G.ev(ok.n.d)))) return bad(label + ': дробь сокращается ещё: ' + show());
       if (!deg1(r.n) || !deg1(r.d)) return bad(label + ': дробь не сокращена до конца: ' + show());
     }
     // в числовых ответах — «хорошие» числа
@@ -82,6 +108,10 @@ if (!G.isSqBinom(sq(padd(pmul(pconst(2), x), pconst(3))))) bad('isSqBinom: (2x+3
 if (G.isSqBinom(padd(padd(sq(x), pmul(pconst(6), x)), pconst(-9)))) bad('isSqBinom: x²+6x−9');
 if (!G.isSqBinom(padd(padd(sq(x), pmul(pconst(-6), x)), pconst(9)))) bad('isSqBinom: x²−6x+9');
 
+// проверка самой проверки «разложено до конца»
+const F2 = (a, b) => G.A.p(padd(a, b)), X2 = mono(1, { x: 2 }), half = mono(Q(1, 2), { x: 1 });
+for (const [n, w] of [[F2(mono(4, { x: 1 }), pconst(-2)), true], [F2(X2, pconst(-9)), true], [F2(X2, x), true], [F2(mono(Q(2, 3), { x: 1 }), pconst(6)), true], [F2(X2, pconst(9)), false], [F2(X2, pconst(-5)), false], [F2(mono(4, { x: 1 }), pconst(-3)), false], [F2(half, pconst(-4)), false]]) if (!!further(n) !== w) bad('further: ' + G.plain(G.render(n)));
+
 const SETS = [];
 for (const two of [false, true]) for (const frac of [false, true]) for (const roots of [false, true]) SETS.push({ two, frac, roots });
 const FS = [['s', 'd', 'q'], ['s'], ['d'], ['q'], ['s', 'd'], ['s', 'q'], ['d', 'q']];
@@ -111,6 +141,7 @@ for (const t of G.TOPICS) {
   for (let i = 0; i < 200; i++) keys.add(G.genTask(t.id, o, null).key);
   if (keys.size < ([7, 11, 21].includes(t.id) ? 60 : 90)) bad(`тема ${t.id}: мало разных заданий (${keys.size} из 200)`);
 }
+console.log(`  разложено до конца: ${whole} заданий на разложение и свёртку`);
 if (process.argv.includes('--show')) console.log(examples.join('\n'));
 console.log(fails ? `\nНе прошло: ${fails} (проверено ${total})` : `\nВсё прошло: проверено ${total} заданий`);
 process.exit(fails ? 1 : 0);
