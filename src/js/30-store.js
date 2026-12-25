@@ -4,9 +4,9 @@
 // профиль = { id, name, created (день), cfg: {two, frac, roots}, mix: {f, lv, n},
 //             topics: { id темы: {n, ok, st, m, t} }, days: { 'ГГГГ-ММ-ДД': {n, ok, s, m: [темы], tp: [темы]} },
 //             mixes: [{d, n, ok, f, lv}], run: незаконченный микс или null,
-//             cloud: подключение к облаку (36-cloud.js; нет — не подключён), imp: правда, если вставляли код FSU1 или подключались раньше }
+//             cloud: подключение к облаку (36-cloud.js; нет — не подключён), left: номер аккаунта, из которого прогресс (35-accounts.js;
+//             есть, только если сейчас не подключён), off: отключённое подключение (счёт устройства продолжается), imp: правда, если вставляли код FSU1 или подключались раньше }
 //   n — ответов, ok — верных, st — верных подряд, m — день освоения (номер дня, 0 — не освоена), t — время последнего ответа (минуты)
-const APP = { name: 'Формулы сокращённого умножения', short: 'Формулы', key: 'fsu:', master: 7, dbv: 1 };
 const MASTER_N = APP.master;
 const EPOCH = Date.UTC(2026, 0, 1);
 
@@ -63,6 +63,9 @@ function sanitizeProfile(p) {
   }
   const cloud = sanitizeCloud(p.cloud);
   if (cloud) out.cloud = cloud;
+  else if (ACCS.includes(p.left)) out.left = p.left;
+  const off = cloud ? null : sanitizeOff(p.off);
+  if (off) out.off = off;
   if (p.imp) out.imp = true;
   return out;
 }
@@ -85,6 +88,7 @@ function addProfile(name) { const p = newProfile(name); DB.profiles[p.id] = p; D
 const profileList = () => Object.values(DB.profiles).sort((a, b) => a.name.localeCompare(b.name, 'ru'));
 
 // ---------- копии на устройстве: раз в день и перед загрузкой кода (хранятся 3 последние) ----------
+// why хранится по-русски, как в прежних версиях; на экране — на языке интерфейса (WHY в 46-settings.js)
 function backup(why) {
   const list = store.get('bak', []);
   list.push({ at: Date.now(), why, db: DB });

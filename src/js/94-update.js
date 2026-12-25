@@ -91,15 +91,15 @@ async function updManual() {
 }
 
 // ---------- что приложение сообщает обновлению ----------
-// Обновляться нельзя: идёт заставка; открыты выбор языков, настройки или установка; открыто окно, где что-то вводят или копируют; открыто «Поделиться»; проверяется личный код;
+// Обновляться нельзя: идёт заставка; идёт выбор языков при первом запуске; открыто окно, где что-то вводят или копируют; открыто «Поделиться»; проверяется личный код;
 // прогресс не записывается на устройство (после перезагрузки он бы пропал).
-// Окна «Формулы» и «Ученик» сами по себе и задание без ответа не мешают: они возвращаются на место (appScreen).
+// Окна «Формулы», «Ученик» и «Настройки» сами по себе, вход и задание без ответа не мешают: они возвращаются на место (appScreen).
 window.appBusy = () => {
-  return !splashGone || saveFail || !!UI.sharing || UI.linking || (!!UI.sheet && !idleSheet());
+  return !splashGone || saveFail || !!UI.sharing || UI.linking || entryWait || meWait || LANG.first || (!!UI.sheet && !idleSheet());
 };
 // окно, в котором ничего не вводят: его можно закрыть и открыть заново
-const idleSheet = () => (UI.sheet && (UI.sheet.kind === 'formulas' || meSheetIdle()) ? UI.sheet.kind : '');
-// Свой экран: вкладка, тема, то же самое задание (с ответом или без), итог микса, окна «Формулы» и «Ученик».
+const idleSheet = () => (UI.sheet && (UI.sheet.kind === 'formulas' || sheetIdle()) ? UI.sheet.kind : '');
+// Свой экран: вкладка, тема, то же самое задание (с ответом или без), итог микса, окна «Формулы», «Ученик» и «Настройки». Вход помнит себя сам (41-entry.js).
 // restore получает то, что сохранила прежняя версия: незнакомое пропускаем.
 const taskOk = (t) => !!t && !!TOPIC[t.topic] && typeof t.q === 'string' && typeof t.x === 'string'
   && Array.isArray(t.opts) && t.opts.length > 1 && t.opts.every((x) => x && typeof x.h === 'string') && t.opts.filter((x) => x.ok).length === 1;
@@ -109,11 +109,18 @@ const mixResOk = (r) => !!r && r.n > 0 && r.i >= 0 && r.ok >= 0 && Array.isArray
 window.appScreen = {
   save: () => ({
     who: DB.cur, tab: UI.tab, view: UI.view, topic: UI.topic, task: slimTask(UI.task), answered: UI.answered,
-    ago: Date.now() - UI.shownAt, recent: UI.recent, mixRes: UI.mixRes, sheet: idleSheet(),
+    ago: Date.now() - UI.shownAt, recent: UI.recent, mixRes: UI.mixRes, sheet: idleSheet(), // 'formulas', 'me', 'settings' или пусто
+    set: UI.sheet && UI.sheet.kind === 'settings' ? UI.sheet.data.page || '' : null,
   }),
   restore: (s) => {
     const p = me();
-    if (!p || !s || s.who !== DB.cur) return;
+    if (!s || s.who !== DB.cur) return;
+    // «Настройки» открывают и во время входа; без профиля в них есть не все страницы
+    const windows = () => {
+      if (typeof s.set === 'string') setPage(SET_PAGES[s.set] && (p || SET_PAGES[s.set].apart) ? s.set : '');
+      else if (p && s.sheet === 'me') meOpen(); else if (p && s.sheet === 'formulas') openSheet('formulas');
+    };
+    if (!p) { windows(); return; }
     if (s.tab === 'prog' || s.tab === 'mix') UI.tab = s.tab;
     if (Array.isArray(s.recent)) UI.recent = s.recent.filter((x) => typeof x === 'string');
     // версия 6 могла открыть лишнее задание законченного микса: его не возвращаем, итог — со вкладки «Микс»
@@ -128,7 +135,7 @@ window.appScreen = {
       else newTask();
     } else if (s.view === 'mixres' && mixResOk(s.mixRes)) { UI.view = 'mixres'; UI.mixRes = s.mixRes; }
     show();
-    if (s.sheet === 'me' || s.sheet === 'formulas') openSheet(s.sheet);
+    windows();
     // высота страницы зависит от встроенного шрифта заголовков: прокручивать — когда он готов (это доли секунды)
     if (document.fonts && document.fonts.ready) return Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 800))]);
   },

@@ -2,8 +2,8 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="app-build" content="2026-12-25·932aae45">
-<meta name="app-version" content="10">
+<meta name="app-build" content="2026-12-25·fdd2bbf5">
+<meta name="app-version" content="11">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#F5F3EE" media="(prefers-color-scheme: light)">
@@ -111,6 +111,29 @@ h3{font-family:var(--f-display);font-weight:600;font-size:19px;line-height:1.25;
 .btn:focus-visible,.tgl:focus-visible,.opt:focus-visible,.tab:focus-visible,.trow:focus-visible,.chk:focus-visible{outline:2px solid var(--accent-ink);outline-offset:2px}
 .pill{display:inline-block;padding:2px 9px;border-radius:6px;font-size:13px;font-weight:600;white-space:nowrap}
 .pill.g{background:var(--ok-soft);color:var(--ok)} .pill.b{background:var(--accent-soft);color:var(--accent-ink)} .pill.y{background:var(--amber-soft);color:var(--amber-ink)}
+.pill.a1{background:var(--accent-soft);color:var(--accent-ink)} .pill.a2{background:var(--amber-soft);color:var(--amber-ink)} .pill.a3{background:var(--chip);color:var(--ink)}
+/* карточки окон «Ученик» и «Настройки» */
+.meacc{display:flex;flex-direction:column;gap:10px}
+.card.meacc>p{margin:0}
+.card.meacc>p.bad{color:var(--bad)}
+.sh-head h2{flex:1}
+.sh-head h2 .btn{font-family:var(--f-body);font-size:15px;min-height:44px;margin:-10px 0;vertical-align:middle}
+.plist [aria-current]{border-color:var(--accent-ink);cursor:default}
+.plist .btn{text-align:left}
+.plist .btn>.small{overflow-wrap:anywhere;min-width:0}
+#cloud .btn>.small,#others .btn>.small{flex:0 0 auto}
+.plist [data-act=restore]>.small{text-align:right}
+/* имя и аккаунт */
+.who{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;min-width:0;overflow-wrap:anywhere;text-align:left}
+.sh-x{flex:0 0 auto}
+#inCloud{min-width:9.5em} /* код виден целиком; кнопке не хватило места — она ниже */
+#inCloud+.btn{flex:1 0 auto}
+.sh-head h2{min-width:0;overflow-wrap:anywhere}
+.sh-head .pill{font-family:var(--f-body);vertical-align:middle}
+.plist [data-act="switch"]>.small,.plist [data-act="switch"]>.pill{flex:0 0 auto;white-space:nowrap}
+.accs{display:flex;flex-direction:column;gap:8px}
+.btn.acc{flex-direction:column;align-items:flex-start;gap:2px;padding:12px 16px;text-align:left}
+.btn.acc b{font-size:18px}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + var(--tab-h));background:var(--ink);color:var(--paper);padding:10px 16px;border-radius:10px;font-size:15.5px;font-weight:500;max-width:calc(100% - 32px);z-index:60;box-shadow:var(--shadow-up)}
 .label{font-size:12.5px;color:var(--accent-ink);font-weight:600;letter-spacing:.08em;text-transform:uppercase}
 
@@ -271,9 +294,16 @@ sup{font-size:.62em;line-height:0;vertical-align:.75em;margin-left:.03em}
 
 /* ---------- первое открытие ---------- */
 .start{display:flex;flex-direction:column;gap:14px;padding-top:4vh}
+.entry{display:flex;flex-direction:column;gap:12px}
+.card.entry>p{margin:-6px 0 0}
+.entry .btn.ghost{align-self:center}
+.start:not([data-step=code]){padding-top:0}
+.hint{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px}
 .start .logo{font-family:var(--f-display);font-size:34px;line-height:1.15;text-align:center}
 .start .lead{margin:-4px 0 0;text-align:center;color:var(--muted);font-size:16px;text-wrap:balance}
-.start .fml{font-size:21px;text-align:center;line-height:1.9}
+.start .lead:empty{display:none}
+.demo{text-align:center}
+.demo .mx{font-size:22px}
 input.text,textarea.text{display:block;width:100%;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:18px;outline:none}
 input.text:focus,textarea.text:focus{border-color:var(--accent-ink)}
 textarea.text{min-height:120px;font-size:16px;resize:vertical;font-family:ui-monospace,Menlo,monospace}
@@ -290,6 +320,8 @@ textarea.text{min-height:120px;font-size:16px;resize:vertical;font-family:ui-mon
 .fml .mx{text-align:left;font-size:25px;white-space:nowrap}
 .seg{display:inline-flex;background:var(--chip);border-radius:10px;padding:3px}
 .seg button{border:0;background:transparent;min-height:40px;padding:6px 14px;border-radius:8px;font-size:15px;font-weight:500;cursor:pointer;color:var(--muted)}
+.seg{max-width:100%}
+@media (max-width:350px){.seg button{padding-inline:8px;font-size:14px}}
 .seg button[aria-pressed="true"]{background:var(--card);color:var(--ink);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.12)}
 .plist{display:flex;flex-direction:column;gap:6px}
 .plist .btn{justify-content:space-between}
@@ -309,13 +341,13 @@ textarea.text{min-height:120px;font-size:16px;resize:vertical;font-family:ui-mon
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 
 /* ---------- языки, первый запуск, установка ---------- */
-.sheet.full{top:0;width:100%;max-height:none;border-radius:0;transform:none;left:0;
-  padding:calc(24px + env(safe-area-inset-top)) max(16px,env(safe-area-inset-right),(100% - 560px)/2) 0 max(16px,env(safe-area-inset-left),(100% - 560px)/2)}
-.sheet h1{font-family:var(--f-display);font-weight:600;font-size:30px;line-height:1.15;margin:0}
+.start h1{font-family:var(--f-display);font-weight:600;font-size:30px;line-height:1.15;margin:0}
 .langs{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:10px}
 .lang{font-weight:500;padding-inline:8px}
 .lang[aria-pressed="true"]{border-color:var(--accent-ink);background:var(--accent-soft);color:var(--accent-ink);font-weight:700}
-.sheet-foot{position:sticky;bottom:0;margin-top:auto;padding:12px 0 calc(16px + env(safe-area-inset-bottom));background:var(--paper)}
+.start>p{margin:0}
+.steps .nb{white-space:nowrap}
+.step-foot{position:sticky;bottom:0;margin-top:auto;padding:12px 0 calc(16px + env(safe-area-inset-bottom));background:var(--paper)}
 .pic{width:24px;height:24px;fill:currentColor;flex:none}
 .pic .l{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .inst-pic{width:88px;height:88px;border-radius:22px;background:var(--accent-soft);color:var(--accent-ink);display:grid;place-items:center}
@@ -804,6 +836,284 @@ window.L10N = (function () {
   return { list: list, ids: ids, has: has, html: html, base: base, detect: detect, rules: rules, num: num, money: money, sepList: sepList, join: join,
     ord: ord, count: count, cap: cap, add: add, word: word, say: say, dict: dict, missing: missing, number: number, numbers: numbers };
 })();
+
+/* ===== js/04-words-accounts.js ===== */
+// ===================== Общие фразы: аккаунты, вход, окна «Ученик» и «Настройки» =====================
+// Один файл на все тренажёры: переносить без правок вместе с 02-l10n.js и 04-words-shared.js. Про темы и задания здесь ничего нет.
+// Русский текст — буква в букву как в Negative Numbers («Версия 8»). Что уже есть в 04-words-shared.js («Назад», «Начать»,
+// «Другой код»…), берётся оттуда. В тренажёре без языков достаточно русской части: APP.langs = false (34-lang.js).
+//   acc…  — аккаунты (35-accounts.js, 43-link.js); en… — вход (41-entry.js); me… — окно «Ученик» (44-me.js); set… — «Настройки» (46-settings.js)
+//   {name} — имя ученика, {a} и {b} — названия аккаунтов, {n} — «12 заданий», {k} — сколько аккаунтов, {mine} — личный код
+//   Названия аккаунтов — по смыслу: занятие с репетитором, домашнее задание, самостоятельная работа.
+(function (L) {
+  'use strict';
+  L.add('ru', {
+    acc1: 'На уроке', acc2: 'Домашка', acc3: 'Самостоятельно', accTitle: 'Аккаунт', accLine: 'Аккаунт:', accReport: 'Аккаунт: {a}.',
+    accPick: 'Код принят. Какой аккаунт подключить к профилю «{name}»? У каждого аккаунта свой прогресс.',
+    accPickOther: 'Профиль «{name}» сейчас в аккаунте «{a}». У каждого аккаунта свой прогресс.',
+    accEmpty: 'Пока пусто', accDone: '{n}, верно {p}', accToday: 'сегодня', accTaken: 'Уже на этом устройстве: профиль «{name}»',
+    accAll: 'Получить все сразу ({k})', accAllHint: 'Каждый аккаунт с прогрессом откроется отдельным профилем.', accSure: 'Аккаунт «{a}»',
+    accJoin: 'В профиле «{name}» уже есть прогресс: {n}. Он добавится в аккаунт «{a}».', accJoinThere: 'Там сейчас {n}. Дважды ничего не засчитается.',
+    accMove: 'Профиль «{name}» перейдёт из аккаунта «{a}» в аккаунт «{b}».', accMoveOldCode: 'Прогресс «{a}» ({n}) останется в облаке под прежним личным кодом.',
+    accMoveNew: 'Здесь появится прогресс нового аккаунта: {n}.', accMoveNewEmpty: 'В новом аккаунте пока пусто: счёт начнётся с нуля.', accMoveRun: 'Незаконченный микс закончится.',
+    accApart: 'Прогресс профиля «{name}» — из аккаунта «{a}», поэтому в «{b}» он не попадёт. Аккаунт «{b}» можно открыть отдельным профилем.',
+    accGoMove: 'Перейти', accGoApart: 'Открыть отдельным профилем', accBack: 'Выбрать другой', accWait: 'Подождите…',
+    accMore: 'Подключён аккаунт «{a}». На этом коде есть ещё прогресс. Его можно открыть здесь же, отдельными профилями.', accNoMore: 'Не сейчас',
+    accDoneMove: 'Сейчас: {name}, «{a}»', accDoneMany: 'Открыто аккаунтов: {k}',
+    accErrTaken: 'Аккаунт «{a}» этого кода уже открыт на этом устройстве: профиль «{name}». Выберите другой аккаунт.',
+    accSameCode: 'Этот код уже введён. Аккаунты переключают в окне «Ученик».', accErrOld: 'Выбор аккаунта пока недоступен. Попробуйте позже.',
+    accErrNet: 'Нет связи с облаком. Ничего не изменилось — попробуйте, когда будет интернет.',
+    accErrUnsaved: 'Прогресс «{a}» ещё не сохранён в облаке, поэтому аккаунт не сменился. Попробуйте ещё раз, когда будет интернет.',
+    accErrBusy: 'Облако сейчас не отвечает. Ничего не изменилось — попробуйте позже.', whyMove: 'перед сменой аккаунта',
+
+    enCodeTitle: 'Введите личный код', enCodeHint: 'Его даёт репетитор: 8 букв и цифр.', enLogin: 'Войти', enNoCode: 'У меня нет кода',
+    enEmpty: 'Введите код или нажмите «У меня нет кода».',
+    enNet: 'Нет связи с сервером. Попробуйте ещё раз или начните без кода: его можно ввести позже.',
+    enBusy: 'Сервер сейчас не отвечает. Попробуйте ещё раз или начните без кода: его можно ввести позже.',
+    enAccTitle: 'Выберите аккаунт', enAccHint: 'Код принят. У каждого аккаунта свой прогресс.', enNameCloud: 'Имя останется на этом устройстве.',
+    enLocal: 'Прогресс — только на этом устройстве. Личный код можно ввести позже в окне «Ученик».', enAccMany: 'Аккаунты:',
+    enProgHint: 'Занимались на другом устройстве без личного кода? Вставьте сообщение с кодом прогресса — длинным, он начинается с {code}',
+    enLoading: 'Загружаю прогресс…', enLater: 'Прогресс из облака пока не загрузился. Он появится сам, когда будет связь.',
+    enHint: 'Есть личный код?', enHintOff: 'Больше не показывать',
+    enIsProgress: 'Это код прогресса, а не личный код. Его вставляют в «Настройках»: «Перенести прогресс без интернета».',
+    enIsPersonal: 'Это личный код, а не код прогресса. Закройте это окно и введите его там, где просят личный код.',
+
+    meRename: 'изменить', meEmpty: 'пока пусто', meUnknown: 'нет связи', meOpening: 'Открываю…', meSaving: 'Сохраняю в облаке…', meLater: 'Сохранится, когда будет интернет',
+    meCode: 'Личный код', meWhy: 'С ним прогресс сохраняется и виден на всех ваших устройствах.', meOthers: 'Другие ученики',
+
+    setMore: 'Дополнительно', setCodeNone: 'Личный код не введён: прогресс хранится только на этом устройстве.',
+    setCodeWhat: 'Введите этот код на другом устройстве — там появится тот же прогресс.', setOtherWhat: 'Репетитор дал новый код? Введите его здесь.', setOther: 'Ввести другой код',
+    setOffWhat: 'Без кода прогресс всех аккаунтов останется на этом устройстве и в облаке, но новые ответы в облако уходить не будут.', setOff: 'Отключить код',
+    setOffAgain: 'Подключиться снова можно тем же кодом: <b>{mine}</b>. Запишите его, если он нигде не сохранён.', setOffNo: 'Не отключать', setOffDone: 'Код отключён. Прогресс остался на устройстве.',
+    setMove: 'Перенести прогресс без интернета', setMoveOut: 'Отправьте сообщение с кодом прогресса на другое устройство или репетитору.', setMoveSend: 'Отправить код прогресса',
+    setMoveIn: 'Прислали такое сообщение вам? Вставьте его целиком: код начинается с {code}', setMovePaste: 'Вставить код прогресса',
+    setCopies: 'Вернуть копию', setCopiesWhat: 'Раз в день и перед важными изменениями приложение сохраняет копию всех учеников.',
+    setAdd: 'Добавить другого ученика', setAddWhat: 'У него будет свой прогресс. Личный код можно ввести потом в окне «Ученик».'
+  });
+
+  var en = {
+    acc1: 'Lessons', acc2: 'Homework', acc3: 'Self-study', accTitle: 'Account', accLine: 'Account:', accReport: 'Account: {a}.',
+    accPick: 'Code accepted. Which account should “{name}” use? Each account has its own progress.',
+    accPickOther: '“{name}” is in the “{a}” account now. Each account has its own progress.',
+    accEmpty: 'Nothing here yet', accDone: '{n}, {p} correct', accToday: 'today', accTaken: 'Already on this device: “{name}”',
+    accAll: 'Get them all ({k})', accAllHint: 'Each account with progress will open as a separate profile.', accSure: 'The “{a}” account',
+    accJoin: '“{name}” already has progress: {n}. It will be added to the “{a}” account.', accJoinThere: 'That account now has {n}. Nothing will be counted twice.',
+    accMove: '“{name}” will move from the “{a}” account to the “{b}” account.', accMoveOldCode: 'The “{a}” progress ({n}) will stay in the cloud under the old personal code.',
+    accMoveNew: 'You’ll see the new account’s progress here: {n}.', accMoveNewEmpty: 'The new account is empty, so you’ll start from zero.', accMoveRun: 'Your unfinished mix will end.',
+    accApart: 'The progress of “{name}” belongs to the “{a}” account, so it won’t go into “{b}”. You can open “{b}” as a separate profile.',
+    accGoMove: 'Switch', accGoApart: 'Open as a separate profile', accBack: 'Choose another', accWait: 'Please wait…',
+    accMore: 'The “{a}” account is connected. There is more progress on this code. You can open it here too, as separate profiles.', accNoMore: 'Not now',
+    accDoneMove: 'Now: {name}, “{a}”', accDoneMany: 'Accounts opened: {k}',
+    accErrTaken: 'The “{a}” account of this code is already open on this device: “{name}”. Choose another account.',
+    accSameCode: 'You’ve already entered this code. To switch accounts, tap the person icon at the top.', accErrOld: 'You can’t choose an account yet. Try again later.',
+    accErrNet: 'No connection to the cloud. Nothing has changed. Try again when you’re online.',
+    accErrUnsaved: 'The “{a}” progress isn’t saved in the cloud yet, so the account hasn’t changed. Try again when you’re online.',
+    accErrBusy: 'The cloud isn’t responding right now. Nothing has changed. Try again later.', whyMove: 'before switching accounts',
+
+    enCodeTitle: 'Enter your personal code', enCodeHint: 'Your tutor will give it to you: 8 letters and digits.', enLogin: 'Sign in', enNoCode: 'I don’t have a code',
+    enEmpty: 'Enter the code or tap “I don’t have a code”.',
+    enNet: 'No connection to the server. Try again or start without a code: you can enter it later.',
+    enBusy: 'The server isn’t responding right now. Try again or start without a code: you can enter it later.',
+    enAccTitle: 'Choose an account', enAccHint: 'Code accepted. Each account has its own progress.', enNameCloud: 'Your name stays on this device.',
+    enLocal: 'Your progress is saved on this device only. You can enter a personal code later: tap the person icon at the top.', enAccMany: 'Accounts:',
+    enProgHint: 'Did you practise on another device without a personal code? Paste the message with the progress code. It’s long and starts with {code}',
+    enLoading: 'Loading your progress…', enLater: 'Your progress hasn’t loaded from the cloud yet. It will appear when you’re online.',
+    enHint: 'Have a personal code?', enHintOff: 'Don’t show again',
+    enIsProgress: 'This is a progress code, not a personal code. Paste it in Settings: “Move progress without internet”.',
+    enIsPersonal: 'This is a personal code, not a progress code. Close this window and enter it where the app asks for a personal code.',
+
+    meRename: 'change', meEmpty: 'nothing yet', meUnknown: 'offline', meOpening: 'Opening…', meSaving: 'Saving to the cloud…', meLater: 'Will be saved when you’re online',
+    meCode: 'Personal code', meWhy: 'It saves your progress and shows it on all your devices.', meOthers: 'Other students',
+
+    setMore: 'More', setCodeNone: 'No personal code: your progress is saved on this device only.',
+    setCodeWhat: 'Enter this code on another device to see the same progress there.', setOtherWhat: 'Has your tutor given you a new code? Enter it here.', setOther: 'Enter a different code',
+    setOffWhat: 'Without the code, the progress of all accounts stays on this device and in the cloud, but new answers won’t go to the cloud.', setOff: 'Disconnect the code',
+    setOffAgain: 'You can connect again with the same code: <b>{mine}</b>. Write it down if you haven’t saved it anywhere.', setOffNo: 'Keep it connected', setOffDone: 'Code disconnected. Your progress is still on this device.',
+    setMove: 'Move progress without internet', setMoveOut: 'Send the message with your progress code to another device or to your tutor.', setMoveSend: 'Send progress code',
+    setMoveIn: 'Has someone sent you a message like this? Paste all of it: the code starts with {code}', setMovePaste: 'Paste progress code',
+    setCopies: 'Restore a copy', setCopiesWhat: 'Once a day, and before important changes, the app saves a copy of all students.',
+    setAdd: 'Add another student', setAddWhat: 'They’ll have their own progress. A personal code can be entered later: tap the person icon at the top.'
+  };
+  L.add('en-GB', en);
+  L.add('en-US', en);
+  L.add('en-US', { enProgHint: 'Did you practice on another device without a personal code? Paste the message with the progress code. It’s long and starts with {code}' });
+
+  L.add('de', {
+    acc1: 'Im Unterricht', acc2: 'Hausaufgaben', acc3: 'Selbstständig', accTitle: 'Konto', accLine: 'Konto:', accReport: 'Konto: {a}.',
+    accPick: 'Code angenommen. Welches Konto soll das Profil „{name}“ nutzen? Jedes Konto hat seinen eigenen Fortschritt.',
+    accPickOther: 'Das Profil „{name}“ ist gerade im Konto „{a}“. Jedes Konto hat seinen eigenen Fortschritt.',
+    accEmpty: 'Noch leer', accDone: '{n}, {p} richtig', accToday: 'heute', accTaken: 'Schon auf diesem Gerät: Profil „{name}“',
+    accAll: 'Alle auf einmal holen ({k})', accAllHint: 'Jedes Konto mit Fortschritt wird als eigenes Profil geöffnet.', accSure: 'Konto „{a}“',
+    accJoin: 'Im Profil „{name}“ gibt es schon Fortschritt: {n}. Er kommt zum Konto „{a}“ dazu.', accJoinThere: 'Dort steht jetzt: {n}. Nichts wird doppelt gezählt.',
+    accMove: 'Das Profil „{name}“ wechselt vom Konto „{a}“ zum Konto „{b}“.', accMoveOldCode: 'Der Fortschritt von „{a}“ ({n}) bleibt unter dem alten persönlichen Code in der Cloud.',
+    accMoveNew: 'Hier erscheint der Fortschritt des neuen Kontos: {n}.', accMoveNewEmpty: 'Das neue Konto ist noch leer: Du fängst bei null an.', accMoveRun: 'Dein offener Mix wird beendet.',
+    accApart: 'Der Fortschritt von „{name}“ gehört zum Konto „{a}“ und kommt deshalb nicht in „{b}“. Du kannst „{b}“ als eigenes Profil öffnen.',
+    accGoMove: 'Wechseln', accGoApart: 'Als eigenes Profil öffnen', accBack: 'Anderes wählen', accWait: 'Bitte warten…',
+    accMore: 'Das Konto „{a}“ ist verbunden. Unter diesem Code gibt es noch mehr Fortschritt. Du kannst ihn auch hier öffnen, als eigene Profile.', accNoMore: 'Nicht jetzt',
+    accDoneMove: 'Jetzt: {name}, „{a}“', accDoneMany: 'Geöffnete Konten: {k}',
+    accErrTaken: 'Das Konto „{a}“ dieses Codes ist auf diesem Gerät schon geöffnet: Profil „{name}“. Wähle ein anderes Konto.',
+    accSameCode: 'Diesen Code hast du schon eingegeben. Zum Wechseln des Kontos tippe oben auf das Personensymbol.', accErrOld: 'Du kannst noch kein Konto wählen. Versuch es später.',
+    accErrNet: 'Keine Verbindung zur Cloud. Es hat sich nichts geändert. Versuch es, wenn du Internet hast.',
+    accErrUnsaved: 'Der Fortschritt von „{a}“ ist noch nicht in der Cloud gespeichert, deshalb wurde das Konto nicht gewechselt. Versuch es noch einmal, wenn du Internet hast.',
+    accErrBusy: 'Die Cloud antwortet gerade nicht. Es hat sich nichts geändert. Versuch es später.', whyMove: 'vor dem Kontowechsel',
+
+    enCodeTitle: 'Gib deinen persönlichen Code ein', enCodeHint: 'Du bekommst ihn von deiner Lehrkraft: 8 Buchstaben und Ziffern.', enLogin: 'Anmelden', enNoCode: 'Ich habe keinen Code',
+    enEmpty: 'Gib den Code ein oder tippe auf „Ich habe keinen Code“.',
+    enNet: 'Keine Verbindung zum Server. Versuch es noch einmal oder starte ohne Code: Du kannst ihn später eingeben.',
+    enBusy: 'Der Server antwortet gerade nicht. Versuch es noch einmal oder starte ohne Code: Du kannst ihn später eingeben.',
+    enAccTitle: 'Wähle ein Konto', enAccHint: 'Code angenommen. Jedes Konto hat seinen eigenen Fortschritt.', enNameCloud: 'Dein Name bleibt auf diesem Gerät.',
+    enLocal: 'Dein Fortschritt ist nur auf diesem Gerät gespeichert. Den persönlichen Code kannst du später eingeben: Tippe oben auf das Personensymbol.', enAccMany: 'Konten:',
+    enProgHint: 'Hast du auf einem anderen Gerät ohne persönlichen Code geübt? Füge die Nachricht mit dem Fortschrittscode ein. Er ist lang und beginnt mit {code}',
+    enLoading: 'Dein Fortschritt wird geladen…', enLater: 'Dein Fortschritt ist noch nicht aus der Cloud geladen. Er erscheint, sobald du Internet hast.',
+    enHint: 'Hast du einen persönlichen Code?', enHintOff: 'Nicht mehr anzeigen',
+    enIsProgress: 'Das ist ein Fortschrittscode, kein persönlicher Code. Füge ihn in den Einstellungen ein: „Fortschritt ohne Internet übertragen“.',
+    enIsPersonal: 'Das ist ein persönlicher Code, kein Fortschrittscode. Schließ dieses Fenster und gib ihn dort ein, wo nach dem persönlichen Code gefragt wird.',
+
+    meRename: 'ändern', meEmpty: 'noch leer', meUnknown: 'offline', meOpening: 'Wird geöffnet…', meSaving: 'Wird in der Cloud gespeichert…', meLater: 'Wird gespeichert, sobald du Internet hast',
+    meCode: 'Persönlicher Code', meWhy: 'Damit wird dein Fortschritt gespeichert und ist auf allen deinen Geräten zu sehen.', meOthers: 'Andere Profile',
+
+    setMore: 'Weitere Einstellungen', setCodeNone: 'Kein persönlicher Code: Dein Fortschritt ist nur auf diesem Gerät gespeichert.',
+    setCodeWhat: 'Gib diesen Code auf einem anderen Gerät ein, dann siehst du dort denselben Fortschritt.', setOtherWhat: 'Hast du von deiner Lehrkraft einen neuen Code bekommen? Gib ihn hier ein.', setOther: 'Anderen Code eingeben',
+    setOffWhat: 'Ohne Code bleibt der Fortschritt aller Konten auf diesem Gerät und in der Cloud, aber neue Antworten kommen nicht mehr in die Cloud.', setOff: 'Code trennen',
+    setOffAgain: 'Mit demselben Code kannst du dich wieder verbinden: <b>{mine}</b>. Schreib ihn auf, wenn du ihn nirgends gespeichert hast.', setOffNo: 'Verbunden bleiben', setOffDone: 'Code getrennt. Dein Fortschritt ist noch auf dem Gerät.',
+    setMove: 'Fortschritt ohne Internet übertragen', setMoveOut: 'Sende die Nachricht mit dem Fortschrittscode an ein anderes Gerät oder an deine Lehrkraft.', setMoveSend: 'Fortschrittscode senden',
+    setMoveIn: 'Hast du so eine Nachricht bekommen? Füge sie ganz ein: Der Code beginnt mit {code}', setMovePaste: 'Fortschrittscode einfügen',
+    setCopies: 'Kopie zurückholen', setCopiesWhat: 'Einmal am Tag und vor wichtigen Änderungen speichert die App eine Kopie aller Profile.',
+    setAdd: 'Weiteres Profil hinzufügen', setAddWhat: 'Es hat seinen eigenen Fortschritt. Den persönlichen Code kann man später eingeben: oben auf das Personensymbol tippen.'
+  });
+
+  L.add('fr', {
+    acc1: 'Cours', acc2: 'Devoirs', acc3: 'En autonomie', accTitle: 'Compte', accLine: 'Compte :', accReport: 'Compte : {a}.',
+    accPick: 'Code accepté. Quel compte veux-tu utiliser pour le profil « {name} » ? Chaque compte a sa propre progression.',
+    accPickOther: 'Le profil « {name} » est actuellement dans le compte « {a} ». Chaque compte a sa propre progression.',
+    accEmpty: 'Encore vide', accDone: '{n}, {p} de bonnes réponses', accToday: 'aujourd’hui', accTaken: 'Déjà sur cet appareil : profil « {name} »',
+    accAll: 'Tout récupérer ({k})', accAllHint: 'Chaque compte avec une progression s’ouvrira dans un profil à part.', accSure: 'Compte « {a} »',
+    accJoin: 'Le profil « {name} » a déjà une progression : {n}. Elle s’ajoutera au compte « {a} ».', accJoinThere: 'Ce compte contient déjà : {n}. Rien ne sera compté deux fois.',
+    accMove: 'Le profil « {name} » passera du compte « {a} » au compte « {b} ».', accMoveOldCode: 'La progression « {a} » ({n}) restera dans le cloud sous l’ancien code personnel.',
+    accMoveNew: 'Tu verras ici la progression du nouveau compte : {n}.', accMoveNewEmpty: 'Le nouveau compte est encore vide : tu repars de zéro.', accMoveRun: 'Ton mélange en cours se terminera.',
+    accApart: 'La progression du profil « {name} » appartient au compte « {a} », elle n’ira donc pas dans « {b} ». Tu peux ouvrir « {b} » dans un profil à part.',
+    accGoMove: 'Changer', accGoApart: 'Ouvrir dans un profil à part', accBack: 'En choisir un autre', accWait: 'Un instant…',
+    accMore: 'Le compte « {a} » est connecté. Ce code a d’autres comptes avec une progression. Tu peux aussi les ouvrir ici, dans des profils à part.', accNoMore: 'Pas maintenant',
+    accDoneMove: 'Maintenant : {name}, « {a} »', accDoneMany: 'Comptes ouverts : {k}',
+    accErrTaken: 'Le compte « {a} » de ce code est déjà ouvert sur cet appareil : profil « {name} ». Choisis un autre compte.',
+    accSameCode: 'Tu as déjà entré ce code. Pour changer de compte, touche l’icône de profil en haut.', accErrOld: 'Le choix du compte n’est pas encore disponible. Essaie plus tard.',
+    accErrNet: 'Pas de connexion au cloud. Rien n’a changé. Essaie quand tu auras Internet.',
+    accErrUnsaved: 'La progression « {a} » n’est pas encore enregistrée dans le cloud, le compte n’a donc pas changé. Essaie encore quand tu auras Internet.',
+    accErrBusy: 'Le cloud ne répond pas pour le moment. Rien n’a changé. Essaie plus tard.', whyMove: 'avant de changer de compte',
+
+    enCodeTitle: 'Entre ton code personnel', enCodeHint: 'C’est ton prof qui te le donne : 8 lettres et chiffres.', enLogin: 'Se connecter', enNoCode: 'Je n’ai pas de code',
+    enEmpty: 'Entre le code ou touche « Je n’ai pas de code ».',
+    enNet: 'Pas de connexion au serveur. Essaie encore ou commence sans code : tu pourras l’entrer plus tard.',
+    enBusy: 'Le serveur ne répond pas pour le moment. Essaie encore ou commence sans code : tu pourras l’entrer plus tard.',
+    enAccTitle: 'Choisis un compte', enAccHint: 'Code accepté. Chaque compte a sa propre progression.', enNameCloud: 'Ton prénom reste sur cet appareil.',
+    enLocal: 'Ta progression est enregistrée seulement sur cet appareil. Tu pourras entrer un code personnel plus tard : touche l’icône de profil en haut.', enAccMany: 'Comptes :',
+    enProgHint: 'Tu as déjà travaillé sur un autre appareil sans code personnel ? Colle le message avec le code de progression. Il est long et commence par {code}',
+    enLoading: 'Chargement de ta progression…', enLater: 'Ta progression n’est pas encore chargée depuis le cloud. Elle apparaîtra quand tu auras Internet.',
+    enHint: 'Tu as un code personnel ?', enHintOff: 'Ne plus afficher',
+    enIsProgress: 'C’est un code de progression, pas un code personnel. Colle-le dans les Réglages : « Transférer ma progression sans Internet ».',
+    enIsPersonal: 'C’est un code personnel, pas un code de progression. Ferme cette fenêtre et entre-le là où l’appli demande le code personnel.',
+
+    meRename: 'modifier', meEmpty: 'encore vide', meUnknown: 'hors ligne', meOpening: 'Ouverture…', meSaving: 'Enregistrement dans le cloud…', meLater: 'S’enregistrera quand tu auras Internet',
+    meCode: 'Code personnel', meWhy: 'Il enregistre ta progression et la montre sur tous tes appareils.', meOthers: 'Autres élèves',
+
+    setMore: 'Autres réglages', setCodeNone: 'Pas de code personnel : ta progression est enregistrée seulement sur cet appareil.',
+    setCodeWhat: 'Entre ce code sur un autre appareil pour y retrouver la même progression.', setOtherWhat: 'Ton prof t’a donné un nouveau code ? Entre-le ici.', setOther: 'Entrer un autre code',
+    setOffWhat: 'Sans code, la progression de tous les comptes reste sur cet appareil et dans le cloud, mais tes nouvelles réponses n’iront plus dans le cloud.', setOff: 'Déconnecter le code',
+    setOffAgain: 'Tu pourras te reconnecter avec le même code : <b>{mine}</b>. Note-le si tu ne l’as enregistré nulle part.', setOffNo: 'Garder le code', setOffDone: 'Code déconnecté. Ta progression reste sur l’appareil.',
+    setMove: 'Transférer ma progression sans Internet', setMoveOut: 'Envoie le message avec le code de progression vers un autre appareil ou à ton prof.', setMoveSend: 'Envoyer le code de progression',
+    setMoveIn: 'Tu as reçu un message comme celui-là ? Colle-le en entier : le code commence par {code}', setMovePaste: 'Coller un code de progression',
+    setCopies: 'Rétablir une copie', setCopiesWhat: 'Une fois par jour et avant les changements importants, l’appli enregistre une copie de tous les élèves.',
+    setAdd: 'Ajouter un autre élève', setAddWhat: 'Il aura sa propre progression. Le code personnel pourra être entré plus tard : touche l’icône de profil en haut.'
+  });
+
+  L.add('es', {
+    acc1: 'En clase', acc2: 'Deberes', acc3: 'Trabajo autónomo', accTitle: 'Cuenta', accLine: 'Cuenta:', accReport: 'Cuenta: {a}.',
+    accPick: 'Código aceptado. ¿Qué cuenta quieres usar para el perfil «{name}»? Cada cuenta tiene su propio progreso.',
+    accPickOther: 'El perfil «{name}» está ahora en la cuenta «{a}». Cada cuenta tiene su propio progreso.',
+    accEmpty: 'Todavía vacía', accDone: '{n}, {p} correcto', accToday: 'hoy', accTaken: 'Ya está en este dispositivo: perfil «{name}»',
+    accAll: 'Obtenerlas todas ({k})', accAllHint: 'Cada cuenta con progreso se abrirá en un perfil aparte.', accSure: 'Cuenta «{a}»',
+    accJoin: 'El perfil «{name}» ya tiene progreso: {n}. Se añadirá a la cuenta «{a}».', accJoinThere: 'Esa cuenta ya tiene {n}. Nada se contará dos veces.',
+    accMove: 'El perfil «{name}» pasará de la cuenta «{a}» a la cuenta «{b}».', accMoveOldCode: 'El progreso de «{a}» ({n}) se quedará en la nube con el código personal anterior.',
+    accMoveNew: 'Aquí verás el progreso de la cuenta nueva: {n}.', accMoveNewEmpty: 'La cuenta nueva está vacía: empezarás desde cero.', accMoveRun: 'Tu mezcla sin terminar se cerrará.',
+    accApart: 'El progreso del perfil «{name}» es de la cuenta «{a}», así que no pasará a «{b}». Puedes abrir «{b}» en un perfil aparte.',
+    accGoMove: 'Cambiar', accGoApart: 'Abrir en un perfil aparte', accBack: 'Elegir otra', accWait: 'Espera…',
+    accMore: 'La cuenta «{a}» está conectada. Hay más progreso con este código. También puedes abrirlo aquí, en perfiles aparte.', accNoMore: 'Ahora no',
+    accDoneMove: 'Ahora: {name}, «{a}»', accDoneMany: 'Cuentas abiertas: {k}',
+    accErrTaken: 'La cuenta «{a}» de este código ya está abierta en este dispositivo: perfil «{name}». Elige otra cuenta.',
+    accSameCode: 'Ya has escrito este código. Para cambiar de cuenta, toca el icono de perfil de arriba.', accErrOld: 'Todavía no se puede elegir la cuenta. Inténtalo más tarde.',
+    accErrNet: 'No hay conexión con la nube. No ha cambiado nada. Inténtalo cuando tengas internet.',
+    accErrUnsaved: 'El progreso de «{a}» todavía no está guardado en la nube, por eso la cuenta no ha cambiado. Inténtalo de nuevo cuando tengas internet.',
+    accErrBusy: 'La nube no responde ahora mismo. No ha cambiado nada. Inténtalo más tarde.', whyMove: 'antes de cambiar de cuenta',
+
+    enCodeTitle: 'Escribe tu código personal', enCodeHint: 'Te lo da tu profe: 8 letras y cifras.', enLogin: 'Entrar', enNoCode: 'No tengo código',
+    enEmpty: 'Escribe el código o toca «No tengo código».',
+    enNet: 'No hay conexión con el servidor. Inténtalo de nuevo o empieza sin código: puedes escribirlo más tarde.',
+    enBusy: 'El servidor no responde ahora mismo. Inténtalo de nuevo o empieza sin código: puedes escribirlo más tarde.',
+    enAccTitle: 'Elige una cuenta', enAccHint: 'Código aceptado. Cada cuenta tiene su propio progreso.', enNameCloud: 'Tu nombre se queda en este dispositivo.',
+    enLocal: 'Tu progreso se guarda solo en este dispositivo. Puedes escribir el código personal más tarde: toca el icono de perfil de arriba.', enAccMany: 'Cuentas:',
+    enProgHint: '¿Has practicado en otro dispositivo sin código personal? Pega el mensaje con el código de progreso. Es largo y empieza por {code}',
+    enLoading: 'Cargando tu progreso…', enLater: 'Tu progreso todavía no se ha cargado desde la nube. Aparecerá cuando tengas internet.',
+    enHint: '¿Tienes un código personal?', enHintOff: 'No volver a mostrar',
+    enIsProgress: 'Esto es un código de progreso, no un código personal. Pégalo en Ajustes: «Pasar el progreso sin internet».',
+    enIsPersonal: 'Esto es un código personal, no un código de progreso. Cierra esta ventana y escríbelo donde se pide el código personal.',
+
+    meRename: 'cambiar', meEmpty: 'todavía vacía', meUnknown: 'sin conexión', meOpening: 'Abriendo…', meSaving: 'Guardando en la nube…', meLater: 'Se guardará cuando tengas internet',
+    meCode: 'Código personal', meWhy: 'Guarda tu progreso y lo muestra en todos tus dispositivos.', meOthers: 'Otros estudiantes',
+
+    setMore: 'Más opciones', setCodeNone: 'Sin código personal: tu progreso se guarda solo en este dispositivo.',
+    setCodeWhat: 'Escribe este código en otro dispositivo y allí verás el mismo progreso.', setOtherWhat: '¿Tu profe te ha dado un código nuevo? Escríbelo aquí.', setOther: 'Escribir otro código',
+    setOffWhat: 'Sin código, el progreso de todas las cuentas se queda en este dispositivo y en la nube, pero las respuestas nuevas no llegarán a la nube.', setOff: 'Desconectar el código',
+    setOffAgain: 'Puedes volver a conectarte con el mismo código: <b>{mine}</b>. Apúntalo si no lo tienes guardado.', setOffNo: 'No desconectar', setOffDone: 'Código desconectado. Tu progreso sigue en el dispositivo.',
+    setMove: 'Pasar el progreso sin internet', setMoveOut: 'Envía el mensaje con el código de progreso a otro dispositivo o a tu profe.', setMoveSend: 'Enviar el código de progreso',
+    setMoveIn: '¿Te han enviado un mensaje así? Pégalo entero: el código empieza por {code}', setMovePaste: 'Pegar un código de progreso',
+    setCopies: 'Recuperar una copia', setCopiesWhat: 'Una vez al día y antes de los cambios importantes, la aplicación guarda una copia de todos los estudiantes.',
+    setAdd: 'Añadir otro estudiante', setAddWhat: 'Tendrá su propio progreso. El código personal se puede escribir más tarde: toca el icono de perfil de arriba.'
+  });
+
+  L.add('zh', {
+    acc1: '上课', acc2: '作业', acc3: '自主练习', accTitle: '账号', accLine: '账号：', accReport: '账号：{a}。',
+    accPick: '代码正确。“{name}”要使用哪个账号？每个账号的进度是分开的。',
+    accPickOther: '“{name}”现在使用“{a}”账号。每个账号的进度是分开的。',
+    accEmpty: '还没有进度', accDone: '{n}，正确率 {p}', accToday: '今天', accTaken: '这台设备上已经有了：“{name}”',
+    accAll: '全部打开（{k} 个）', accAllHint: '每个有进度的账号都会单独打开。', accSure: '“{a}”账号',
+    accJoin: '“{name}”已经有进度：{n}。这些进度会加到“{a}”账号里。', accJoinThere: '那个账号里现在有 {n}。不会重复计算。',
+    accMove: '“{name}”会从“{a}”账号换到“{b}”账号。', accMoveOldCode: '“{a}”的进度（{n}）会留在云端，仍属于原来的个人代码。',
+    accMoveNew: '这里会显示新账号的进度：{n}。', accMoveNewEmpty: '新账号还没有进度，会从零开始。', accMoveRun: '没做完的混合练习会结束。',
+    accApart: '“{name}”的进度属于“{a}”账号，不会进入“{b}”。你可以单独打开“{b}”账号。',
+    accGoMove: '切换', accGoApart: '单独打开', accBack: '选择别的账号', accWait: '请稍等…',
+    accMore: '已连接“{a}”账号。这个代码下还有别的进度，也可以在这里单独打开。', accNoMore: '暂时不用',
+    accDoneMove: '当前：{name}，“{a}”', accDoneMany: '已打开的账号：{k} 个',
+    accErrTaken: '这个代码的“{a}”账号已经在这台设备上打开：“{name}”。请选择别的账号。',
+    accSameCode: '这个代码已经输入过了。要切换账号，请点击上方的人像图标。', accErrOld: '暂时还不能选择账号，请稍后再试。',
+    accErrNet: '无法连接云端。没有任何改动，请在有网络时再试。',
+    accErrUnsaved: '“{a}”的进度还没有保存到云端，所以账号没有切换。请在有网络时再试一次。',
+    accErrBusy: '云端现在没有响应。没有任何改动，请稍后再试。', whyMove: '切换账号之前',
+
+    enCodeTitle: '请输入个人代码', enCodeHint: '由老师提供，共 8 个字母和数字。', enLogin: '登录', enNoCode: '我没有代码',
+    enEmpty: '请输入代码，或点击“我没有代码”。',
+    enNet: '无法连接服务器。请再试一次，或者先不用代码开始，以后再输入。',
+    enBusy: '服务器现在没有响应。请再试一次，或者先不用代码开始，以后再输入。',
+    enAccTitle: '选择账号', enAccHint: '代码正确。每个账号的进度是分开的。', enNameCloud: '名字只保存在这台设备上。',
+    enLocal: '进度只保存在这台设备上。以后可以输入个人代码：点击上方的人像图标。', enAccMany: '账号：',
+    enProgHint: '在别的设备上练习过，但没有个人代码？请粘贴带有进度代码的消息。进度代码很长，开头是 {code}',
+    enLoading: '正在载入进度…', enLater: '云端的进度还没有载入。有网络时会自动显示。',
+    enHint: '有个人代码吗？', enHintOff: '不再显示',
+    enIsProgress: '这是进度代码，不是个人代码。请在“设置”里粘贴：“不用网络转移进度”。',
+    enIsPersonal: '这是个人代码，不是进度代码。请关闭这个窗口，在要求输入个人代码的地方输入。',
+
+    meRename: '修改', meEmpty: '还没有进度', meUnknown: '没有网络', meOpening: '正在打开…', meSaving: '正在保存到云端…', meLater: '有网络时会自动保存',
+    meCode: '个人代码', meWhy: '有了它，进度会自动保存，在你所有的设备上都能看到。', meOthers: '其他学生',
+
+    setMore: '更多', setCodeNone: '没有输入个人代码：进度只保存在这台设备上。',
+    setCodeWhat: '在另一台设备上输入这个代码，就能看到同样的进度。', setOtherWhat: '老师给了新的代码？请在这里输入。', setOther: '输入别的代码',
+    setOffWhat: '断开代码后，所有账号的进度仍会保留在这台设备和云端，但新的答案不会再发送到云端。', setOff: '断开代码',
+    setOffAgain: '以后可以用同一个代码重新连接：<b>{mine}</b>。如果还没有保存，请把它记下来。', setOffNo: '不断开', setOffDone: '代码已断开。进度仍在这台设备上。',
+    setMove: '不用网络转移进度', setMoveOut: '把带有进度代码的消息发送到另一台设备，或者发给老师。', setMoveSend: '发送进度代码',
+    setMoveIn: '收到了这样的消息？请全部粘贴进来，代码的开头是 {code}', setMovePaste: '粘贴进度代码',
+    setCopies: '恢复备份', setCopiesWhat: '应用每天一次，以及在重要改动之前，会备份所有学生的进度。',
+    setAdd: '添加另一个学生', setAddWhat: '新学生有自己的进度。个人代码可以以后输入：点击上方的人像图标。'
+  });
+})(window.L10N);
 
 /* ===== js/04-words-shared.js ===== */
 // ===================== Общие фразы тренажёров =====================
@@ -1313,8 +1623,7 @@ window.L10N = (function () {
     qPair: 'Вставьте пропущенные одночлены (по порядку: 1 и 2)', qRoots: 'Найдите значение выражения', qValue: 'Найдите значение выражения',
     qSame: 'Какое выражение тождественно равно данному?', qSimplify: 'Упростите выражение', qReduce: 'Сократите дробь', qSolve: 'Решите уравнение',
     xAt: 'при {a}', xAt2: 'при {a}, {b}', xAnd: 'и', xNone: 'корней нет', xAny: '{v} — любое число',
-    splash: 'Квадрат\u00a0суммы · Квадрат\u00a0разности · Разность\u00a0квадратов',
-    codeNoteCloud: 'Прогресс и так сохраняется в облаке. Код пригодится, если облако недоступно: отправьте его репетитору или вставьте на другом устройстве.'
+    splash: 'Квадрат\u00a0суммы · Квадрат\u00a0разности · Разность\u00a0квадратов'
   });
 
   var gb = {
@@ -1354,8 +1663,7 @@ window.L10N = (function () {
     qPair: 'Find the missing terms (in order: 1, then 2)', qRoots: 'Work out the value of the expression', qValue: 'Work out the value of the expression',
     qSame: 'Which expression is equivalent to this one?', qSimplify: 'Expand and simplify', qReduce: 'Simplify fully', qSolve: 'Solve the equation',
     xAt: 'when {a}', xAt2: 'when {a} and {b}', xAnd: 'and', xNone: 'no solutions', xAny: '{v} is any number',
-    splash: '(a\u00a0+\u00a0b)² · (a\u00a0−\u00a0b)² · Difference\u00a0of\u00a0two\u00a0squares',
-    codeNoteCloud: 'Your progress is already saved in the cloud. The code is useful if the cloud isn’t available: send it to your tutor or paste it on another device.'
+    splash: '(a\u00a0+\u00a0b)² · (a\u00a0−\u00a0b)² · Difference\u00a0of\u00a0two\u00a0squares'
   };
   L.add('en-GB', gb);
   L.add('en-US', gb);
@@ -1426,8 +1734,7 @@ window.L10N = (function () {
     qPair: 'Ergänze die fehlenden Terme (der Reihe nach: 1, dann 2)', qRoots: 'Berechne den Wert des Terms', qValue: 'Berechne den Wert des Terms',
     qSame: 'Welcher Term ist gleichwertig?', qSimplify: 'Vereinfache den Term', qReduce: 'Kürze so weit wie möglich', qSolve: 'Löse die Gleichung',
     xAt: 'für {a}', xAt2: 'für {a} und {b}', xAnd: 'und', xNone: 'keine Lösung', xAny: '{v} beliebig',
-    splash: '(a\u00a0+\u00a0b)² · (a\u00a0−\u00a0b)² · (a\u00a0+\u00a0b)(a\u00a0−\u00a0b)',
-    codeNoteCloud: 'Dein Fortschritt wird schon in der Cloud gespeichert. Den Code brauchst du nur, wenn die Cloud nicht erreichbar ist: Schick ihn deiner Lehrkraft oder füge ihn auf einem anderen Gerät ein.'
+    splash: '(a\u00a0+\u00a0b)² · (a\u00a0−\u00a0b)² · (a\u00a0+\u00a0b)(a\u00a0−\u00a0b)'
   });
 
   L.add('fr', {
@@ -1468,8 +1775,7 @@ window.L10N = (function () {
     qPair: 'Trouve les termes manquants (dans l’ordre : 1, puis 2)', qRoots: 'Calcule la valeur de l’expression', qValue: 'Calcule la valeur de l’expression',
     qSame: 'Quelle expression est toujours égale à celle-ci ?', qSimplify: 'Développe et réduis', qReduce: 'Simplifie la fraction', qSolve: 'Résous l’équation',
     xAt: 'pour {a}', xAt2: 'pour {a} et {b}', xAnd: 'et', xNone: 'aucune solution', xAny: '{v} quelconque',
-    splash: 'Carré\u00a0d’une\u00a0somme · Carré\u00a0d’une\u00a0différence · Différence\u00a0de\u00a0deux\u00a0carrés',
-    codeNoteCloud: 'Ta progression est déjà enregistrée dans le cloud. Le code sert si le cloud n’est pas disponible : envoie-le à ton prof ou colle-le sur un autre appareil.'
+    splash: 'Carré\u00a0d’une\u00a0somme · Carré\u00a0d’une\u00a0différence · Différence\u00a0de\u00a0deux\u00a0carrés'
   });
 
   L.add('es', {
@@ -1511,8 +1817,7 @@ window.L10N = (function () {
     qSame: '¿Qué expresión es equivalente a esta?', qSimplify: 'Simplifica la expresión', qReduce: 'Simplifica la fracción algebraica', qSolve: 'Resuelve la ecuación',
     // «y» между выражениями читалась бы как переменная y
     xAt: 'para {a}', xAt2: 'para {a}, {b}', xAnd: ';', xNone: 'sin solución', xAny: '{v} es cualquier número',
-    splash: 'Cuadrado\u00a0de\u00a0una\u00a0suma · Cuadrado\u00a0de\u00a0una\u00a0diferencia · Diferencia\u00a0de\u00a0cuadrados',
-    codeNoteCloud: 'Tu progreso ya se guarda en la nube. El código sirve si la nube no está disponible: envíalo a tu profe o pégalo en otro dispositivo.'
+    splash: 'Cuadrado\u00a0de\u00a0una\u00a0suma · Cuadrado\u00a0de\u00a0una\u00a0diferencia · Diferencia\u00a0de\u00a0cuadrados'
   });
 
   L.add('zh', {
@@ -1553,8 +1858,7 @@ window.L10N = (function () {
     qPair: '填写缺少的单项式（依次为 1 和 2）', qRoots: '求式子的值', qValue: '求代数式的值',
     qSame: '哪个式子与这个式子恒等？', qSimplify: '化简', qReduce: '约分', qSolve: '解方程',
     xAt: '其中 {a}', xAt2: '其中 {a}，{b}', xAnd: '和', xNone: '无解', xAny: '{v} 为任意数',
-    splash: '完全平方公式 · 平方差公式',
-    codeNoteCloud: '进度已经保存在云端。云端无法使用时可以用这个代码：发给老师，或者粘贴到另一台设备上。'
+    splash: '完全平方公式 · 平方差公式'
   });
 })(window.L10N);
 
@@ -2393,6 +2697,25 @@ function genTask(topicId, o, recent) {
   return task;
 }
 
+/* ===== js/29-app.js ===== */
+// ===================== Своё у этого тренажёра =====================
+// Файлы 34–36 и 41–46 (языки, аккаунты, облако, вход, окна «Ученик» и «Настройки») берут отсюда всё, чем тренажёры отличаются.
+// Как перенести их в другой тренажёр — «Как перенести в тренажёр с языками» в CLAUDE.md репозитория fraction.
+const APP = {
+  key: 'fsu:',               // начало ключей в localStorage; менять нельзя — прогресс у людей пропадёт
+  id: 'fsu',                 // имя приложения на сервере прогресса; менять нельзя
+  code: 'FSU1.',             // начало кода прогресса (32-code.js)
+  ru: 'Формулы сокращённого умножения', // в отчёте для репетитора — всегда по-русски
+  // Название — на языке интерфейса (appName в 05-words.js). Здесь оно в виде заголовка: его ставит экран входа (41-entry.js)
+  get name() { return LANG.ui === 'ru' ? 'Формулы<br>сокращённого умножения' : appName(LANG.ui); },
+  langs: true,               // false — тренажёр без языков: всё по-русски, экранов языка и установки нет (34-lang.js, 42-setup.js)
+  lead: () => (LANG.ui === 'ru' ? '' : U('lead')), // русское название говорит само за себя
+  master: 7,                 // верных подряд до «освоено»
+  dbv: 1,
+  topics: () => TOPICS.length,
+  demo: () => '<div class="demo">' + FORMULAS.map((F) => '<div class="mx">' + formulaHtml(F) + '</div>').join('') + '</div>', // три формулы на экране входа
+};
+
 /* ===== js/30-store.js ===== */
 // ===================== Хранение прогресса =====================
 // Всё на устройстве, в localStorage под ключами fsu:… (на github.io у всех приложений владельца один адрес).
@@ -2400,9 +2723,9 @@ function genTask(topicId, o, recent) {
 // профиль = { id, name, created (день), cfg: {two, frac, roots}, mix: {f, lv, n},
 //             topics: { id темы: {n, ok, st, m, t} }, days: { 'ГГГГ-ММ-ДД': {n, ok, s, m: [темы], tp: [темы]} },
 //             mixes: [{d, n, ok, f, lv}], run: незаконченный микс или null,
-//             cloud: подключение к облаку (36-cloud.js; нет — не подключён), imp: правда, если вставляли код FSU1 или подключались раньше }
+//             cloud: подключение к облаку (36-cloud.js; нет — не подключён), left: номер аккаунта, из которого прогресс (35-accounts.js;
+//             есть, только если сейчас не подключён), off: отключённое подключение (счёт устройства продолжается), imp: правда, если вставляли код FSU1 или подключались раньше }
 //   n — ответов, ok — верных, st — верных подряд, m — день освоения (номер дня, 0 — не освоена), t — время последнего ответа (минуты)
-const APP = { name: 'Формулы сокращённого умножения', short: 'Формулы', key: 'fsu:', master: 7, dbv: 1 };
 const MASTER_N = APP.master;
 const EPOCH = Date.UTC(2026, 0, 1);
 
@@ -2459,6 +2782,9 @@ function sanitizeProfile(p) {
   }
   const cloud = sanitizeCloud(p.cloud);
   if (cloud) out.cloud = cloud;
+  else if (ACCS.includes(p.left)) out.left = p.left;
+  const off = cloud ? null : sanitizeOff(p.off);
+  if (off) out.off = off;
   if (p.imp) out.imp = true;
   return out;
 }
@@ -2481,6 +2807,7 @@ function addProfile(name) { const p = newProfile(name); DB.profiles[p.id] = p; D
 const profileList = () => Object.values(DB.profiles).sort((a, b) => a.name.localeCompare(b.name, 'ru'));
 
 // ---------- копии на устройстве: раз в день и перед загрузкой кода (хранятся 3 последние) ----------
+// why хранится по-русски, как в прежних версиях; на экране — на языке интерфейса (WHY в 46-settings.js)
 function backup(why) {
   const list = store.get('bak', []);
   list.push({ at: Date.now(), why, db: DB });
@@ -2526,8 +2853,8 @@ function totals(p) {
 // репетитор вставляет у себя — появляется профиль ученика (или объединяется с уже имеющимся), и наоборот.
 // Двоичная запись (числа переменной длины) → base64url. Порядок полей не менять; новое — только в конец,
 // и читать его, только если байты остались (r.left() > 0): так старые коды читаются новой версией.
-// Поля: версия, имя, день создания, настройки, темы, последние 35 дней, последние 12 миксов, контрольная сумма.
-const CODE_PREFIX = 'FSU1.';
+// Поля: версия, имя, день создания, настройки, темы, последние 35 дней, последние 12 миксов, номер аккаунта (с версии 11; нет — неизвестен), контрольная сумма.
+const CODE_PREFIX = APP.code;
 const CODE_DAYS = 35;
 
 function writer() {
@@ -2591,13 +2918,14 @@ function packProfile(p) {
   const mixes = p.mixes.slice(-12);
   w.u(mixes.length);
   for (const x of mixes) w.u(x.d).u(x.n).u(x.ok).u(fBits(x.f)).u(lvBits(x.lv));
+  if (accOf(p)) w.u(accOf(p));
   const b = w.bytes();
   const c = sum16(b);
   return CODE_PREFIX + toB64(b.concat([c >> 8, c & 255]));
 }
 // найти код в тексте (его могут прислать вместе с сообщением) и прочитать
 function unpackCode(text) {
-  const m = String(text || '').replace(/\s+/g, '').match(/FSU1\.([A-Za-z0-9_-]+)/);
+  const m = String(text || '').replace(/\s+/g, '').match(new RegExp(APP.code.replace('.', '\\.') + '([A-Za-z0-9_-]+)'));
   if (!m) throw new Error(U('codeNone'));
   const all = fromB64(m[1]);
   if (all.length < 4) throw new Error(U('codeShort'));
@@ -2615,6 +2943,7 @@ function unpackCode(text) {
   for (let i = 0; i < nd; i++) { const k = dayFromNum(r.u()); p.days[k] = { n: r.u(), ok: r.u(), s: r.u(), m: r.list(), tp: r.list() }; }
   const nm = r.u();
   for (let i = 0; i < nm; i++) p.mixes.push({ d: r.u(), n: r.u(), ok: r.u(), f: bitsF(r.u()), lv: bitsLv(r.u()) });
+  if (r.left() > 0) p.left = r.u();
   return sanitizeProfile(p);
 }
 
@@ -2648,12 +2977,14 @@ function mergeProfile(dst, src) {
 // ===================== Языки на этом устройстве =====================
 // Язык интерфейса и язык заданий выбираются отдельно, выбор общий для устройства (не для профиля):
 //   fsu:langUi, fsu:langTask — выбранные языки; fsu:setup — 'new' → 'done' (экраны первого запуска пройдены).
+// Тренажёр без языков (APP.langs = false в 29-app.js): всё по-русски, ключей не заводим, выбора нет.
 // U(ключ) — фраза на языке интерфейса, T(ключ) — на языке заданий, RU(ключ) — всегда по-русски (отчёт для репетитора).
 //
 // Задание внутри приложения всегда записано по-русски, как в версии 8: «Решите уравнение», «·», «0,5», «при x = 3», «корней нет».
 // В таком виде оно лежит в хранилище и в appScreen, его же проверяет tests/gen.js. На язык заданий переводится только показ:
 // taskQ — формулировка, taskX — условие и варианты, taskX2 — вторая строка условия («при x = 3»).
 const LANG = (() => {
+  if (!APP.langs) return { device: 'ru', first: false, ui: 'ru', task: 'ru', choose() {}, save() {}, done() {} };
   const L = window.L10N, nav = typeof navigator === 'undefined' ? {} : navigator;
   const dev = L.detect(nav.languages && nav.languages.length ? nav.languages : [nav.language || '']);
   let setup = store.get('setup', null);
@@ -2676,7 +3007,7 @@ const LANG = (() => {
   return S;
 })();
 
-// Название приложения — на языке интерфейса (решение от 24.12.2026); в отчёте для репетитора — русское (APP.name).
+// Название приложения — на языке интерфейса (решение от 24.12.2026); в отчёте для репетитора — русское (APP.ru).
 // На экран «Домой» приложение ставится под коротким названием — в приглашении установить стоит оно.
 const appName = (ui) => window.L10N.say(ui, ui, 'appName'), appShort = (ui) => window.L10N.say(ui, ui, 'appShort');
 const sayIn = (ui, task, key, p) => window.L10N.say(ui, task, key, Object.assign({ app: key === 'instTitle' ? appShort(ui) : appName(ui), code: CODE_PREFIX, m: MASTER_N }, p));
@@ -2749,6 +3080,19 @@ function drawName() {
   if (LANG.ui === 'ru') sp.innerHTML = 'Формулы<span class="sp-t2">сокращённого умножения</span>'; else sp.textContent = name;
 }
 
+/* ===== js/35-accounts.js ===== */
+// ===================== Аккаунты: до трёх на один личный код =====================
+// У каждого аккаунта свой прогресс, между собой они не складываются. На сервер уходит только номер, имя остаётся на устройстве.
+// 3 — «Самостоятельно»: там всё, что сохранили версии без аккаунтов. Названия и фразы — в 04-words-accounts.js.
+const ACCS = [1, 2, 3];
+const ACC_OLD = 3;
+// Аккаунт, которому принадлежит прогресс профиля: подключён к нему сейчас или был подключён (p.left); 0 — ни к какому
+const accOf = (p) => (p.cloud ? p.cloud.acc : p.left || 0);
+const accTitle = (a) => U('acc' + a);
+const accName = (p) => (accOf(p) ? accTitle(accOf(p)) : '');
+// фраза, где a и b — номера аккаунтов: accSay('accMove', { name, a: 1, b: 2 })
+const accSay = (key, p) => U(key, Object.assign({}, p, p.a && { a: accTitle(p.a) }, p.b && { b: accTitle(p.b) }));
+
 /* ===== js/36-cloud.js ===== */
 // ===================== Прогресс в облаке =====================
 // По желанию: ученик вводит личный код в окне «Ученик» — прогресс этого профиля сохраняется на сервере и складывается
@@ -2756,14 +3100,16 @@ function drawName() {
 // На сервер уходят только личный код, случайный номер устройства и счётчики: ни имени, ни заданий.
 //
 // p.topics, p.days, p.mixes — всегда общий итог, который видит ученик. Рядом — p.cloud:
-//   { code, dev, own, base, paste, at, err, dirty }
+//   { code, acc, dev, own, base, paste, at, err, dirty, home }
+//   acc   — аккаунт (35-accounts.js); home — аккаунт, куда ушёл прогресс, сделанный до подключения (для возврата копий), 0 — неизвестно
 //   own   — всё, что сделано на этом устройстве после подключения (весь счёт, а не прибавка: повторять запрос безопасно)
 //   base  — прогресс до подключения, paste — прогресс из вставленного кода FSU1; уходят, пока сервер не ответит «ok»
 //   at — когда сохранено (мс), err — последняя ошибка, dirty — есть неотправленное
 // Ответ сервера { own, rest } только поднимает итог (mergeProfile — по максимуму), уменьшить его он не может.
 // Срез: { t: {тема: [n, ok, st, m, t]}, d: {номер дня: [n, ok, s, [освоены], [темы]]}, x: [[d, n, ok, уровни + 16 × формулы]], c }
 const CLOUD_URL = 'https://trainer-sync.math-trainers.workers.dev/v1/sync';
-const CLOUD_APP = 'fsu';
+const CLOUD_ACC_URL = CLOUD_URL.replace(/sync$/, 'accounts');
+const CLOUD_APP = APP.id;
 const CLOUD_MAX = 30000; // знаков в запросе (сервер принимает до 32 КБ)
 
 const emptySlice = () => ({ t: {}, d: {}, x: [], c: null });
@@ -2832,34 +3178,63 @@ function newDevice() {
 // ---------- подключение ----------
 // Если в профиле уже есть прогресс из чужого кода FSU1 или из прежнего подключения (p.imp), часть его могла уже попасть
 // на сервер. Тогда он уходит как paste: сервер поднимет итог до него, но не удвоит.
-function newCloud(p, code) {
-  const all = sliceOf(p), c = { code, dev: newDevice(), own: emptySlice(), base: null, paste: null, at: 0, err: '', dirty: true };
+function newCloud(p, code, acc) {
+  acc = acc || ACC_OLD;
+  // прежние копии профиля без подключения — из этого же аккаунта, если до сих пор прогресс уходил только в него
+  const home = p.cloud ? (p.cloud.home === acc ? acc : 0) : p.left ? 0 : acc;
+  const all = sliceOf(p), c = { code, acc, home, dev: newDevice(), own: emptySlice(), base: null, paste: null, at: 0, err: '', dirty: true };
   c[p.imp || p.cloud ? 'paste' : 'base'] = all;
   return c;
 }
 function sanitizeCloud(c) {
   if (!c || typeof c !== 'object' || !normCloudCode(c.code) || !/^[a-z0-9]{8,32}$/.test(c.dev)) return null;
+  const acc = c.acc === undefined ? ACC_OLD : c.acc; // до версии 8 аккаунтов не было
+  if (!ACCS.includes(acc)) return null;
   return {
-    code: normCloudCode(c.code), dev: c.dev, own: cleanSlice(c.own), base: c.base ? cleanSlice(c.base) : null, paste: c.paste ? cleanSlice(c.paste) : null,
+    code: normCloudCode(c.code), acc, home: c.home === undefined ? acc : ACCS.includes(c.home) ? c.home : 0, dev: c.dev, own: cleanSlice(c.own), base: c.base ? cleanSlice(c.base) : null, paste: c.paste ? cleanSlice(c.paste) : null,
     at: Number.isFinite(c.at) ? c.at : 0, err: typeof c.err === 'string' ? c.err : '', dirty: !!c.dirty,
   };
 }
-function cloudDrop(p) { delete p.cloud; p.imp = true; }
+// Отключили. Счёт устройства продолжается в p.off: подключат тем же кодом к тому же аккаунту — отправится ровно то, чего на сервере нет.
+// Самого кода в p.off нет, только метка, чтобы узнать его.
+const codeTag = (code) => { let h = 2166136261; for (const x of APP.id + code) h = Math.imul(h ^ x.charCodeAt(0), 16777619) >>> 0; return h % 65536; };
+function cloudDrop(p) {
+  const c = Object.assign({}, p.cloud, { tag: codeTag(p.cloud.code), err: '', dirty: true });
+  delete c.code; delete p.cloud;
+  p.off = c; p.left = c.acc; p.imp = true;
+}
+function sanitizeOff(o) {
+  const c = o && Number.isInteger(o.tag) ? sanitizeCloud(Object.assign({}, o, { code: 'ABCD2345' })) : null; // код здесь — заглушка для проверки вида
+  if (c) { delete c.code; c.tag = o.tag; }
+  return c;
+}
+// подключение для профиля: прежнее, если вернулись к тому же коду и аккаунту, иначе новое
+const linkTo = (p, code, acc) => (!p.cloud && p.off && p.off.tag === codeTag(code) && p.off.acc === acc
+  ? sanitizeCloud(Object.assign({}, p.off, { code })) : newCloud(p, code, acc));
 // Копию вернули: счёт устройства в ней старее, чем на сервере, и новые ответы потерялись бы. Поэтому — как новое устройство.
-// was — профили до возврата: подключение берём оттуда (копия могла быть сделана раньше него).
+// was — профили до возврата: подключение берём оттуда (копия могла быть сделана раньше него). Но прогресс из копии возвращается
+// только в свой аккаунт: если с тех пор аккаунт сменили, профиль снова подключается к тому, из которого копия.
 function cloudAfterRestore(was) {
+  const used = new Set();
   for (const id of Object.keys(DB.profiles)) {
-    const p = DB.profiles[id], cloud = was[id] ? was[id].cloud : p.cloud;
-    if (p.cloud || (was[id] && was[id].imp)) p.imp = true;
-    if (!cloud) { delete p.cloud; continue; }
+    const p = DB.profiles[id], mine = p.cloud, now = was[id] ? was[id].cloud : mine;
+    if (mine || (was[id] && was[id].imp)) p.imp = true;
+    const acc = mine ? mine.acc : p.left || (now ? now.home : 0); // чей прогресс в копии
+    const code = now && (mine && mine.acc !== now.acc ? mine.code : now.code);
+    delete p.cloud; delete p.off; // счёт устройства в копии старый
+    if (acc) p.left = acc;
+    if (!now) continue;
     p.imp = true;
-    p.cloud = newCloud(p, cloud.code);
+    if (!acc || used.has(code + acc)) continue; // чей — неизвестно или аккаунт уже занят: остаётся на устройстве, подключить можно вручную
+    used.add(code + acc);
+    p.cloud = Object.assign(newCloud(p, code, acc), { home: now.code === code ? now.home : 0 });
+    delete p.left;
   }
 }
 
 // ---------- счёт этого устройства (вызывают recordAnswer и finishMix, когда общий итог уже обновлён) ----------
 function cloudAnswer(p, id, correct, secs, mastered) {
-  const c = p.cloud;
+  const c = p.cloud || p.off;
   if (!c) return;
   const r = p.topics[id], k = dayNum(dayKey());
   const t = c.own.t[id] || (c.own.t[id] = [0, 0, 0, 0, 0]);
@@ -2872,10 +3247,18 @@ function cloudAnswer(p, id, correct, secs, mastered) {
   if (!d[4].includes(id)) d[4].push(id);
   c.dirty = true;
 }
-function cloudMix(p, mix) { if (p.cloud) { p.cloud.own.x.push(mixRow(mix)); p.cloud.own.x = p.cloud.own.x.slice(-12); p.cloud.dirty = true; } }
+function cloudMix(p, mix) { const c = p.cloud || p.off; if (c) { c.own.x.push(mixRow(mix)); c.own.x = c.own.x.slice(-12); c.dirty = true; } }
+// незаконченный микс — в итог, как по кнопке «Закончить»
+function closeRun(p) {
+  const run = p.run;
+  if (run && run.i > 0) { const x = { d: dayNum(dayKey()), n: run.i, ok: run.ok, f: run.f, lv: run.lv }; p.mixes.push(x); p.mixes = p.mixes.slice(-12); cloudMix(p, x); }
+  p.run = null;
+}
 function cloudPaste(p, src) { // в профиль вставили код FSU1
   p.imp = true;
-  if (p.cloud) { p.cloud.paste = maxSlices(p.cloud.paste, sliceOf(src)); p.cloud.dirty = true; }
+  if (!p.cloud && !p.left && src.left) p.left = src.left;
+  const c = p.cloud || p.off;
+  if (c) { c.paste = maxSlices(c.paste, sliceOf(src)); c.dirty = true; }
 }
 
 // ---------- запрос и ответ ----------
@@ -2884,6 +3267,7 @@ function cloudBody(c) {
   for (let days = 400; ; days -= 20) { // не помещается — без самых старых дней (итоги по темам уходят всегда)
     const cut = (s) => Object.assign({}, s, { d: Object.fromEntries(Object.entries(s.d).filter(([k]) => today - k < days)) });
     const b = { code: c.code, app: CLOUD_APP, device: c.dev, own: cut(c.own) };
+    if (c.acc !== ACC_OLD) b.acc = c.acc; // без поля — «Самостоятельно»: так запрос понимает и прежний сервер
     if (c.base) b.base = cut(c.base);
     if (c.paste) b.paste = cut(c.paste);
     const text = JSON.stringify(b);
@@ -2901,18 +3285,18 @@ function cloudApply(p, c, sent, res) {
   c.at = Date.now(); c.err = ''; c.dirty = !same || !!c.base || !!c.paste;
 }
 // → { ok, own, rest } или { ok: 0, error }: ошибка сервера или 'net' — нет связи
-async function cloudPost(text, leaving) {
-  const res = await cloudOnce(text, leaving, 10000);
+async function cloudPost(text, leaving, list) {
+  const res = await cloudOnce(text, leaving, 10000, list);
   // запрос иногда зависает в пути — пробуем ещё раз, дольше; повтор безопасен: сервер ничего не удваивает
-  return res.error === 'net' && !leaving && navigator.onLine !== false ? cloudOnce(text, false, 20000) : res;
+  return res.error === 'net' && !leaving && navigator.onLine !== false ? cloudOnce(text, false, 20000, list) : res;
 }
-async function cloudOnce(text, leaving, ms) {
+async function cloudOnce(text, leaving, ms, list) { // list — спросить, какие есть аккаунты
   const ctl = typeof AbortController === 'function' ? new AbortController() : null;
   const tm = setTimeout(() => ctl && ctl.abort(), ms);
   try {
-    const r = await fetch(CLOUD_URL, { method: 'POST', body: text, headers: { 'Content-Type': 'text/plain' }, credentials: 'omit', referrerPolicy: 'origin', cache: 'no-store', keepalive: !!leaving, signal: ctl ? ctl.signal : undefined });
+    const r = await fetch(list ? CLOUD_ACC_URL : CLOUD_URL, { method: 'POST', body: text, headers: { 'Content-Type': 'text/plain' }, credentials: 'omit', referrerPolicy: 'origin', cache: 'no-store', keepalive: !!leaving, signal: ctl ? ctl.signal : undefined });
     const j = await r.json();
-    if (j && j.ok && j.own && j.rest) return j;
+    if (j && j.ok && (list ? j.acc : j.own && j.rest)) return j;
     return { ok: 0, error: j && typeof j.error === 'string' ? j.error : 'busy' };
   } catch (e) { return { ok: 0, error: 'net' }; } finally { clearTimeout(tm); }
 }
@@ -2922,16 +3306,16 @@ const cloudErr = (e) => U(CLOUD_ERR[e] || 'ceBusy');
 const CLOUD_STOP = ['code', 'off', 'devices']; // само не пройдёт: пробуем только при запуске и по кнопке
 
 // ---------- когда отправлять ----------
-const cloudGoing = new Set();  // номера устройств, чьи запросы сейчас идут
+const cloudGoing = new Set();  // подключения (p.cloud), чьи запросы сейчас идут
 let cloudTm = 0, cloudFails = 0;
 let cloudShown = () => {};     // экран обновит 40-ui.js
 async function cloudSync(p, how) { // how: 'force' — по кнопке и при запуске; 'leave' — приложение сворачивают
   const c = p && p.cloud;
-  if (!c || (how !== 'force' && CLOUD_STOP.includes(c.err)) || (cloudGoing.has(c.dev) && how !== 'leave')) return;
-  cloudGoing.add(c.dev);
+  if (!c || (how !== 'force' && CLOUD_STOP.includes(c.err)) || (cloudGoing.has(c) && how !== 'leave')) return;
+  cloudGoing.add(c);
   const sent = cloudMark(c), before = JSON.stringify([p.topics, p.days, p.mixes]);
   const res = await cloudPost(cloudBody(c), how === 'leave');
-  cloudGoing.delete(c.dev);
+  cloudGoing.delete(c);
   if (DB.profiles[p.id] !== p || p.cloud !== c) return; // пока ждали, код сменили или вернули копию
   if (res.ok) { cloudFails = 0; cloudApply(p, c, sent, res); } else { cloudFails++; c.err = res.error; }
   saveDb();
@@ -2950,30 +3334,99 @@ function cloudStart() {
   window.addEventListener('pagehide', () => cloudAll('leave'));
   window.addEventListener('online', () => { cloudFails = 0; cloudAll('open'); });
 }
-// Подключить профиль к коду. Код сохраняется, только когда сервер его принял. → '' или текст ошибки
-async function cloudLink(p, text) {
+// ---------- аккаунты ----------
+// Какие аккаунты есть на коде → { ok: 1, list: { 1: null | {n, ok, day}, 2, 3 } }; list: null — сервер ещё без аккаунтов
+// (всё, что ему пришлют, он молча запишет в 3, поэтому 1 и 2 тогда не предлагаем); { ok: 0, error }
+async function cloudAccounts(code) {
+  const j = await cloudPost(JSON.stringify({ code, app: CLOUD_APP }), false, true);
+  if (!j.ok) return j.error === 'path' ? { ok: 1, list: null } : j;
+  const list = {}, int = (v) => (Number.isFinite(v) && v > 0 ? Math.floor(v) : 0);
+  for (const a of ACCS) { const r = j.acc[a]; list[a] = r && int(r.n) ? { n: int(r.n), ok: Math.min(int(r.ok), int(r.n)), day: Number.isInteger(r.day) && r.day >= 0 ? r.day : null } : null; }
+  return { ok: 1, list };
+}
+const hasWork = (p) => Object.values(p.topics).some((r) => r.n > 0) || p.mixes.length > 0;
+// отключённый профиль с прогрессом этого аккаунта: его счёт продолжится, поэтому открываем его, а не новый
+const cloudBack = (code, acc) => Object.values(DB.profiles).find((x) => !x.cloud && x.off && x.off.acc === acc && x.off.tag === codeTag(code));
+const cloudTwin = (code, acc, but) => Object.values(DB.profiles).find((x) => x !== but && x.cloud && x.cloud.code === code && x.cloud.acc === acc);
+// Что будет, если подключить профиль к аккаунту acc кода code:
+//   taken — он уже открыт в другом профиле; same — и так подключён; join — прогресс профиля добавится в аккаунт;
+//   move — смена аккаунта: прежний прогресс остаётся в облаке, на устройстве появляется прогресс нового, ничего не складывается;
+//   apart — отключённый профиль с прогрессом другого аккаунта: не смешиваем, acc можно открыть только отдельным профилем
+function cloudPlan(p, code, acc) {
+  if (cloudTwin(code, acc, p)) return 'taken';
+  if (p.cloud) return p.cloud.acc !== acc ? 'move' : p.cloud.code === code ? 'same' : 'join';
+  return p.left && p.left !== acc && hasWork(p) ? 'apart' : 'join';
+}
+// Прочитать аккаунт, ничего в него не записывая
+const cloudRead = (c) => cloudPost(cloudBody(Object.assign({}, c, { own: emptySlice(), base: null, paste: null })));
+const linkErr = (e) => U(e === 'net' ? 'clNet' : CLOUD_ERR[e] || 'clBusy');
+const sameErr = (e) => U(e === 'net' ? 'accErrNet' : CLOUD_ERR[e] || 'accErrBusy'); // не вышло, и ничего не изменилось
+const takenErr = (code, acc, but) => accSay('accErrTaken', { name: cloudTwin(code, acc, but).name, a: acc });
+const isProgressCode = (text) => String(text || '').toUpperCase().includes(APP.code);
+
+// Подключить профиль к аккаунту кода. Код сохраняется, только когда сервер его принял. → '' или текст ошибки
+async function cloudLink(p, text, acc) {
   const code = normCloudCode(text);
-  if (!code) return U('clBad');
-  const twin = Object.values(DB.profiles).find((x) => x !== p && x.cloud && x.cloud.code === code);
-  if (twin) return U('clTwin', { name: twin.name });
-  if (p.cloud && p.cloud.code === code) { await cloudSync(p, 'force'); return p.cloud && p.cloud.err ? cloudErr(p.cloud.err) : ''; }
-  const c = newCloud(p, code), sent = cloudMark(c), was = JSON.stringify(sliceOf(p));
-  const res = await cloudPost(cloudBody(c));
-  if (DB.profiles[p.id] !== p) return U('clFail');
-  if (!res.ok) return U(res.error === 'net' ? 'clNet' : CLOUD_ERR[res.error] || 'clBusy');
+  if (!code) return isProgressCode(text) ? U('enIsProgress') : U('clBad');
+  acc = acc || ACC_OLD;
+  const plan = cloudPlan(p, code, acc), was = p.cloud;
+  if (plan === 'taken') return takenErr(code, acc, p);
+  if (plan === 'apart') return accSay('accApart', { name: p.name, a: p.left, b: acc });
+  if (plan === 'same') { await cloudSync(p, 'force'); return p.cloud && p.cloud.err ? cloudErr(p.cloud.err) : ''; }
+  if (plan === 'move') return cloudMove(p, code, acc);
+  // Сначала только чтение. Прогресс уходит, когда выбор уже записан на устройстве: оборвалась связь — отправится в тот же аккаунт,
+  // а не останется там навсегда, пока ученик выбирает другой.
+  const res = await cloudRead(newCloud(p, code, acc));
+  if (!res.ok) return linkErr(res.error);
+  if (DB.profiles[p.id] !== p || p.cloud !== was || cloudTwin(code, acc, p)) return U('clFail');
   backup('перед подключением облака');
-  const now = sliceOf(p);
+  const c = linkTo(p, code, acc); // сейчас, а не до запроса: пока ждали, ученик мог ответить ещё
+  p.cloud = c; delete p.left; delete p.off;
+  if (hasWork(p)) { saveDb(); await cloudSync(p, 'force'); } else { c.base = c.paste = null; cloudApply(p, c, cloudMark(c), res); saveDb(); }
+  return '';
+}
+// Сменить аккаунт. Прежний прогресс уходит с экрана, только когда сервер подтвердил, что он сохранён целиком.
+async function cloudMove(p, code, acc) {
+  const was = p.cloud, old = was.acc;
+  for (let i = 0; cloudGoing.has(was) && i < 350; i++) await new Promise((r) => setTimeout(r, 100));
+  await cloudSync(p, 'force');
+  const saved = () => p.cloud === was && !was.dirty && !was.err && !was.base && !was.paste;
+  if (!saved()) return CLOUD_STOP.includes(was.err) ? cloudErr(was.err) : accSay('accErrUnsaved', { a: old });
+  // Номер устройства прежний: счёт у каждого аккаунта на сервере свой, а вернёмся — продолжится тот же, без новых устройств
+  const c = Object.assign(newCloud(p, code, acc), { dev: was.dev, base: null, paste: null, dirty: false, home: was.code === code ? was.home : 0 });
+  const res = await cloudRead(c);
+  if (!res.ok) return sameErr(res.error);
+  if (p.run && DB.profiles[p.id] === p && p.cloud === was) { closeRun(p); saveDb(); if (was.dirty) await cloudSync(p, 'force'); } // микс остаётся в прежнем аккаунте
+  if (DB.profiles[p.id] !== p || !saved() || cloudTwin(code, acc, p)) return accSay('accErrUnsaved', { a: old });
+  backup('перед сменой аккаунта');
+  p.topics = {}; p.days = {}; p.mixes = []; p.run = null; p.created = dayNum(dayKey());
+  delete p.imp; delete p.left; delete p.off;
   p.cloud = c;
-  cloudApply(p, c, sent, res);
-  if (JSON.stringify(now) !== was) { c.paste = now; c.dirty = true; cloudLater(); } // ответы, данные, пока шёл запрос
+  cloudApply(p, c, cloudMark(c), res);
   saveDb();
   return '';
+}
+// Открыть аккаунт отдельным профилем → { p } или { err }. still — нужен ли ещё ответ: нет — {} и ничего не добавлено
+async function cloudOpen(name, code, acc, still) {
+  if (cloudTwin(code, acc)) return { err: takenErr(code, acc) };
+  const back = cloudBack(code, acc);
+  if (back) { const err = await cloudLink(back, code, acc); return err ? { err: err === linkErr('net') ? sameErr('net') : err } : { p: back }; }
+  const p = newProfile(name), c = newCloud(p, code, acc);
+  c.base = null; c.dirty = false;
+  const res = await cloudRead(c);
+  if (still && !still()) return {};
+  if (!res.ok) return { err: sameErr(res.error) };
+  if (cloudTwin(code, acc)) return { err: takenErr(code, acc) };
+  p.cloud = c;
+  cloudApply(p, c, cloudMark(c), res);
+  DB.profiles[p.id] = p; saveDb();
+  return { p };
 }
 
 /* ===== js/40-ui.js ===== */
 // ===================== Экраны =====================
 // Два раздела: «Программа» (сегодня, настройки, темы по уровням → тренировка) и «Микс» (настройка → N заданий → итог).
-// Кнопка «Формулы» — всегда в шапке; кнопка «Ученик» — имя, отправить и вставить код, ученики, облако, тема, копии; «Настройки» — языки и установка.
+// Кнопки в шапке: «Формулы» — всегда, когда есть ученик; «Настройки» (46-settings.js) — на всех экранах; «Ученик» (44-me.js) — на главном. Вход — 41-entry.js.
 // Все фразы — в словарях (04-words-shared.js, 05-words.js): U — на языке интерфейса, T, taskQ, taskX — на языке заданий (34-lang.js).
 const $ = (s, r) => (r || document).querySelector(s);
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -2997,9 +3450,6 @@ const pct = (a, b) => (b ? Math.round((a / b) * 100) : 0);
 const MONTHS = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
 const dayRu = (k) => { const [, m, d] = k.split('-').map(Number); return d + ' ' + MONTHS[m - 1]; }; // для отчёта
 const dayText = (k) => { const [y, m, d] = k.split('-').map(Number); return LANG.ui === 'ru' ? dayRu(k) : dateText(new Date(y, m - 1, d), { day: 'numeric', month: 'long' }); };
-// почему сделана копия: в хранилище — по-русски, как в прежних версиях, на экране — на языке интерфейса
-const WHY = { 'копия за день': 'whyDay', 'перед загрузкой кода': 'whyCode', 'перед подключением облака': 'whyCloud', 'перед возвратом копии': 'whyBack' };
-
 const optsFor = (p, f) => Object.assign({ f: f || ['s', 'd', 'q'] }, p.cfg);
 const formulaHtml = (F) => render(F.l) + OP('=') + render(F.r);
 
@@ -3028,6 +3478,7 @@ function setBar() {
   $('#abBack').hidden = root;
   $('#tMe').hidden = !root || !me();
   $('#tF').hidden = !me();
+  $('#tSet').hidden = !me() && LANG.first; // языки как раз на экране
   let title = appShort(LANG.ui);
   if (me()) {
     if (UI.view === 'topic') title = topicName(UI.topic);
@@ -3045,7 +3496,7 @@ function show() {
   const p = me();
   const app = $('#app');
   document.documentElement.classList.toggle('train', !!p && (UI.view === 'topic' || UI.view === 'mixrun'));
-  if (!p) app.innerHTML = viewStart();
+  if (!p) app.innerHTML = viewEntry();
   else if (UI.view === 'topic' || UI.view === 'mixrun') app.innerHTML = viewTrain();
   else if (UI.view === 'mixres') app.innerHTML = viewMixRes();
   else app.innerHTML = UI.tab === 'mix' ? viewMix() : viewProg();
@@ -3110,24 +3561,15 @@ function dayTurn() {
 }
 function go(patch) { Object.assign(UI, patch); show(); window.scrollTo(0, 0); enter(); }
 
-// ---------- первое открытие ----------
-function viewStart() {
-  return '<div class="start">'
-    + '<div class="logo">' + (LANG.ui === 'ru' ? 'Формулы<br>сокращённого умножения' : appName(LANG.ui)) + '</div>'
-    + (LANG.ui === 'ru' ? '' : '<p class="lead">' + U('lead') + '</p>') // по-русски — как в версии 8, без пояснения
-    + '<div class="card fml" style="text-align:center"><div class="start-f">' + FORMULAS.map((F) => '<div class="mx" style="font-size:22px">' + formulaHtml(F) + '</div>').join('') + '</div></div>'
-    + '<div class="card"><h3>' + U('whoName') + '</h3><p>' + U('whoNote') + '</p>'
-    + '<div style="margin-top:12px"><input class="text" id="inName" type="text" autocomplete="given-name" maxlength="40" placeholder="' + U('name') + '" enterkeyhint="go"></div>'
-    + '<div class="row" style="margin-top:12px"><button type="button" class="btn primary big wide" data-act="start">' + U('start') + '</button></div></div>'
-    + '<button type="button" class="btn ghost" data-act="paste">' + U('haveCode') + '</button>'
-    + '</div>';
-}
+// аккаунт профиля (35-accounts.js); без облака — ничего
+const accPill = (p) => (accOf(p) ? '<span class="pill a' + accOf(p) + '">' + accName(p) + '</span>' : '');
 
 // ---------- «Программа» ----------
 function todayCard(p) {
   const d = p.days[dayKey()] || { n: 0, ok: 0, s: 0, m: [], tp: [] };
   const mins = Math.round(d.s / 60);
-  let h = '<section class="card today"><div class="row" style="justify-content:space-between"><h2>' + U('today') + '</h2><span class="small">' + esc(p.name) + ' · ' + dayText(dayKey()) + '</span></div>';
+  let h = '<section class="card today"><div class="row" style="justify-content:space-between"><h2>' + U('today') + '</h2><span class="small">' + (accOf(p) ? '' : esc(p.name) + ' · ') + dayText(dayKey()) + '</span></div>';
+  if (accOf(p)) h += '<div class="who"><b>' + esc(p.name) + '</b>' + accPill(p) + '</div>';
   h += '<div class="stats"><div class="stat"><b>' + d.n + '</b><span>' + U('tasksW', { n: d.n }) + '</span></div>'
     + '<div class="stat"><b>' + (d.n ? pctText(d.ok, d.n) : '—') + '</b><span>' + U('statRight') + '</span></div>'
     + '<div class="stat"><b>' + mins + '</b><span>' + U('statMin') + '</span></div></div>';
@@ -3147,7 +3589,7 @@ function cfgCard(p) {
 }
 function viewProg() {
   const p = me(), o = optsFor(p);
-  let h = todayCard(p) + cfgCard(p);
+  let h = todayCard(p) + hintCard() + cfgCard(p);
   for (const L of LEVELS) {
     const ts = TOPICS.filter((t) => t.lv === L.lv);
     const done = ts.filter((t) => isMastered(p, t.id)).length;
@@ -3334,7 +3776,7 @@ function openSheet(kind, data) {
   el.scrollTop = 0;
   if (!opened) return;
   anim($('#veil'), [{ opacity: 0 }, { opacity: 1 }]);
-  if (kind !== 'paste' && !setupFull(UI.sheet)) anim(el, [{ transform: 'translate(-50%,100%)' }, { transform: 'translate(-50%,0)' }], 200); // в «Вставить код» сразу поле ввода: под клавиатурой окно не двигаем
+  if (kind !== 'paste') anim(el, [{ transform: 'translate(-50%,100%)' }, { transform: 'translate(-50%,0)' }], 200); // в «Вставить код» сразу поле ввода: под клавиатурой окно не двигаем
 }
 // Окно закрывается сразу, а уезжает его снимок: он без номеров и кнопок для программы, нажатия проходят сквозь него
 function sheetGhost() {
@@ -3353,109 +3795,21 @@ function closeSheet() { UI.sheet = null; document.documentElement.classList.remo
 function drawSheet() {
   const el = $('#sheet');
   el.innerHTML = sheetHtml();
-  el.classList.toggle('full', setupFull(UI.sheet)); // первый запуск — на весь экран
   const h = el.querySelector('h1, h2');
   el.setAttribute('aria-label', h ? h.textContent : appName(LANG.ui));
 }
 function refreshSheet() { if (UI.sheet) drawSheet(); }
-const sheetHead = (title) => '<div class="sh-head"><h2>' + title + '</h2><button type="button" class="sh-x" data-act="close" aria-label="' + U('closeX') + '">✕</button></div>';
-function sheetHtml() {
-  const s = UI.sheet, p = me();
-  if (SETUP.includes(s.kind)) return setupHtml(s);
-  if (s.kind === 'formulas') {
-    return sheetHead(U('formulas')) + '<div class="fmls">' + FORMULAS.map((F) => '<div class="fml"><span class="label">' + formulaName(F.f) + '</span><div class="mxwrap"><div class="mx">' + formulaHtml(F) + '</div></div></div>').join('') + '</div>';
-  }
-  if (s.kind === 'me') {
-    const t = totals(p);
-    const theme = store.get('theme', 'auto');
-    let h = sheetHead(esc(p.name));
-    h += '<div class="card"><div class="stats"><div class="stat"><b>' + t.n + '</b><span>' + U('total') + '</span></div><div class="stat"><b>' + (t.n ? pctText(t.ok, t.n) : '—') + '</b><span>' + U('statRight') + '</span></div><div class="stat"><b>' + t.m + '</b><span>' + U('topicsDone', { n: TOPICS.length }) + '</span></div></div></div>';
-    // подключённым к облаку код нужен редко — он внизу окна, под заголовком «Запасной код»
-    const codeCard = (title, text, main) => '<div class="card"' + (main ? '' : ' id="spare"') + '><h3>' + title + '</h3><p>' + text + '</p>'
-      + '<div class="next" style="margin-top:12px"><button type="button" class="btn' + main + ' wide" data-act="share">' + U('share') + '</button><button type="button" class="btn wide" data-act="paste">' + U('paste') + '</button></div></div>';
-    if (!p.cloud) h += codeCard(U('progress'), U('codeNote'), ' primary');
-    h += cloudCard(p, s.data);
-    const list = profileList();
-    h += '<div class="card"><h3>' + U('students') + '</h3><div class="plist" style="margin-top:10px">' + list.map((x) => '<button type="button" class="btn wide" data-act="switch" data-id="' + x.id + '"><span>' + esc(x.name) + '</span>' + (x.id === p.id ? '<span class="pill g">' + U('now') + '</span>' : '<span class="small">' + tasksWord(totals(x).n) + '</span>') + '</button>').join('') + '</div>'
-      + (s.data.add ? '<div class="row" style="margin-top:10px"><input class="text" id="inNew" type="text" maxlength="40" placeholder="' + U('studentName') + '" style="flex:1"><button type="button" class="btn primary" data-act="addok">' + U('add') + '</button></div>'
-        : s.data.rename ? '<div class="row" style="margin-top:10px"><input class="text" id="inRen" type="text" maxlength="40" value="' + esc(p.name) + '" style="flex:1"><button type="button" class="btn primary" data-act="renok">' + U('save') + '</button></div>'
-          : '<div class="row" style="margin-top:8px"><button type="button" class="btn ghost" data-act="add">' + U('addStudent') + '</button><button type="button" class="btn ghost" data-act="rename">' + U('rename') + '</button></div>') + '</div>';
-    h += '<div class="card"><h3>' + U('theme') + '</h3><div class="seg" style="margin-top:10px" role="group">' + [['auto', U('themeAuto')], ['light', U('themeLight')], ['dark', U('themeDark')]].map(([k, n]) => '<button type="button" data-theme-set="' + k + '" aria-pressed="' + (theme === k) + '">' + n + '</button>').join('') + '</div></div>';
-    const bak = store.get('bak', []);
-    h += '<div class="card"><h3>' + U('copies') + '</h3><p>' + U('copiesNote') + '</p>'
-      + (bak.length ? '<div class="plist" style="margin-top:10px">' + bak.slice().reverse().map((b, i) => '<button type="button" class="btn wide" data-act="restore" data-i="' + (bak.length - 1 - i) + '"><span>' + whenText(b.at) + '</span><span class="small">' + esc(WHY[b.why] ? U(WHY[b.why]) : b.why) + '</span></button>').join('') + '</div>' : '<p>' + U('noCopies') + '</p>') + '</div>';
-    if (p.cloud) h += codeCard(U('codeSpare'), U('codeNoteCloud'), '');
-    h += '<p class="small" style="text-align:center">' + U('version', { n: esc(VERSION) }) + ' · <button type="button" class="btn ghost" data-act="upd" style="min-height:44px;font-size:14px">' + U('checkUpd') + '</button></p>';
-    return h;
-  }
-  if (s.kind === 'paste') {
-    let h = sheetHead(U('paste')) + '<p class="small" style="margin:0">' + U('pasteNote') + '</p>'
-      + '<textarea class="text" id="inCode" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="' + CODE_PREFIX + '…">' + esc(s.data.text || '') + '</textarea>'
-      + '<button type="button" class="btn primary wide" data-act="readcode">' + U('readCode') + '</button>';
-    if (s.data.err) h += '<div class="fb no">' + esc(s.data.err) + '</div>';
-    const c = s.data.prof;
-    if (c) {
-      const ct = totals(c), stat = (x) => U('codeStat', { tasks: tasksWord(x.n), ok: x.ok, n: x.m });
-      const same = Object.values(DB.profiles).find((x) => x.name.toLowerCase() === c.name.toLowerCase());
-      const last = Object.keys(c.days).sort().pop();
-      h += '<div class="card"><h3>' + U('inCode', { name: esc(c.name) }) + '</h3><p>' + sentences(stat(ct), last && U('codeLast', { d: dayText(last) })) + '</p></div>';
-      if (same) {
-        h += '<div class="card"><h3>' + U('onDevice', { name: esc(same.name) }) + '</h3><p>' + sentences(stat(totals(same)), U('mergeNote')) + '</p></div>'
-          + '<button type="button" class="btn primary big wide" data-act="merge" data-id="' + same.id + '">' + U('mergeWith', { name: esc(same.name) }) + '</button>';
-      } else {
-        h += '<button type="button" class="btn primary big wide" data-act="addcode">' + U('addFrom', { name: esc(c.name) }) + '</button>';
-        if (p) h += '<button type="button" class="btn wide" data-act="merge" data-id="' + p.id + '">' + U('mergeCur', { name: esc(p.name) }) + '</button>';
-      }
-    }
-    return h;
-  }
-  if (s.kind === 'copy') {
-    return sheetHead(U('share')) + '<p class="small" style="margin:0">' + U('copyNote') + '</p><textarea class="text" id="outCode" readonly>' + esc(s.data.text) + '</textarea><button type="button" class="btn primary wide" data-act="copy">' + U('copy') + '</button>';
-  }
-  return '';
-}
-
-// ---------- облако ----------
-function cloudCard(p, data) {
-  const c = p.cloud;
-  let h = '<div class="card" id="cloud"><h3>' + U('cloud') + (c ? ' <span class="pill ' + (c.err ? 'b' : 'g') + '">' + U(c.err ? 'cloudBad' : 'cloudOn') + '</span>' : '') + '</h3>';
-  if (data.cloud) {
-    h += '<p>' + U('cloudAsk') + '</p>'
-      + '<div class="row" style="margin-top:10px"><input class="text" id="inCloud" type="text" maxlength="40" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="go" placeholder="ABCD-2345" value="' + esc(data.text || '') + '"' + (UI.linking ? ' disabled' : '') + ' style="flex:1">'
-      + '<button type="button" class="btn primary" data-act="cloudok"' + (UI.linking ? ' disabled' : '') + '>' + U(UI.linking ? 'checking' : 'connect') + '</button></div>'
-      + (data.err ? '<div class="fb no" style="margin-top:10px">' + esc(data.err) + '</div>' : '');
-  } else if (c) {
-    h += '<p>' + sentences(c.at ? U('savedAt', { d: whenText(c.at) }) : U('notSaved'), c.dirty && !c.err && U('autoSend'), U('sameCode')) + '</p>'
-      + (c.err ? '<div class="warn" style="margin-top:10px">' + esc(cloudErr(c.err)) + '</div>' : '')
-      + (data.showCode ? '<p style="margin-top:10px">' + U('myCode') + ' <b id="myCode">' + showCloudCode(c.code) + '</b></p>' : '')
-      + '<div class="next" style="margin-top:12px"><button type="button" class="btn wide" data-act="cloudnow">' + U('saveNow') + '</button></div>'
-      + '<div class="row" style="margin-top:8px;gap:0 10px">' + (data.showCode ? '' : '<button type="button" class="btn ghost" data-act="cloudshow">' + U('showCode') + '</button>')
-      + '<button type="button" class="btn ghost" data-act="cloudin">' + U('otherCode') + '</button><button type="button" class="btn ghost danger" data-act="cloudoff">' + U('disconnect') + '</button></div>';
-  } else {
-    h += '<p>' + U('cloudWhy') + '</p>'
-      + '<div class="next" style="margin-top:12px"><button type="button" class="btn wide" data-act="cloudin">' + U('enterCode') + '</button></div>';
-  }
-  return h + '</div>';
-}
-// окно «Ученик» открыто, и в нём ничего не вводят
-const meSheetIdle = () => !!UI.sheet && UI.sheet.kind === 'me' && !UI.sheet.data.add && !UI.sheet.data.rename && !UI.sheet.data.cloud;
-// пришёл ответ облака: обновить то, что на экране, но задание под пальцами не трогать
-cloudShown = (changed) => {
-  if (meSheetIdle()) refreshSheet();
-  if (changed && me() && !UI.view) { const y = window.scrollY; show(); window.scrollTo(0, y); }
+// окна: вид → содержимое; ACTS — что делают кнопки (data-act), ENTER — какую кнопку нажимает Enter в поле. Дополняют 41–46
+const SHEETS = {
+  formulas: () => sheetHead(U('formulas')) + '<div class="fmls">' + FORMULAS.map((F) => '<div class="fml"><span class="label">' + formulaName(F.f) + '</span><div class="mxwrap"><div class="mx">' + formulaHtml(F) + '</div></div></div>').join('') + '</div>',
+  copy: (p, d) => sheetHead(U('share')) + '<p class="small" style="margin:0">' + U('copyNote') + '</p><textarea class="text" id="outCode" readonly>' + esc(d.text) + '</textarea><button type="button" class="btn primary wide" data-act="copy">' + U('copy') + '</button>',
 };
-async function cloudConnect() {
-  const p = me(), data = UI.sheet.data;
-  if (UI.linking) return;
-  data.text = $('#inCloud').value; data.err = '';
-  UI.linking = true; refreshSheet();
-  let err = '';
-  try { err = await cloudLink(p, data.text); } finally { UI.linking = false; }
-  const here = UI.sheet && UI.sheet.data === data; // окно могли закрыть, пока шёл запрос
-  if (err) { if (here) { data.err = err; refreshSheet(); } else toast(err, 5000); return; }
-  if (here) { UI.sheet.data = {}; refreshSheet(); }
-  if (me() === p) cloudShown(true);
-  toast(U('cloudDone'), 3500);
+const ACTS = {}, ENTER = {};
+// back — кнопка «Назад» (data-act)
+const sheetHead = (title, back) => '<div class="sh-head">' + (back ? '<button type="button" class="sh-x" data-act="' + back + '" aria-label="' + U('back') + '">‹</button>' : '') + '<h2>' + title + '</h2><button type="button" class="sh-x" data-act="close" aria-label="' + U('closeX') + '">✕</button></div>';
+function sheetHtml() {
+  const s = UI.sheet;
+  return SHEETS[s.kind] ? SHEETS[s.kind](me(), s.data) : '';
 }
 
 // ---------- отправить прогресс ----------
@@ -3463,7 +3817,8 @@ async function cloudConnect() {
 function reportText(p) {
   const k = dayKey(), d = p.days[k];
   const t = totals(p);
-  const lines = [APP.name + ' — ' + p.name], tasks = (n) => RU('tasksN', { n });
+  const lines = [APP.ru + ' — ' + p.name], tasks = (n) => RU('tasksN', { n });
+  if (accOf(p)) lines.push(RU('accReport', { a: RU('acc' + accOf(p)) }));
   if (d && d.n) {
     lines.push('Сегодня, ' + dayRu(k) + ': ' + tasks(d.n) + ', верно ' + d.ok + ' (' + pct(d.ok, d.n) + '%), ' + Math.round(d.s / 60) + ' мин.');
     if (d.tp.length) lines.push('Темы: ' + d.tp.map((id) => topicRu(id) + (d.m.includes(id) ? ' (освоена)' : '')).join('; ') + '.');
@@ -3472,7 +3827,7 @@ function reportText(p) {
     lines.push('Сегодня заданий не было' + (last ? '; последнее занятие — ' + dayRu(last) : '') + '.');
   }
   lines.push('Всего освоено тем: ' + t.m + ' из ' + TOPICS.length + '.');
-  lines.push('', 'Код прогресса (вставить в приложении: кнопка «Ученик» → «Вставить код»):', packProfile(p));
+  lines.push('', 'Код прогресса (вставить в приложении: кнопка «Настройки» → «' + RU('setMove') + '»):', packProfile(p));
   return lines.join('\n');
 }
 async function shareProgress() {
@@ -3486,7 +3841,7 @@ async function shareProgress() {
 async function copyText(text) {
   try { await navigator.clipboard.writeText(text); return true; } catch (e) {
     let ta = $('#outCode');
-    if (!ta) { ta = document.createElement('textarea'); ta.className = 'text'; ta.value = text; $('#sheet').appendChild(ta); setTimeout(() => ta.remove(), 0); } // ссылка на приложение
+    if (!ta) { ta = document.createElement('textarea'); ta.className = 'text'; ta.value = text; (UI.sheet ? $('#sheet') : document.body).appendChild(ta); setTimeout(() => ta.remove(), 0); } // ссылка на приложение
     if (ta) { ta.focus(); ta.select(); try { return document.execCommand('copy'); } catch (e2) { return false; } }
     return false;
   }
@@ -3515,9 +3870,9 @@ function onClick(e) {
     return;
   }
   if (b.id === 'tF') { openSheet('formulas'); return; }
-  if (b.id === 'tSet') { openSheet('settings'); return; }
+  if (b.id === 'tSet') { setPage(''); return; }
   if (b.dataset.lang) { pickLang(b.dataset.which, b.dataset.lang); return; }
-  if (b.id === 'tMe') { openSheet('me'); return; }
+  if (b.id === 'tMe') { meOpen(); return; }
   if (b.dataset.tab) { if (UI.tab !== b.dataset.tab) go({ tab: b.dataset.tab, view: null }); return; }
   if (b.dataset.opt !== undefined) { answer(+b.dataset.opt); return; }
   if (b.dataset.topic) {
@@ -3528,13 +3883,8 @@ function onClick(e) {
   if (b.dataset.mf) { const f = b.dataset.mf; p.mix.f = p.mix.f.includes(f) ? p.mix.f.filter((x) => x !== f) : p.mix.f.concat(f); saveDb(); const y = window.scrollY; show(); window.scrollTo(0, y); return; }
   if (b.dataset.ml) { const l = +b.dataset.ml; p.mix.lv = p.mix.lv.includes(l) ? p.mix.lv.filter((x) => x !== l) : p.mix.lv.concat(l).sort(); saveDb(); const y = window.scrollY; show(); window.scrollTo(0, y); return; }
   if (b.dataset.themeSet) { store.set('theme', b.dataset.themeSet); applyTheme(b.dataset.themeSet); refreshSheet(); return; }
+  if (ACTS[act]) { ACTS[act](b, p); return; }
   switch (act) {
-    case 'langnext': case 'install': case 'settings': case 'doinstall': case 'copylink': setupAct(act, b); return;
-    case 'start': {
-      const name = ($('#inName').value || '').trim();
-      if (!name) { toast(U('typeName')); $('#inName').focus(); return; }
-      addProfile(name); go({ tab: 'prog', view: null }); return;
-    }
     case 'next': nextStep(); return;
     case 'goto': UI.topic = +b.dataset.id; UI.recent = []; newTask(); go(); return;
     case 'back': go({ view: null, task: null, answered: null, mixRes: null }); return;
@@ -3543,58 +3893,18 @@ function onClick(e) {
     case 'mixgo': if (mixDone(p.run)) { finishMix(); return; } UI.view = 'mixrun'; newTask(); go(); return;
     case 'mixdrop': finishMix(); return;
     case 'share': shareProgress(); return;
-    case 'paste': openSheet('paste'); setTimeout(() => { const t = $('#inCode'); if (t) t.focus(); }, 50); return;
     case 'close': closeSheet(); return;
     case 'copy': copyText(UI.sheet.data.text).then((ok) => toast(U(ok ? 'copied' : 'copyFail'))); return;
-    case 'readcode': {
-      const text = $('#inCode').value;
-      try { UI.sheet.data = { text, prof: unpackCode(text) }; } catch (err) { UI.sheet.data = { text, err: err.message }; }
-      refreshSheet(); return;
-    }
-    case 'addcode': {
-      const c = UI.sheet.data.prof;
-      if (me()) backup('перед загрузкой кода');
-      c.id = newProfile(c.name).id; c.imp = true;
-      DB.profiles[c.id] = c; DB.cur = c.id; saveDb();
-      closeSheet(); go({ view: null, tab: 'prog' }); toast(U('added', { name: c.name })); return;
-    }
-    case 'merge': {
-      const c = UI.sheet.data.prof, dst = DB.profiles[b.dataset.id];
-      backup('перед загрузкой кода');
-      mergeProfile(dst, c); cloudPaste(dst, c); DB.cur = dst.id; saveDb();
-      if (dst.cloud) cloudSync(dst);
-      closeSheet(); go({ view: null, tab: 'prog' }); toast(U('merged')); return;
-    }
-    case 'switch': if (b.dataset.id !== DB.cur) { DB.cur = b.dataset.id; saveDb(); closeSheet(); go({ view: null, tab: 'prog' }); toast(U('nowIs', { name: me().name })); cloudSync(me()); } return;
-    case 'add': UI.sheet.data = { add: true }; refreshSheet(); setTimeout(() => $('#inNew') && $('#inNew').focus(), 30); return;
-    case 'addok': { const n = ($('#inNew').value || '').trim(); if (!n) return; addProfile(n); closeSheet(); go({ view: null, tab: 'prog' }); toast(U('added', { name: n })); return; }
-    case 'rename': UI.sheet.data = { rename: true }; refreshSheet(); setTimeout(() => $('#inRen') && $('#inRen').focus(), 30); return;
-    case 'renok': { const n = ($('#inRen').value || '').trim(); if (!n) return; p.name = n.slice(0, 40); saveDb(); UI.sheet.data = {}; refreshSheet(); show(); return; }
-    case 'restore': {
-      const bak = store.get('bak', [])[+b.dataset.i];
-      if (!bak || !confirm(sentences(U('confirmRestore', { d: dateText(bak.at) }), Object.values(DB.profiles).some((x) => x.cloud) && U('confirmRestoreCloud')))) return;
-      backup('перед возвратом копии');
-      const was = DB.profiles;
-      store.set('db', bak.db); loadDb(); cloudAfterRestore(was); saveDb(); cloudAll('force'); closeSheet(); go({ view: null, tab: 'prog' }); toast(U('restored')); return;
-    }
-    case 'cloudin': UI.sheet.data = { cloud: true }; refreshSheet(); setTimeout(() => $('#inCloud') && $('#inCloud').focus(), 30); return;
-    case 'cloudok': cloudConnect(); return;
-    case 'cloudshow': UI.sheet.data = { showCode: true }; refreshSheet(); return;
-    case 'cloudnow': cloudSync(p, 'force').then(() => { if (p.cloud) toast(p.cloud.err ? cloudErr(p.cloud.err) : U(p.cloud.dirty ? 'sending' : 'savedCloud'), p.cloud.err ? 5000 : 2600); }); return;
-    case 'cloudoff':
-      if (!confirm(U('confirmOff', { name: p.name }))) return;
-      cloudDrop(p); saveDb(); refreshSheet(); return;
-    case 'upd': updManual(); return;
   }
 }
 function onKey(e) {
   if (UI.sheet) {
-    if (e.key === 'Escape') { if (!setupFull(UI.sheet)) closeSheet(); }
-    else if (e.key === 'Enter' && e.target.id === 'inCloud') { e.preventDefault(); cloudConnect(); }
+    if (e.key === 'Escape') closeSheet();
+    else if (e.key === 'Enter' && ENTER[e.target.id]) { e.preventDefault(); $('#sheet [data-act="' + ENTER[e.target.id] + '"]').click(); }
     return;
   }
   const a = document.activeElement;
-  if (a && a.matches('input, textarea')) { if (e.key === 'Enter' && a.id === 'inName') { e.preventDefault(); $('[data-act="start"]').click(); } return; }
+  if (a && a.matches('input, textarea')) { if (e.key === 'Enter' && ENTER[a.id]) { e.preventDefault(); $('[data-act="' + ENTER[a.id] + '"]').click(); } return; }
   if (UI.view === 'topic' || UI.view === 'mixrun') {
     if (e.repeat && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); return; } // клавишу держат: ответ и «Дальше» — разные нажатия
     if (!UI.answered && /^[1-6]$/.test(e.key)) { answer(+e.key - 1); e.preventDefault(); }
@@ -3602,10 +3912,168 @@ function onKey(e) {
   }
 }
 
+/* ===== js/41-entry.js ===== */
+// ===================== Первое открытие: языки → установка → личный код → аккаунт → имя =====================
+// Пока на устройстве нет ни одного профиля, вместо приложения идёт эта цепочка. Введённое сохраняется сразу (ключ entry):
+// закрыли посреди входа или приложение обновилось — продолжится с того же места.
+// Без правок для всех тренажёров. Новый экран — ещё одна строка в ENTRY_STEPS в нужном месте: { id, skip, then, view }.
+// Экраны языков и установки рисует 42-setup.js; в тренажёре без языков (APP.langs = false) их нет. Установка — до кода:
+// на iPhone данные Safari и значка раздельны, и введённое в Safari со значка не видно.
+// skip — когда экран не нужен; then — на нём не начинают, только приходят с предыдущего.
+// Кнопки переходят через entryGo(±1) и ничего не знают о соседях.
+const ENTRY_STEPS = [
+  { id: 'lang', skip: () => !LANG.first, view: entryLang },
+  { id: 'install', then: true, skip: () => !APP.langs || myDevice().steps === 'installed', view: entryInstall },
+  { id: 'code', skip: () => false, view: entryCode },
+  { id: 'acc', then: true, skip: (e) => !e.code || !e.list, view: entryAcc }, // без кода и на прежнем сервере выбирать нечего
+  { id: 'name', then: true, skip: () => false, view: entryName },
+];
+// text — что набрано в поле кода; code — принятый сервером код; list — его аккаунты; accs — выбранные; name — имя
+let ENTRY = null;
+let entryAsk = 0;    // номер запроса: ушли с экрана — ответ уже не нужен
+let entryWait = false, entryErr = ''; // entryErr — ключ фразы: язык могут сменить и на экране с ошибкой
+function entryState() {
+  if (ENTRY) return ENTRY;
+  const s = store.get('entry', null) || {}, str = (v, n) => (typeof v === 'string' ? v.slice(0, n) : '');
+  const e = { step: s.step, text: str(s.text, 200), code: normCloudCode(s.code), list: null, accs: [], name: str(s.name, 40) };
+  if (e.code && s.list && typeof s.list === 'object') { e.list = {}; for (const a of ACCS) { const r = s.list[a]; e.list[a] = r && r.n > 0 && r.ok >= 0 ? { n: r.n, ok: r.ok, day: Number.isInteger(r.day) ? r.day : null } : null; } }
+  if (Array.isArray(s.accs)) e.accs = ACCS.filter((a) => s.accs.includes(a));
+  const st = ENTRY_STEPS.find((x) => x.id === e.step);
+  if (LANG.first || !st || st.skip(e) || (e.step === 'name' && e.code && !e.accs.length)) e.step = ENTRY_STEPS.find((x) => !x.then && !x.skip(e)).id;
+  return (ENTRY = e);
+}
+const entrySave = () => store.set('entry', ENTRY);
+function entryGo(d) {
+  const e = entryState();
+  let i = ENTRY_STEPS.findIndex((x) => x.id === e.step) + d;
+  while (ENTRY_STEPS[i] && ENTRY_STEPS[i].skip(e)) i += d;
+  if (i >= ENTRY_STEPS.length) { entryDone(); return; }
+  if (i < 0) return;
+  e.step = ENTRY_STEPS[i].id; entryErr = ''; entrySave(); go();
+}
+function viewEntry() {
+  const e = entryState();
+  return '<div class="start" data-step="' + e.step + '">' + ENTRY_STEPS.find((x) => x.id === e.step).view(e) + '</div>';
+}
+const entryErrHtml = () => (entryErr ? '<div class="fb no" role="alert">' + esc(U(entryErr)) + '</div>' : '');
+
+function entryCode(e) {
+  return '<div class="logo">' + APP.name + '</div>'
+    + '<p class="lead">' + APP.lead() + '</p>'
+    + '<div class="card entry"><h3>' + U('enCodeTitle') + '</h3><p>' + U('enCodeHint') + '</p>'
+    + '<input class="text" id="inLogin" type="text" aria-label="' + U('enCodeTitle') + '" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="go" placeholder="ABCD-2345" value="' + esc(e.text) + '"' + (entryWait ? ' disabled' : '') + '>'
+    + entryErrHtml()
+    + '<button type="button" class="btn primary big wide" data-act="login"' + (entryWait ? ' disabled' : '') + '>' + U(entryWait ? 'checking' : 'enLogin') + '</button>'
+    + '<button type="button" class="btn ghost" data-act="nocode">' + U('enNoCode') + '</button></div>'
+    + '<div class="card">' + APP.demo() + '</div>';
+}
+function entryAcc(e) {
+  const full = ACCS.filter((a) => e.list[a]);
+  return '<div class="card entry"><h3>' + U('enAccTitle') + '</h3><p>' + U('enAccHint') + '</p><div class="accs">'
+    + ACCS.map((a) => '<button type="button" class="btn wide acc" data-act="loginacc" data-acc="' + a + '"><b>' + accTitle(a) + '</b><span class="small">' + esc(accInfo(e.list[a])) + '</span></button>').join('') + '</div>'
+    + (full.length > 1 ? '<button type="button" class="btn primary wide" data-act="loginall">' + U('accAll', { k: full.length }) + '</button><p class="small">' + U('accAllHint') + '</p>' : '')
+    + '<button type="button" class="btn ghost" data-act="loginback">' + U('otherCode') + '</button></div>';
+}
+function entryName(e) {
+  return '<div class="card entry"><h3>' + U('whoName') + '</h3>'
+    + (e.code ? '<p class="who">' + U(e.accs.length > 1 ? 'enAccMany' : 'accLine') + ' ' + e.accs.map((a) => '<span class="pill a' + a + '">' + accTitle(a) + '</span>').join('') + '</p>' : '')
+    + '<p>' + U(e.code ? 'enNameCloud' : 'whoNote') + '</p>'
+    + '<input class="text" id="inName" type="text" aria-label="' + U('whoName') + '" autocomplete="given-name" maxlength="40" placeholder="' + U('name') + '" enterkeyhint="go" value="' + esc(e.name) + '">'
+    + '<button type="button" class="btn primary big wide" data-act="start">' + U('start') + '</button>'
+    + (e.code ? '' : '<p class="small">' + U('enLocal') + '</p>')
+    + '<button type="button" class="btn ghost" data-act="loginback">' + U('back') + '</button></div>'
+    // код прогресса — не личный код: он на экране «без кода», со своим объяснением
+    + (e.code ? '' : '<div class="card entry"><p>' + U('enProgHint') + '</p><button type="button" class="btn wide" data-act="paste">' + U('haveCode') + '</button></div>');
+}
+
+// Набранное сохраняется с каждой буквой
+function entryInput(el) {
+  if (me() || !ENTRY) return;
+  if (el.id === 'inLogin') ENTRY.text = el.value.slice(0, 200); else if (el.id === 'inName') ENTRY.name = el.value.slice(0, 40); else return;
+  entrySave();
+  // исправляют — прежняя ошибка уже не о том, а место под клавиатурой дорого
+  if (entryErr) { entryErr = ''; const x = $('.entry .fb.no'); if (x) x.remove(); }
+}
+// Другой код — другой выбор: прежний не должен остаться от прошлой попытки
+const entryDrop = (e) => { e.code = null; e.list = null; e.accs = []; };
+async function entryLogin() {
+  const e = entryState(), raw = $('#inLogin').value;
+  if (entryWait) return;
+  if (isProgressCode(raw)) { openSheet('paste', { text: raw }); readCode(raw); return; } // вставили код прогресса — открываем его
+  e.text = raw.slice(0, 200); entryDrop(e); entrySave();
+  const code = normCloudCode(raw), ask = ++entryAsk;
+  entryErr = raw.trim() ? 'clBad' : 'enEmpty';
+  if (!code) { show(); return; }
+  entryErr = ''; entryWait = true; show();
+  const r = await cloudAccounts(code);
+  if (ask !== entryAsk || me()) return; // пока ждали, выбрали «У меня нет кода»
+  entryWait = false;
+  if (!r.ok) { entryErr = r.error === 'net' ? 'enNet' : CLOUD_ERR[r.error] || 'enBusy'; show(); return; }
+  e.code = code; e.list = r.list;
+  if (!r.list) e.accs = [ACC_OLD]; // сервер ещё без аккаунтов
+  entryGo(1);
+}
+function entryNoCode() { const e = entryState(); entryAsk++; entryWait = false; entryDrop(e); entryGo(1); }
+function entryPick(accs) { entryState().accs = accs; entryGo(1); }
+// Приложение закрыли на выборе аккаунта — цифры могли устареть
+async function entryFresh() {
+  const e = me() ? null : entryState();
+  if (!e || e.step !== 'acc') return;
+  const r = await cloudAccounts(e.code);
+  if (r.ok && r.list && ENTRY === e && e.list && e.step === 'acc') { e.list = r.list; entrySave(); show(); }
+}
+function entryEnd() {
+  const e = ENTRY;
+  // подсказка «Есть личный код?» — для тех, кто пользовался приложением раньше, и для тех, у кого код есть, но войти с ним не вышло
+  if (!(e && !e.code && normCloudCode(e.text))) store.set('codeHint', 0);
+  ENTRY = null; entryErr = ''; store.del('entry');
+}
+// Последний шаг. Связь здесь не нужна: код уже принят, аккаунт выбран — прогресс придёт, когда сможет.
+function entryDone() {
+  const e = entryState(), name = e.name.trim();
+  if (!name) { toast(U('typeName')); $('#inName').focus(); return; }
+  const made = (e.code ? e.accs : [0]).map((acc) => {
+    const p = newProfile(name);
+    if (acc) p.cloud = Object.assign(newCloud(p, e.code, acc), { base: null, paste: null }); // dirty остаётся: не вышло — повторит само
+    DB.profiles[p.id] = p;
+    return p;
+  });
+  DB.cur = made[0].id; saveDb();
+  const waits = !!e.list && e.accs.some((a) => e.list[a]);
+  entryEnd(); go({ tab: 'prog', view: null });
+  if (!made[0].cloud) return;
+  if (waits) toast(U('enLoading'), 12000);
+  Promise.all(made.map((p) => cloudSync(p, 'force'))).then(() => {
+    const bad = made.find((p) => p.cloud && p.cloud.err);
+    if (bad) toast(CLOUD_STOP.includes(bad.cloud.err) ? cloudErr(bad.cloud.err) : U('enLater'), 6000);
+    else if (waits) toast(made.length > 1 ? U('accDoneMany', { k: made.length }) : accSay('accDoneMove', { name: made[0].name, a: e.accs[0] }), 3500);
+  });
+}
+
+// ---------- подсказка на главном экране: тем, кто пользовался приложением до входа по коду ----------
+const hintOn = () => store.get('codeHint', 1) !== 0 && !Object.values(DB.profiles).some((p) => p.cloud || p.left);
+const hintCard = () => (hintOn() ? '<section class="hint" id="codeHint"><button type="button" class="btn ghost" data-act="hintgo">' + U('enHint') + '</button><button type="button" class="sh-x" data-act="hintoff" aria-label="' + U('enHintOff') + '">✕</button></section>' : '');
+
+ENTER.inName = 'start'; ENTER.inLogin = 'login';
+Object.assign(ACTS, {
+  start: () => {
+    const name = ($('#inName').value || '').trim();
+    if (!name) { toast(U('typeName')); $('#inName').focus(); return; }
+    entryState().name = name.slice(0, 40); entryGo(1);
+  },
+  login: () => entryLogin(),
+  nocode: () => entryNoCode(),
+  loginacc: (b) => entryPick([+b.dataset.acc]),
+  loginall: () => entryPick(ACCS.filter((a) => entryState().list[a])),
+  loginback: () => entryGo(-1),
+  hintgo: () => { meOpen(); const i = $('#inCloud'); if (i) { i.scrollIntoView({ block: 'center' }); i.focus({ preventScroll: true }); } },
+  hintoff: () => { store.set('codeHint', 0); const y = window.scrollY; show(); window.scrollTo(0, y); },
+});
+
 /* ===== js/42-setup.js ===== */
-// ===================== Первый запуск, настройки, установка на экран =====================
-// Перенесено из Averages (репозиторий numbers, версия 8). Окна: 'lang' — первый запуск (на весь экран, закрывается только
-// кнопкой), 'install' — установка, 'settings' — настройки. Рисует их sheetHtml (40-ui.js) через setupHtml.
+// ===================== Языки и установка на экран =====================
+// Перенесено из Averages (репозиторий numbers, версия 8). Экраны первого запуска — entryLang и entryInstall (порядок — в 41-entry.js),
+// в «Настройках» (46-settings.js) — карточки языков langCards и строка installRow. Без правок для всех тренажёров.
 function icon(name) {
   const I = {
     dots: '<circle cx="6" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="18" cy="12" r="1.9"/>',
@@ -3644,7 +4112,7 @@ const myDevice = () => deviceOf({
   standalone: !!(INST.done || navigator.standalone || (window.matchMedia && matchMedia('(display-mode: standalone)').matches)),
 });
 const STEPS = { iphone: ['ios1', 'ios2', 'ios3'], ipad: ['ipad1', 'ipad2', 'ios3'], android: ['and1', 'and2', 'and3'], chrome: ['chr1', 'chr2', 'and3'], edge: ['edg1', 'edg2', 'and3'], mac: ['mac1', 'mac2'], inapp: ['inApp1', 'inApp2'] };
-const stepText = (key) => U(key).replace(/\[(\w+)\]/g, (m, n) => icon(n));
+const stepText = (key) => U(key).replace(/\[(\w+)\]([.,。，]?)/g, (m, n, end) => (end ? '<span class="nb">' + icon(n) + end + '</span>' : icon(n))); // точка не уходит от значка на новую строку
 const installedLine = () => '<p class="inst-ok">' + icon('ok') + ' ' + U('installed') + '</p>';
 function installHtml(d) {
   if (d.steps === 'installed') return installedLine();
@@ -3659,19 +4127,14 @@ const langGroup = (which, title, note) => '<div class="card lg" role="group" ari
   const on = LANG[which] === l.id;
   return '<button type="button" class="btn lang" lang="' + l.html + '" data-lang="' + l.id + '" data-which="' + which + '" aria-pressed="' + on + '">' + l.name + '</button>';
 }).join('') + '</div></div>';
-function setupHtml(s) {
-  const langs = () => langGroup('task', 'taskLang', 'taskNote') + langGroup('ui', 'uiLang', 'uiNote');
-  const foot = (act, text, cls) => '<div class="sheet-foot"><button type="button" class="btn big wide ' + cls + '" data-act="' + act + '">' + text + '</button></div>';
-  if (s.kind === 'lang') return '<h1>' + U('pickLang') + '</h1>' + langs() + foot('langnext', U('goOn'), 'primary');
-  if (s.kind === 'install') {
-    if (s.data.first) return '<h1>' + U('instTitle') + '</h1>' + installHtml(myDevice()) + foot('close', U('later'), '');
-    return sheetHead(U('instTitle')) + installHtml(myDevice()) + foot('settings', U('back'), '');
-  }
-  return sheetHead(U('settings')) + langs()
-    + (myDevice().steps === 'installed' ? installedLine() : '<button type="button" class="btn big wide" data-act="install">' + icon('phone') + ' ' + U('installRow') + '</button>');
+const langCards = () => langGroup('task', 'taskLang', 'taskNote') + langGroup('ui', 'uiLang', 'uiNote');
+const installRow = () => (myDevice().steps === 'installed' ? installedLine() : '<button type="button" class="btn big wide" data-act="install">' + icon('phone') + ' ' + U('installRow') + '</button>');
+const stepFoot = (act, text, cls) => '<div class="step-foot"><button type="button" class="btn big wide ' + cls + '" data-act="' + act + '">' + text + '</button></div>';
+function entryLang() { return '<h1>' + U('pickLang') + '</h1>' + langCards() + stepFoot('langnext', U('goOn'), 'primary'); }
+function entryInstall() {
+  const d = myDevice(), ok = d.steps === 'installed'; // поставили прямо здесь — остаётся идти дальше
+  return '<h1>' + U('instTitle') + '</h1>' + installHtml(d) + stepFoot('installnext', U(ok ? 'goOn' : 'later'), ok ? 'primary' : '');
 }
-const SETUP = ['lang', 'install', 'settings'];
-const setupFull = (s) => s.kind === 'lang' || (s.kind === 'install' && !!s.data.first);
 
 // Подписи, которые стоят в самой странице, а не рисуются show(): вызывается при запуске и при смене языка
 function drawLang() {
@@ -3691,28 +4154,377 @@ function drawLang() {
 // Сменили язык: экран перерисовывается на месте — то же задание, тот же ответ, та же прокрутка
 function pickLang(which, id) {
   if (LANG[which] === id) return;
-  const y = window.scrollY, sheet = $('#sheet'), sy = sheet.scrollTop, inp = $('#inName'), name = inp ? inp.value : '';
+  const y = window.scrollY, sheet = $('#sheet'), sy = sheet.scrollTop;
   LANG.choose(which, id);
   drawLang(); show(); refreshSheet();
-  if ($('#inName')) $('#inName').value = name;
   window.scrollTo(0, y); sheet.scrollTop = sy;
   const b = $('.lang[data-which="' + which + '"][aria-pressed="true"]');
   if (b) b.focus({ preventScroll: true });
 }
-function setupAct(act, b) {
-  if (act === 'langnext') { LANG.done(); if (myDevice().steps === 'installed') closeSheet(); else openSheet('install', { first: true }); } // дальше сам не показывается, даже если закрыть приложение на установке
-  if (act === 'install') openSheet('install');
-  if (act === 'settings') openSheet('settings');
-  if (act === 'doinstall' && INST.prompt) {
+Object.assign(ACTS, {
+  langnext: () => { LANG.done(); entryGo(1); },
+  installnext: () => entryGo(1),
+  install: () => setPage('install'),
+  doinstall: () => {
     const p = INST.prompt;
+    if (!p) return;
     INST.prompt = null; p.prompt();
     p.userChoice.then((c) => { if (c && c.outcome === 'accepted') INST.done = true; canInstall(); });
-  }
-  if (act === 'copylink') copyText(location.origin + location.pathname).then((ok) => { if (ok) b.textContent = U('linkCopied'); });
+  },
+  copylink: (b) => { copyText(location.origin + location.pathname).then((ok) => { if (ok) b.textContent = U('linkCopied'); }); },
+});
+function canInstall() {
+  if (UI.sheet && UI.sheet.kind === 'settings' && sheetIdle()) refreshSheet();
+  if (!me() && ENTRY && ENTRY.step === 'install') show();
 }
-function canInstall() { if (UI.sheet && (UI.sheet.kind === 'install' || UI.sheet.kind === 'settings')) refreshSheet(); }
 window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); INST.prompt = e; canInstall(); });
 window.addEventListener('appinstalled', () => { INST.prompt = null; INST.done = true; canInstall(); });
+
+/* ===== js/43-link.js ===== */
+// ===================== Подключение: личный код введён → выбор аккаунта =====================
+// Поле кода — в окне «Ученик» (44-me.js) и в «Настройках» (46-settings.js), дальше всё здесь. Без правок для всех тренажёров.
+// Код введён: какие на нём есть аккаунты. Сервер ещё без аккаунтов — подключаем сразу, как раньше
+async function cloudConnect() {
+  const p = me(), data = UI.sheet.data;
+  if (UI.linking) return;
+  data.text = $('#inCloud').value; data.err = '';
+  UI.linking = true; refreshSheet();
+  let err = '', list = null;
+  const code = normCloudCode(data.text);
+  // переключать аккаунты своего кода — в окне «Ученик»: там прогресс не переносится
+  if (code && p.cloud && p.cloud.code === code) { UI.linking = false; data.err = U('accSameCode'); refreshSheet(); return; }
+  try {
+    const r = code ? await cloudAccounts(code) : { ok: 1, list: null };
+    if (!r.ok) err = linkErr(r.error);
+    else if (r.list) list = r.list;
+    else err = await cloudLink(p, data.text, ACC_OLD);
+  } finally { UI.linking = false; }
+  const here = UI.sheet && UI.sheet.data === data; // окно могли закрыть, пока шёл запрос
+  if (list) { if (here) openSheet('acc', { pid: p.id, code, list, step: 'pick' }); return; }
+  if (err) { if (here) { data.err = err; refreshSheet(); } else toast(err, 5000); return; }
+  if (here) { UI.sheet.data = { page: data.page }; refreshSheet(); }
+  if (me() === p) cloudShown(true);
+  toast(U('cloudDone'), 3500);
+}
+
+// ---------- выбор аккаунта ----------
+const accInfo = (r) => (r ? U('accDone', { n: tasksWord(r.n), p: pctText(r.ok, r.n) }) + (r.day === null ? '' : ' · ' + (dayFromNum(r.day) === dayKey() ? U('accToday') : dayText(dayFromNum(r.day)))) : U('accEmpty'));
+// непустые аккаунты кода, которых на этом устройстве ещё нет
+const accFree = (d) => ACCS.filter((a) => d.list[a] && !cloudTwin(d.code, a));
+function accSheet(d) {
+  const p = DB.profiles[d.pid], off = UI.linking ? ' disabled' : '';
+  const btn = (act, text, cls) => '<button type="button" class="btn wide ' + (cls || '') + '" data-act="' + act + '"' + off + '>' + text + '</button>';
+  let h = sheetHead(d.step === 'sure' ? accSay('accSure', { a: d.acc }) : U('accTitle'));
+  const say = (lines) => '<div class="card">' + lines.filter(Boolean).map((x) => '<p>' + esc(x) + '</p>').join('') + '</div>';
+  if (d.step === 'pick') {
+    h += '<p class="small" style="margin:0">' + esc(p.cloud ? accSay('accPickOther', { name: p.name, a: p.cloud.acc }) : U('accPick', { name: p.name })) + '</p><div class="accs">';
+    for (const a of ACCS) {
+      const twin = cloudTwin(d.code, a);
+      h += '<button type="button" class="btn wide acc" data-act="accpick" data-acc="' + a + '"' + off + '><b>' + accTitle(a) + '</b><span class="small">' + esc(accInfo(d.list[a])) + '</span>'
+        + (twin ? '<span class="small">' + esc(U('accTaken', { name: twin.name })) + '</span>' : '') + '</button>';
+    }
+    h += '</div>';
+    const free = accFree(d);
+    if (!p.cloud && !hasWork(p) && free.length > 1) h += '<div class="next">' + btn('accall', U('accAll', { k: free.length }), 'primary') + '<p class="small" style="margin:0;text-align:center">' + U('accAllHint') + '</p></div>';
+  } else if (d.step === 'sure') {
+    const plan = cloudPlan(p, d.code, d.acc), there = d.list[d.acc], n = tasksWord(totals(p).n);
+    if (plan === 'move') h += say([accSay('accMove', { name: p.name, a: p.cloud.acc, b: d.acc }), accSay('accMoveOldCode', { n, a: p.cloud.acc }), there ? U('accMoveNew', { n: tasksWord(there.n) }) : U('accMoveNewEmpty'), p.run ? U('accMoveRun') : '']);
+    else if (plan === 'apart') h += say([accSay('accApart', { name: p.name, a: p.left, b: d.acc })]);
+    else h += say([accSay('accJoin', { name: p.name, n, a: d.acc }), there ? U('accJoinThere', { n: tasksWord(there.n) }) : '']);
+    h += '<div class="next">' + (plan === 'apart' ? '' : btn('accgo', U(plan === 'move' ? 'accGoMove' : 'connect'), 'primary')) + btn('accapart', U('accGoApart'), plan === 'apart' ? 'primary' : '') + btn('accback', U('accBack'), 'ghost') + '</div>';
+  } else {
+    h += '<p class="small" style="margin:0">' + accSay('accMore', { a: accOf(p) }) + '</p><div class="card"><div class="mixlist" style="margin:0">' + accFree(d).map((a) => '<div><b>' + accTitle(a) + '</b><span>' + esc(accInfo(d.list[a])) + '</span></div>').join('') + '</div></div>'
+      + '<div class="next">' + btn('accmore', U('add'), 'primary') + '<button type="button" class="btn ghost wide" data-act="close"' + off + '>' + U('accNoMore') + '</button></div>';
+  }
+  if (UI.linking) h += '<p class="small" style="text-align:center;margin:0">' + U('accWait') + '</p>';
+  if (d.err) h += '<div class="fb no">' + esc(d.err) + '</div>';
+  return h;
+}
+function accPick(a) {
+  const d = UI.sheet.data, p = DB.profiles[d.pid], twin = cloudTwin(d.code, a, p);
+  d.err = twin ? takenErr(d.code, a, p) : '';
+  d.acc = a;
+  if (twin) { refreshSheet(); return; }
+  if (cloudPlan(p, d.code, a) === 'join' && !hasWork(p)) { accRun([a], true); return; } // в профиле пусто — объяснять нечего
+  d.step = 'sure'; refreshSheet(); $('#sheet').scrollTop = 0;
+}
+// accs — что открыть; into — первый из них в самом профиле, остальные — отдельными профилями с тем же именем
+async function accRun(accs, into) {
+  const d = UI.sheet.data, p = DB.profiles[d.pid];
+  if (UI.linking || !p || !accs.length) return;
+  const more = d.step === 'more', moved = !!p.cloud && into;
+  UI.linking = true; d.err = ''; refreshSheet();
+  let err = '', done = 0, last = p;
+  try {
+    for (const a of accs) {
+      if (into && !done) err = await cloudLink(p, d.code, a);
+      else { const r = await cloudOpen(p.name, d.code, a); err = r.err || ''; if (r.p) last = r.p; }
+      if (err) break;
+      done++;
+    }
+  } finally { UI.linking = false; }
+  const here = !!UI.sheet && UI.sheet.data === d;
+  if (done && !into && !more && DB.profiles[last.id]) { DB.cur = last.id; saveDb(); }
+  // экран с прежним прогрессом больше не нужен; открытое тем временем задание без ответа — тоже: оно из прежнего аккаунта
+  if (done && (moved || me() !== p || !UI.view)) go({ view: null, task: null, answered: null, mixRes: null, tab: UI.view ? 'prog' : UI.tab });
+  if (err) { if (here) { d.err = err; refreshSheet(); } else toast(err, 5000); return; }
+  if (here) {
+    if (!moved && into && !more && accs.length === 1 && accFree(d).length) { d.step = 'more'; refreshSheet(); return; } // без всплывающего сообщения: оно закрыло бы кнопки
+    closeSheet();
+  }
+  toast(accs.length > 1 || more ? U('accDoneMany', { k: done }) : accSay('accDoneMove', { name: last.name, a: accOf(last) }), 3500);
+}
+
+SHEETS.acc = (p, d) => accSheet(d);
+ENTER.inCloud = 'cloudok';
+Object.assign(ACTS, {
+  cloudok: () => cloudConnect(),
+  accpick: (b) => accPick(+b.dataset.acc),
+  accback: () => { UI.sheet.data.step = 'pick'; UI.sheet.data.err = ''; refreshSheet(); },
+  accgo: () => accRun([UI.sheet.data.acc], true),
+  accapart: () => accRun([UI.sheet.data.acc], false),
+  accall: () => accRun(accFree(UI.sheet.data), true),
+  accmore: () => accRun(accFree(UI.sheet.data), false),
+});
+
+/* ===== js/44-me.js ===== */
+// ===================== Окно «Ученик» =====================
+// Имя, три числа, аккаунты кода (или поле для личного кода), другие ученики. Остальное — в «Настройках» (46-settings.js). Без правок для всех тренажёров.
+// Переключение только меняет, какой профиль на экране: прогресс не переносится и не смешивается.
+const sameCode = (p) => (p.cloud ? Object.values(DB.profiles).filter((x) => x.cloud && x.cloud.code === p.cloud.code) : [p]);
+const accLists = {};  // код → его аккаунты на сервере (null — сервер ещё без аккаунтов); только на время работы приложения
+let accFail = false;  // список спросить не вышло
+let meAsk = 0, meWait = false; // открываем аккаунт: номер запроса — выбрали другое или закрыли окно, ответ уже не нужен
+// профиль аккаунта a на этом устройстве: подключённый или отключённый
+const accHere = (code, a) => cloudTwin(code, a) || cloudBack(code, a);
+
+function meOpen() {
+  openSheet('me');
+  const p = me();
+  if (!p.cloud) return;
+  for (const x of sameCode(p)) if (x === p || x.cloud.dirty || x.cloud.err) cloudSync(x, 'force'); // вместо кнопки «Сохранить сейчас»
+  if (ACCS.some((a) => !accHere(p.cloud.code, a))) accAsk(p.cloud.code);
+}
+async function accAsk(code) {
+  accFail = false;
+  const r = await cloudAccounts(code);
+  if (r.ok) accLists[code] = r.list; else accFail = true;
+  if (sheetIdle()) refreshSheet();
+}
+// в окне ничего не вводят: его можно перерисовать и закрыть на обновление
+const sheetTyping = () => { const a = document.activeElement; return !!a && a.matches('input, textarea') && $('#sheet').contains(a); };
+const sheetIdle = () => {
+  const s = UI.sheet;
+  return !!s && (s.kind === 'me' || s.kind === 'settings') && !s.data.rename && !s.data.other && !s.data.text && !s.data.name && !sheetTyping();
+};
+// пришёл ответ облака: обновить то, что на экране, но задание под пальцами не трогать
+cloudShown = (changed) => {
+  if (sheetIdle()) refreshSheet();
+  if (changed && me() && !UI.view) { const y = window.scrollY; show(); window.scrollTo(0, y); }
+};
+
+const codeField = (d) => '<div class="row"><input class="text" id="inCloud" type="text" aria-label="' + U('meCode') + '" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="go" placeholder="ABCD-2345" value="' + esc(d.text || '') + '"' + (UI.linking ? ' disabled' : '') + ' style="flex:1">'
+  + '<button type="button" class="btn primary" data-act="cloudok"' + (UI.linking ? ' disabled' : '') + '>' + (U(UI.linking ? 'checking' : 'enLogin')) + '</button></div>'
+  + (d.err ? '<div class="fb no" role="alert">' + esc(d.err) + '</div>' : '');
+function cloudLine(c) {
+  if (c.err && c.err !== 'net') return '<p class="small bad" id="cloudLine">' + esc(cloudErr(c.err)) + '</p>';
+  const later = c.err === 'net' || (c.dirty && navigator.onLine === false);
+  return '<p class="small" id="cloudLine">' + U(later ? 'meLater' : c.dirty || !c.at ? 'meSaving' : 'savedCloud') + '</p>';
+}
+function accRows(p, d) {
+  const code = p.cloud.code, list = accLists[code];
+  return ACCS.map((a) => {
+    const x = accHere(code, a), n = x ? totals(x).n : list && list[a] ? list[a].n : 0;
+    const right = x === p ? '<span class="pill g">' + U('now') + '</span>'
+      : '<span class="small">' + (d.wait === a && meWait ? U('meOpening') : n ? tasksWord(n) : x || list ? U('meEmpty') : list === null ? '' : accFail ? U('meUnknown') : '…') + '</span>';
+    return '<button type="button" class="btn wide" data-act="meacc" data-acc="' + a + '"' + (x === p ? ' aria-current="true"' : '') + '><span>' + accTitle(a) + '</span>' + right + '</button>';
+  }).join('');
+}
+// другие ученики: другой код или без кода. Аккаунты одного кода и имени — одной строкой, открывается тот, где занимались последним
+function otherRows(p) {
+  const code = p.cloud && p.cloud.code, groups = new Map();
+  for (const x of profileList()) {
+    if (x === p || (code && ACCS.some((a) => accHere(code, a) === x))) continue;
+    const key = x.cloud ? x.cloud.code + x.name : x.id;
+    groups.set(key, (groups.get(key) || []).concat(x));
+  }
+  const last = (x) => Math.max(0, ...Object.values(x.topics).map((r) => r.t));
+  return [...groups.values()].map((g) => {
+    const top = g.reduce((a, b) => (last(b) > last(a) ? b : a));
+    return '<button type="button" class="btn wide" data-act="switch" data-id="' + top.id + '"><span class="who">' + esc(top.name) + g.map((x) => (accOf(x) ? '<span class="pill a' + accOf(x) + '">' + accName(x) + '</span>' : '')).join('') + '</span>'
+      + (g.length > 1 ? '' : '<span class="small">' + tasksWord(totals(top).n) + '</span>') + '</button>';
+  }).join('');
+}
+SHEETS.me = (p, d) => {
+  const t = totals(p), others = otherRows(p);
+  const stat = (v, text) => '<div class="stat"><b>' + v + '</b><span>' + text + '</span></div>';
+  return '<div class="sh-head"><h2>' + esc(p.name) + (!p.cloud && p.left ? ' ' + accPill(p) : '')
+    + (d.rename ? '' : ' <button type="button" class="btn ghost" data-act="rename" aria-label="' + U('rename') + '">' + U('meRename') + '</button>') + '</h2>'
+    + '<button type="button" class="sh-x" data-act="close" aria-label="' + U('closeX') + '">✕</button></div>'
+    + (d.rename ? '<div class="row"><input class="text" id="inRen" type="text" aria-label="' + U('name') + '" maxlength="40" enterkeyhint="done" value="' + esc(d.name === undefined ? p.name : d.name) + '" style="flex:1"><button type="button" class="btn primary" data-act="renok">' + U('save') + '</button></div>' : '')
+    + '<div class="stats">' + stat(t.n, U('tasksW', { n: t.n })) + stat(t.n ? pctText(t.ok, t.n) : '—', U('statRight')) + stat(t.m, U('topicsDone', { n: APP.topics() })) + '</div>'
+    + (p.cloud ? '<div class="card meacc" id="cloud"><h3>' + U('accTitle') + '</h3><div class="plist">' + accRows(p, d) + '</div>' + (d.err ? '<div class="fb no" role="alert">' + esc(d.err) + '</div>' : '') + cloudLine(p.cloud) + '</div>'
+      : '<div class="card meacc" id="cloud"><h3>' + U('meCode') + '</h3><p>' + U('meWhy') + '</p>' + codeField(d) + '</div>')
+    + (others ? '<div class="card meacc" id="others"><h3>' + U('meOthers') + '</h3><div class="plist">' + others + '</div></div>' : '');
+};
+function meGo(x) {
+  meAsk++; meWait = false;
+  DB.cur = x.id; saveDb(); closeSheet(); go({ view: null, tab: 'prog', task: null, answered: null, mixRes: null });
+  toast(accOf(x) ? accSay('accDoneMove', { name: x.name, a: accOf(x) }) : U('nowIs', { name: x.name }), 3500);
+  cloudSync(x);
+}
+// Касание аккаунта: есть на устройстве — сразу он; нет — открываем по тому же коду отдельным профилем с тем же именем
+async function meSwitch(a) {
+  const d = UI.sheet.data, p = me(), code = p.cloud.code, twin = cloudTwin(code, a);
+  d.err = '';
+  if (twin === p) return;
+  if (twin) { meGo(twin); return; }
+  if (meWait && d.wait === a) return;
+  const ask = ++meAsk, still = () => ask === meAsk && !!UI.sheet && UI.sheet.data === d && me() === p && !!p.cloud && p.cloud.code === code;
+  d.wait = a; meWait = true; refreshSheet();
+  let r = {};
+  if (!accLists[code]) { // сервер без аккаунтов молча отдал бы «Самостоятельно» — сначала убедиться, что они есть
+    const l = await cloudAccounts(code);
+    if (l.ok) accLists[code] = l.list;
+    if (!l.ok) r = { err: sameErr(l.error) }; else if (!l.list) r = { err: U('accErrOld') };
+  }
+  if (!r.err && still()) r = await cloudOpen(p.name, code, a, still);
+  if (ask !== meAsk) return;
+  meWait = false;
+  if (!still()) return;
+  if (r.p) { meGo(r.p); return; }
+  d.err = r.err || U('accErrBusy'); refreshSheet();
+}
+
+ENTER.inRen = 'renok';
+Object.assign(ACTS, {
+  meacc: (b) => meSwitch(+b.dataset.acc),
+  switch: (b) => { if (b.dataset.id !== DB.cur) meGo(DB.profiles[b.dataset.id]); },
+  rename: () => { UI.sheet.data = { rename: true }; refreshSheet(); $('#inRen').focus(); },
+  renok: (b, p) => {
+    const n = ($('#inRen').value || '').trim().slice(0, 40);
+    if (!n) return;
+    const all = new Set(sameCode(p));
+    if (p.cloud) for (const a of ACCS) { const x = accHere(p.cloud.code, a); if (x) all.add(x); }
+    all.forEach((x) => { x.name = n; }); // аккаунты одного кода — один ученик
+    saveDb(); UI.sheet.data = {}; refreshSheet(); show();
+  },
+});
+// набранное в окнах не теряется, когда окно перерисовывается
+function sheetInput(el) {
+  if (!UI.sheet) return;
+  if (el.id === 'inCloud') UI.sheet.data.text = el.value; else if (el.id === 'inRen' || el.id === 'inNew') UI.sheet.data.name = el.value;
+}
+
+/* ===== js/46-settings.js ===== */
+// ===================== Окно «Настройки» =====================
+// Сверху языки, тема, установка на экран (42-setup.js; в тренажёре без языков их нет), «Дополнительно» и версия.
+// Строка открывает свой экран: SET_PAGES = { страница: { title: ключ фразы, view } }, «Назад» возвращает в список. apart — экрана нет
+// в «Дополнительно», на него ведёт своя кнопка. Без правок для всех тренажёров.
+// Пока профиля нет (идёт вход), «Дополнительно» не показывается: языки и тему сменить уже можно.
+// Причина копии хранится по-русски, как в прежних версиях; на экране — на языке интерфейса
+const WHY = { 'копия за день': 'whyDay', 'перед загрузкой кода': 'whyCode', 'перед подключением облака': 'whyCloud', 'перед сменой аккаунта': 'whyMove', 'перед возвратом копии': 'whyBack' };
+const setCard = (html) => '<div class="card meacc">' + html + '</div>';
+const setBtn = (act, text, cls) => '<button type="button" class="btn wide ' + (cls || '') + '" data-act="' + act + '">' + text + '</button>';
+const SET_PAGES = {
+  code: { title: 'meCode', view: (p, d) => {
+    if (!p.cloud) return setCard('<p>' + U('setCodeNone') + '</p>' + setBtn('hintgo', U('enterCode'), 'primary'));
+    const code = showCloudCode(p.cloud.code);
+    return setCard('<p>' + U('setCodeWhat') + '</p>' + (d.show ? '<p><b id="myCode">' + code + '</b></p>' : setBtn('codeshow', U('showCode'))))
+      + setCard('<p>' + U('setOtherWhat') + '</p>' + (d.other ? codeField(d) : setBtn('codeother', U('setOther'))))
+      + setCard('<p>' + U('setOffWhat') + '</p>' + (d.off ? '<p>' + U('setOffAgain', { mine: code }) + '</p><div class="next">' + setBtn('codeoff', U('disconnect'), 'danger') + setBtn('codekeep', U('setOffNo')) + '</div>' : setBtn('codeoffask', U('setOff'), 'danger')));
+  } },
+  move: { title: 'setMove', view: () => setCard('<p>' + U('setMoveOut') + '</p>' + setBtn('share', U('setMoveSend')))
+    + setCard('<p>' + U('setMoveIn') + '</p>' + setBtn('paste', U('setMovePaste'))) },
+  copies: { title: 'setCopies', view: () => {
+    const bak = store.get('bak', []);
+    return setCard('<p>' + U('setCopiesWhat') + '</p>' + (bak.length ? '<div class="plist">' + bak.slice().reverse().map((b, i) => '<button type="button" class="btn wide" data-act="restore" data-i="' + (bak.length - 1 - i) + '"><span>' + whenText(b.at) + '</span><span class="small">' + esc(WHY[b.why] ? U(WHY[b.why]) : b.why) + '</span></button>').join('') + '</div>' : '<p>' + U('noCopies') + '</p>'));
+  } },
+  add: { title: 'setAdd', view: (p, d) => setCard('<p>' + U('setAddWhat') + '</p><div class="row"><input class="text" id="inNew" type="text" aria-label="' + U('studentName') + '" maxlength="40" enterkeyhint="done" placeholder="' + U('studentName') + '" value="' + esc(d.name || '') + '" style="flex:1"><button type="button" class="btn primary" data-act="addok">' + U('add') + '</button></div>') },
+  install: { title: 'instTitle', apart: true, view: () => installHtml(myDevice()) },
+};
+SHEETS.settings = (p, d) => {
+  const page = SET_PAGES[d.page];
+  if (page) return sheetHead(U(page.title), 'setback') + page.view(p, d);
+  const theme = store.get('theme', 'auto');
+  return sheetHead(U('settings')) + (APP.langs ? langCards() : '')
+    + setCard('<h3>' + U('theme') + '</h3><div><div class="seg" role="group">' + [['auto', U('themeAuto')], ['light', U('themeLight')], ['dark', U('themeDark')]].map(([k, n]) => '<button type="button" data-theme-set="' + k + '" aria-pressed="' + (theme === k) + '">' + n + '</button>').join('') + '</div></div>')
+    + (APP.langs ? installRow() : '')
+    + (p ? setCard('<h3>' + U('setMore') + '</h3><div class="plist">' + Object.keys(SET_PAGES).filter((k) => !SET_PAGES[k].apart).map((k) => '<button type="button" class="btn wide" data-act="setpage" data-page="' + k + '"><span>' + U(SET_PAGES[k].title) + '</span><span class="small" aria-hidden="true">›</span></button>').join('') + '</div>') : '')
+    + '<p class="small" style="text-align:center;margin:0">' + U('version', { n: esc(VERSION) }) + ' · <button type="button" class="btn ghost" data-act="upd" style="min-height:44px;font-size:14px">' + U('checkUpd') + '</button></p>';
+};
+function setPage(page) { openSheet('settings', page ? { page } : {}); }
+
+// ---------- код прогресса: вставить ----------
+SHEETS.paste = (p, d) => {
+  let h = sheetHead(U('paste'), p ? 'pasteback' : '') + '<p class="small" style="margin:0">' + U('pasteNote') + '</p>'
+    + '<textarea class="text" id="inCode" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="' + APP.code + '…">' + esc(d.text || '') + '</textarea>'
+    + '<button type="button" class="btn primary wide" data-act="readcode">' + U('readCode') + '</button>';
+  if (d.err) h += '<div class="fb no">' + esc(d.err) + '</div>';
+  const c = d.prof;
+  if (c) {
+    const ct = totals(c), stat = (x) => U('codeStat', { tasks: tasksWord(x.n), ok: x.ok, n: x.m });
+    // тот же ученик — то же имя; прогресс разных аккаунтов не смешиваем, поэтому чужой аккаунт не предлагаем
+    const fits = (x) => !accOf(x) || !accOf(c) || accOf(x) === accOf(c);
+    const all = profileList().filter((x) => x.name.toLowerCase() === c.name.toLowerCase() && fits(x));
+    const exact = accOf(c) ? all.filter((x) => accOf(x) === accOf(c)) : [];
+    const twins = exact.length ? exact : all;
+    const full = (x) => esc(x.name) + (accOf(x) ? ' · ' + accName(x) : '');
+    const last = Object.keys(c.days).sort().pop();
+    h += '<div class="card"><h3>' + U('inCode', { name: full(c) }) + '</h3><p>' + sentences(stat(ct), last && U('codeLast', { d: dayText(last) })) + '</p></div>';
+    for (const same of twins) {
+      h += '<div class="card"><h3>' + U('onDevice', { name: full(same) }) + '</h3><p>' + sentences(stat(totals(same)), U('mergeNote')) + '</p></div>'
+        + '<button type="button" class="btn primary big wide" data-act="merge" data-id="' + same.id + '">' + U('mergeWith', { name: full(same) }) + '</button>';
+    }
+    if (!twins.length) {
+      h += '<button type="button" class="btn primary big wide" data-act="addcode">' + U('addFrom', { name: esc(c.name) }) + '</button>';
+      if (p && fits(p)) h += '<button type="button" class="btn wide" data-act="merge" data-id="' + p.id + '">' + U('mergeCur', { name: full(p) }) + '</button>';
+    }
+  }
+  return h;
+};
+function readCode(text) {
+  try { UI.sheet.data = { text, prof: unpackCode(text) }; } catch (err) { UI.sheet.data = { text, err: normCloudCode(text) ? U('enIsPersonal') : err.message }; }
+  refreshSheet();
+}
+
+ENTER.inNew = 'addok';
+Object.assign(ACTS, {
+  setpage: (b) => setPage(b.dataset.page),
+  setback: () => setPage(''),
+  codeshow: () => { UI.sheet.data = { page: 'code', show: true }; refreshSheet(); },
+  codeother: () => { UI.sheet.data = { page: 'code', other: true }; refreshSheet(); $('#inCloud').focus(); },
+  codeoffask: () => { UI.sheet.data = { page: 'code', off: true }; refreshSheet(); },
+  codekeep: () => setPage('code'),
+  // код — у ученика, а не у аккаунта: отключаются все его аккаунты на этом устройстве, прогресс каждого остаётся в своём профиле
+  codeoff: (b, p) => { sameCode(p).forEach(cloudDrop); saveDb(); setPage('code'); show(); toast(U('setOffDone'), 3500); },
+  addok: () => { const n = ($('#inNew').value || '').trim(); if (!n) return; addProfile(n); closeSheet(); go({ view: null, tab: 'prog' }); toast(U('added', { name: n })); },
+  restore: (b) => {
+    const bak = store.get('bak', [])[+b.dataset.i];
+    if (!bak || !confirm(sentences(U('confirmRestore', { d: dateText(bak.at) }), Object.values(DB.profiles).some((x) => x.cloud) && U('confirmRestoreCloud')))) return;
+    backup('перед возвратом копии');
+    const was = DB.profiles;
+    store.set('db', bak.db); loadDb(); cloudAfterRestore(was); saveDb(); cloudAll('force'); closeSheet(); go({ view: null, tab: 'prog' }); toast(U('restored'));
+  },
+  upd: () => updManual(),
+  paste: () => { openSheet('paste'); setTimeout(() => { const t = $('#inCode'); if (t) t.focus(); }, 50); },
+  pasteback: () => setPage('move'),
+  readcode: () => readCode($('#inCode').value),
+  addcode: () => {
+    const c = UI.sheet.data.prof;
+    if (me()) backup('перед загрузкой кода'); else entryEnd();
+    c.id = newProfile(c.name).id; c.imp = true;
+    DB.profiles[c.id] = c; DB.cur = c.id; saveDb();
+    closeSheet(); go({ view: null, tab: 'prog' }); toast(U('added', { name: c.name }));
+  },
+  merge: (b) => {
+    const c = UI.sheet.data.prof, dst = DB.profiles[b.dataset.id];
+    backup('перед загрузкой кода');
+    mergeProfile(dst, c); cloudPaste(dst, c); DB.cur = dst.id; saveDb();
+    if (dst.cloud) cloudSync(dst);
+    closeSheet(); go({ view: null, tab: 'prog' }); toast(U('merged'));
+  },
+});
 
 /* ===== js/90-splash.js ===== */
 // ===================== Заставка =====================
@@ -4038,15 +4850,15 @@ async function updManual() {
 }
 
 // ---------- что приложение сообщает обновлению ----------
-// Обновляться нельзя: идёт заставка; открыты выбор языков, настройки или установка; открыто окно, где что-то вводят или копируют; открыто «Поделиться»; проверяется личный код;
+// Обновляться нельзя: идёт заставка; идёт выбор языков при первом запуске; открыто окно, где что-то вводят или копируют; открыто «Поделиться»; проверяется личный код;
 // прогресс не записывается на устройство (после перезагрузки он бы пропал).
-// Окна «Формулы» и «Ученик» сами по себе и задание без ответа не мешают: они возвращаются на место (appScreen).
+// Окна «Формулы», «Ученик» и «Настройки» сами по себе, вход и задание без ответа не мешают: они возвращаются на место (appScreen).
 window.appBusy = () => {
-  return !splashGone || saveFail || !!UI.sharing || UI.linking || (!!UI.sheet && !idleSheet());
+  return !splashGone || saveFail || !!UI.sharing || UI.linking || entryWait || meWait || LANG.first || (!!UI.sheet && !idleSheet());
 };
 // окно, в котором ничего не вводят: его можно закрыть и открыть заново
-const idleSheet = () => (UI.sheet && (UI.sheet.kind === 'formulas' || meSheetIdle()) ? UI.sheet.kind : '');
-// Свой экран: вкладка, тема, то же самое задание (с ответом или без), итог микса, окна «Формулы» и «Ученик».
+const idleSheet = () => (UI.sheet && (UI.sheet.kind === 'formulas' || sheetIdle()) ? UI.sheet.kind : '');
+// Свой экран: вкладка, тема, то же самое задание (с ответом или без), итог микса, окна «Формулы», «Ученик» и «Настройки». Вход помнит себя сам (41-entry.js).
 // restore получает то, что сохранила прежняя версия: незнакомое пропускаем.
 const taskOk = (t) => !!t && !!TOPIC[t.topic] && typeof t.q === 'string' && typeof t.x === 'string'
   && Array.isArray(t.opts) && t.opts.length > 1 && t.opts.every((x) => x && typeof x.h === 'string') && t.opts.filter((x) => x.ok).length === 1;
@@ -4056,11 +4868,18 @@ const mixResOk = (r) => !!r && r.n > 0 && r.i >= 0 && r.ok >= 0 && Array.isArray
 window.appScreen = {
   save: () => ({
     who: DB.cur, tab: UI.tab, view: UI.view, topic: UI.topic, task: slimTask(UI.task), answered: UI.answered,
-    ago: Date.now() - UI.shownAt, recent: UI.recent, mixRes: UI.mixRes, sheet: idleSheet(),
+    ago: Date.now() - UI.shownAt, recent: UI.recent, mixRes: UI.mixRes, sheet: idleSheet(), // 'formulas', 'me', 'settings' или пусто
+    set: UI.sheet && UI.sheet.kind === 'settings' ? UI.sheet.data.page || '' : null,
   }),
   restore: (s) => {
     const p = me();
-    if (!p || !s || s.who !== DB.cur) return;
+    if (!s || s.who !== DB.cur) return;
+    // «Настройки» открывают и во время входа; без профиля в них есть не все страницы
+    const windows = () => {
+      if (typeof s.set === 'string') setPage(SET_PAGES[s.set] && (p || SET_PAGES[s.set].apart) ? s.set : '');
+      else if (p && s.sheet === 'me') meOpen(); else if (p && s.sheet === 'formulas') openSheet('formulas');
+    };
+    if (!p) { windows(); return; }
     if (s.tab === 'prog' || s.tab === 'mix') UI.tab = s.tab;
     if (Array.isArray(s.recent)) UI.recent = s.recent.filter((x) => typeof x === 'string');
     // версия 6 могла открыть лишнее задание законченного микса: его не возвращаем, итог — со вкладки «Микс»
@@ -4075,7 +4894,7 @@ window.appScreen = {
       else newTask();
     } else if (s.view === 'mixres' && mixResOk(s.mixRes)) { UI.view = 'mixres'; UI.mixRes = s.mixRes; }
     show();
-    if (s.sheet === 'me' || s.sheet === 'formulas') openSheet(s.sheet);
+    windows();
     // высота страницы зависит от встроенного шрифта заголовков: прокручивать — когда он готов (это доли секунды)
     if (document.fonts && document.fonts.ready) return Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 800))]);
   },
@@ -4101,6 +4920,7 @@ function boot() {
   dailyBackup();
   document.addEventListener('click', onClick);
   document.addEventListener('keydown', onKey);
+  document.addEventListener('input', (e) => { entryInput(e.target); sheetInput(e.target); });
   $('#veil').addEventListener('click', closeSheet);
   window.addEventListener('scroll', () => $('#appbar').classList.toggle('sc', window.scrollY > 4), { passive: true });
   window.addEventListener('resize', () => { fitTitle(); fitTask(); }); // повернули телефон или планшет
@@ -4108,17 +4928,17 @@ function boot() {
   const p = me();
   if (p && p.run) UI.tab = 'mix';
   show();
-  if (LANG.first) openSheet('lang'); // первый запуск: языки → установка → имя
   document.addEventListener('visibilitychange', dayTurn);
   window.addEventListener('pageshow', dayTurn);
   setInterval(dayTurn, 30000); // полночь, пока приложение на экране
+  entryFresh();
   cloudStart(); // раньше updStart: при сворачивании сначала отправить прогресс, потом обновляться
   updStart();
   if (saveFail) afterSplash(() => toast(U('saveFail'), 6000));
 }
 // для проверок (tools/check.js)
-window.__app = { get build() { return BUILD; }, get on() { return UPD_ON; }, get found() { return updNew; }, check: updCheck, busy: isBusy, splashGone: () => splashGone, ui: UI, me, db: () => DB, seed: (n) => seedRnd(n),
-  lang: LANG, setLang: (ui, task) => { pickLang('ui', ui); pickLang('task', task); }, missing: window.L10N.missing };
+window.__app = { get build() { return BUILD; }, get on() { return UPD_ON; }, get found() { return updNew; }, check: updCheck, busy: isBusy, waiting: () => entryWait || meWait, splashGone: () => splashGone, ui: UI, me, db: () => DB, seed: (n) => seedRnd(n),
+  lang: LANG, setLang: (ui, task) => { pickLang('ui', ui); pickLang('task', task); }, missing: window.L10N.missing, device: deviceOf, installHtml, gen: genTask, taskQ, taskX, show, openSheet, closeSheet, report: () => reportText(me()) };
 window.__upd = window.__app;
 boot();
 </script>

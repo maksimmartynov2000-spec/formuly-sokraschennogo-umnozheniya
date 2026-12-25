@@ -1,12 +1,14 @@
 // ===================== Языки на этом устройстве =====================
 // Язык интерфейса и язык заданий выбираются отдельно, выбор общий для устройства (не для профиля):
 //   fsu:langUi, fsu:langTask — выбранные языки; fsu:setup — 'new' → 'done' (экраны первого запуска пройдены).
+// Тренажёр без языков (APP.langs = false в 29-app.js): всё по-русски, ключей не заводим, выбора нет.
 // U(ключ) — фраза на языке интерфейса, T(ключ) — на языке заданий, RU(ключ) — всегда по-русски (отчёт для репетитора).
 //
 // Задание внутри приложения всегда записано по-русски, как в версии 8: «Решите уравнение», «·», «0,5», «при x = 3», «корней нет».
 // В таком виде оно лежит в хранилище и в appScreen, его же проверяет tests/gen.js. На язык заданий переводится только показ:
 // taskQ — формулировка, taskX — условие и варианты, taskX2 — вторая строка условия («при x = 3»).
 const LANG = (() => {
+  if (!APP.langs) return { device: 'ru', first: false, ui: 'ru', task: 'ru', choose() {}, save() {}, done() {} };
   const L = window.L10N, nav = typeof navigator === 'undefined' ? {} : navigator;
   const dev = L.detect(nav.languages && nav.languages.length ? nav.languages : [nav.language || '']);
   let setup = store.get('setup', null);
@@ -29,7 +31,7 @@ const LANG = (() => {
   return S;
 })();
 
-// Название приложения — на языке интерфейса (решение от 24.12.2026); в отчёте для репетитора — русское (APP.name).
+// Название приложения — на языке интерфейса (решение от 24.12.2026); в отчёте для репетитора — русское (APP.ru).
 // На экран «Домой» приложение ставится под коротким названием — в приглашении установить стоит оно.
 const appName = (ui) => window.L10N.say(ui, ui, 'appName'), appShort = (ui) => window.L10N.say(ui, ui, 'appShort');
 const sayIn = (ui, task, key, p) => window.L10N.say(ui, task, key, Object.assign({ app: key === 'instTitle' ? appShort(ui) : appName(ui), code: CODE_PREFIX, m: MASTER_N }, p));
