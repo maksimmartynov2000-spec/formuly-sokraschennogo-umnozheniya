@@ -1416,26 +1416,28 @@ section('обновление с версии 9', async (T, browser, ok) => {
   const oldPage = git('show', V9 + ':index.html'), oldSw = git('show', V9 + ':sw.js');
   if (!oldPage || !oldSw) { ok(false, 'в истории нет коммита с версией 9 (' + V9 + '): нужна полная история, git fetch --unshallow'); return; }
   // на экране — задание, каких версия 10 уже не составляет (разложено не до конца), в миксе — такая же ошибка; задания — на немецком
-  for (const mode of ['тема', 'микс']) {
+  for (const [mode, lang] of [['тема', 'de'], ['микс', 'de'], ['тема', 'ru']]) {
     const ctx = await browser.newContext({ viewport: { width: 393, height: 852 }, hasTouch: true });
     T.files.set('/', oldPage); T.files.set('/sw.js', oldSw);
     const page = await ctx.newPage(), errs = []; page.on('pageerror', (e) => errs.push(String(e)));
     await page.goto(T.origin + '/'); await controlled(page); await noSplash(page);
     ok(/"9"/.test((oldPage.match(RX_VER) || [''])[0]), mode + ': начали с версии 9');
     await page.fill('#inName', 'Аня'); await page.click('[data-act="start"]');
-    const shown = await page.evaluate((mode) => {
-      __app.setLang('ru', 'de');
+    const shown = await page.evaluate(([mode, lang]) => {
+      __app.setLang('ru', lang);
       const p = me(), U = M(4, 'c'), V = C(2); let t;
       for (let i = 1; i < 5000; i++) { seedRnd(i); t = genTask(4, { f: ['q'], two: false, frac: false, roots: false }, null); if (plain(t.x) === plain(render(P(psub(sqP(U), sqP(V)))))) break; }
       const w = t.opts.find((o) => !o.ok), r = t.opts.find((o) => o.ok), wrong = { q: t.q, x: t.x, x2: '', your: w.h, right: r.h, topic: 4 };
       if (mode === 'тема') go({ view: 'topic', topic: 4, task: t, answered: null, shownAt: Date.now() });
       else { const run = { n: 5, i: 5, ok: 4, f: ['q'], lv: [1], wrong: [wrong], last: 4 }; p.run = null; go({ view: 'mixres', mixRes: run, tab: 'mix' }); }
       saveDb(); return plain(t.x) + ' → ' + plain(r.h);
-    }, mode);
+    }, [mode, lang]);
     ok(shown === '16c^2−4 → (4c−2)(4c+2)', mode + ': прежнее задание ' + shown);
     const text = () => page.evaluate(() => document.getElementById('app').textContent), db = () => page.evaluate(() => localStorage.getItem('fsu:db')), was = await text(), wasDb = await db();
     ok(await update(T, page, '/', 2), mode + ': обновилось в фоне');
-    ok(await text() === was && await db() === wasDb, mode + ': экран и прогресс те же, буква в букву');
+    // по-немецки в версии 10 изменилась одна фраза — формулировка; остальное — буква в букву
+    const want = lang === 'de' ? was.replace('Faktorisiere mit der 3. binomischen Formel', 'Faktorisiere') : was;
+    ok((want !== was) === (lang === 'de') && await text() === want && await db() === wasDb, `${mode}, ${lang}: экран и прогресс те же, буква в букву`);
     if (mode === 'тема') { await page.click('.opt[data-opt="' + await page.evaluate(() => UI.task.opts.findIndex((o) => o.ok)) + '"]'); ok(await page.evaluate(() => UI.answered.ok && me().topics[4].ok === 1), 'на прежнее задание можно ответить'); }
     ok(!errs.length, mode + ': без ошибок JS ' + errs.join('; '));
     await ctx.close();
